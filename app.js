@@ -338,15 +338,72 @@
         '</div>' +
       '</section>';
 
+    var tOn = viewEl.querySelector('.th.on');
+    var twrap = viewEl.querySelector('.thumbwrap');
+    if (tOn && twrap) {
+      twrap.scrollLeft = Math.max(0, tOn.offsetLeft - (twrap.clientWidth - tOn.offsetWidth) / 2);
+    }
     var photo = $('photo');
+    var mainImg = $('mainimg');
+    var drag = null;
+    var lastDragAt = 0;
+    function changeSlide(dir) {
+      if (gal.length < 2) return;
+      galleryIdx = (galleryIdx + dir + gal.length) % gal.length;
+      renderDetail(code);
+    }
+    photo.addEventListener('dragstart', function (ev) { ev.preventDefault(); });
     photo.addEventListener('click', function (ev) {
       if (ev.target.closest('.lookcard')) return;
+      if (Date.now() - lastDragAt < 450) return;
       if (gal.length < 2) return;
       galleryIdx = (galleryIdx + 1) % gal.length;
       var y = window.scrollY;
       renderDetail(code);
       window.scrollTo(0, y);
     });
+    photo.addEventListener('pointerdown', function (ev) {
+      if (ev.target.closest('.lookcard')) return;
+      if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+      if (gal.length < 2) return;
+      drag = { id: ev.pointerId, sx: ev.clientX, sy: ev.clientY, dx: 0, t0: Date.now(), axis: null };
+      try { photo.setPointerCapture(ev.pointerId); } catch (e) {}
+    });
+    photo.addEventListener('pointermove', function (ev) {
+      if (!drag || ev.pointerId !== drag.id) return;
+      var dx = ev.clientX - drag.sx, dy = ev.clientY - drag.sy;
+      if (!drag.axis) {
+        if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+        drag.axis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+        if (drag.axis === 'x') { photo.classList.add('dragging'); mainImg.style.transition = 'none'; }
+      }
+      if (drag.axis !== 'x') return;
+      var atEdge = (galleryIdx === 0 && dx > 0) || (galleryIdx === gal.length - 1 && dx < 0);
+      drag.dx = atEdge ? dx * 0.28 : dx;
+      mainImg.style.transform = 'translateX(' + drag.dx + 'px)';
+    });
+    function finishDrag(ev, cancelled) {
+      if (!drag || (ev && ev.pointerId !== drag.id)) return;
+      var d = drag; drag = null;
+      if (d.axis !== 'x') return;
+      photo.classList.remove('dragging');
+      lastDragAt = Date.now();
+      var w = photo.clientWidth || 390;
+      var dx = d.dx, dt = Date.now() - d.t0;
+      var far = !cancelled && (Math.abs(dx) > Math.min(64, w * 0.16) || (Math.abs(dx) > 20 && dt < 260));
+      var dir = dx < 0 ? 1 : -1;
+      var edge = (dir === 1 && galleryIdx === gal.length - 1) || (dir === -1 && galleryIdx === 0);
+      if (far && !edge) {
+        mainImg.style.transition = 'transform .16s ease-out';
+        mainImg.style.transform = 'translateX(' + (dir === 1 ? -w : w) + 'px)';
+        setTimeout(function () { changeSlide(dir); }, 160);
+      } else {
+        mainImg.style.transition = 'transform .18s ease';
+        mainImg.style.transform = 'translateX(0)';
+      }
+    }
+    photo.addEventListener('pointerup', function (ev) { finishDrag(ev, false); });
+    photo.addEventListener('pointercancel', function (ev) { finishDrag(ev, true); });
     viewEl.querySelectorAll('.th').forEach(function (t) {
       t.addEventListener('click', function () {
         galleryIdx = parseInt(t.dataset.idx, 10) || 0;

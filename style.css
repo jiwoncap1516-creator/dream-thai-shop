@@ -249,8 +249,9 @@ input { font: inherit; color: inherit; }
 .mini-cart svg { width: 13px; height: 13px; }
 .mini-cart b { color: #2EE6A4; }
 
-.photo { position: relative; width: 100%; aspect-ratio: 4 / 5; background: #E7EAE8; overflow: hidden; }
-.photo > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.photo { position: relative; width: 100%; aspect-ratio: 4 / 5; background: #E7EAE8; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+.photo.dragging { cursor: grabbing; }
+.photo > img { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; user-select: none; -webkit-user-select: none; will-change: transform; }
 .photo.sold > img { opacity: .45; }
 .ov {
   position: absolute; top: 10px;
