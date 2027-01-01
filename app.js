@@ -152,7 +152,9 @@
     messengerBlue: '<svg viewBox="0 0 24 24" fill="none"><path d="M12 2.6C6.6 2.6 2.2 6.6 2.2 11.6c0 2.8 1.4 5.3 3.6 6.9v3.2l3.2-1.8c1 .3 2 .4 3 .4 5.4 0 9.8-4 9.8-8.9S17.4 2.6 12 2.6z" fill="#0084FF"/><path d="M6.6 14.6l4.6-4.9 2.6 2.4 3.9-2.6-4.6 4.9-2.6-2.4-3.9 2.6z" fill="#FFFFFF"/></svg>',
     facebook: '<svg viewBox="0 0 24 24" fill="none"><path d="M12 2C6.5 2 2 6.5 2 12c0 5 3.7 9.1 8.4 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7C18.3 21.1 22 17 22 12c0-5.5-4.5-10-10-10z" fill="#052218"/></svg>',
     /* v2: 단색으로 깨지던 ✨ 이모지 대신 쓰는 선명한 민트 별(스파클) 인라인 SVG — 색은 currentColor 로 따라간다 */
-    spark: '<svg class="spk-svg" viewBox="0 0 24 24" width="11" height="11" aria-hidden="true" focusable="false"><path d="M12 1.4c.6 6 4.6 10 10.6 10.6-6 .6-10 4.6-10.6 10.6C11.4 16.6 7.4 12.6 1.4 12 7.4 11.4 11.4 7.4 12 1.4Z" fill="currentColor"/></svg>'
+    spark: '<svg class="spk-svg" viewBox="0 0 24 24" width="11" height="11" aria-hidden="true" focusable="false"><path d="M12 1.4c.6 6 4.6 10 10.6 10.6-6 .6-10 4.6-10.6 10.6C11.4 16.6 7.4 12.6 1.4 12 7.4 11.4 11.4 7.4 12 1.4Z" fill="currentColor"/></svg>',
+    /* 상단 헤더의 작은 자물쇠(관리자 1탭 진입) — 색은 currentColor */
+    lock: '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.6" width="14" height="9.9" rx="2.2"/><path d="M8.3 10.6V8a3.7 3.7 0 0 1 7.4 0v2.6"/><circle cx="12" cy="15.5" r="1.15" fill="currentColor" stroke="none"/></svg>'
   };
 
   var viewEl, toastEl, toastTimer, adminRoot;
@@ -233,6 +235,9 @@
       return '<button type="button" class="lg' + (lang === x[0] ? ' on' : '') + '" data-lang="' + x[0] + '">' + x[1] + '</button>';
     }).join('');
     return '<div class="lang" role="group" aria-label="Language">' + b + '</div>';
+  }
+  function headerLockHtml() {
+    return '<button type="button" class="lockbtn" data-lock="1" aria-label="Admin">' + SVG.lock + '</button>';
   }
   function headerCartHtml() {
     return '<button type="button" class="cartbtn" data-go="cart" aria-label="' + esc(L().cart) + '">' + SVG.bag + '<b>' + cart.length + '</b></button>';
@@ -392,7 +397,7 @@
       '<section class="screen s1' + (cart.length ? ' has-cart' : '') + '" id="scr-home">' +
         '<header class="hd">' +
           '<div class="brand"><div class="b-th">ดรีมห้องเสื้อ</div><div class="b-en">DREAM STUDIO VINTAGE</div></div>' +
-          '<div class="hd-r">' + langToggleHtml() + headerCartHtml() + '</div>' +
+          '<div class="hd-r">' + langToggleHtml() + headerLockHtml() + headerCartHtml() + '</div>' +
         '</header>' +
         coverHtml() +
         noticeHtml('') +
@@ -782,6 +787,7 @@
     viewEl.querySelectorAll('[data-lang]').forEach(function (b) {
       b.addEventListener('click', function () { setLang(b.dataset.lang); });
     });
+    viewEl.querySelectorAll('[data-lock]').forEach(function (b) { b.addEventListener('click', function () { openPinModal(); }); });
     viewEl.querySelectorAll('[data-go="cart"]').forEach(function (b) { b.addEventListener('click', onGoCart); });
     viewEl.querySelectorAll('[data-go="home"]').forEach(function (b) {
       b.addEventListener('click', function () { location.hash = '#/'; });
@@ -968,8 +974,9 @@
     });
   }
 
-  /* ── 숨은 관리자: 로고 5번 탭(3초 내) → PIN 3535 → 품절 보드 ── */
-  var ADMIN_PIN = '3535';
+  /* ── 숨은 관리자: 상단 자물쇠 1탭(또는 로고 5번 탭) → PIN 230016(6자리) → 품절 보드 ── */
+  var ADMIN_PIN = '230016';
+  var PIN_LEN = ADMIN_PIN.length;
   var tapTimes = [];
   var adm = { open: false, q: '', busy: {}, pin: '' };
 
@@ -987,15 +994,16 @@
   function paintPin() {
     var d = $('pinDots'); if (!d) return;
     d.querySelectorAll('i').forEach(function (el, i) { el.classList.toggle('on', i < adm.pin.length); });
-    if (adm.pin.length < 4) { var e = $('pinErr'); if (e) e.textContent = ''; }
+    /* 오입력 안내는 다음 숫자를 누를 때까지 남아 있게 한다 */
+    if (adm.pin.length > 0) { var e = $('pinErr'); if (e) e.textContent = ''; }
   }
   function onPinKey(k) {
     if (k === 'cancel') { closeAdminRoot(); return; }
     if (k === 'del') { adm.pin = adm.pin.slice(0, -1); paintPin(); return; }
-    if (adm.pin.length >= 4) return;
+    if (adm.pin.length >= PIN_LEN) return;
     adm.pin += k;
     paintPin();
-    if (adm.pin.length === 4) {
+    if (adm.pin.length === PIN_LEN) {
       if (adm.pin === ADMIN_PIN) { adm.pin = ''; openAdminBoard(); }
       else {
         var err = $('pinErr'); if (err) err.textContent = 'PIN ไม่ถูกต้อง · PIN이 맞지 않아요';
@@ -1010,6 +1018,8 @@
     if (adm.open) return;
     adm.pin = '';
     var r = admRoot();
+    var dots = '';
+    for (var di = 0; di < PIN_LEN; di++) dots += '<i></i>';
     var keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'del', '0', 'cancel'].map(function (k) {
       if (k === 'del') return '<button type="button" class="pin-k pin-alt" data-pin="del" aria-label="backspace">⌫</button>';
       if (k === 'cancel') return '<button type="button" class="pin-k pin-alt pin-x" data-pin="cancel">닫기</button>';
@@ -1019,7 +1029,7 @@
       '<div class="ovl" id="pinOvl">' +
         '<div class="pinbox" role="dialog" aria-modal="true" aria-label="관리자 PIN">' +
           '<div class="pin-t">관리자 PIN <span>รหัสผู้ดูแล</span></div>' +
-          '<div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i></div>' +
+          '<div class="pin-dots" id="pinDots">' + dots + '</div>' +
           '<div class="pin-err" id="pinErr"></div>' +
           '<div class="pin-pad">' + keys + '</div>' +
         '</div>' +

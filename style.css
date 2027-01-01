@@ -102,6 +102,14 @@ input { font: inherit; color: inherit; }
   white-space: nowrap;
 }
 .lang button.on { background: #0B0D0C; color: #fff; }
+/* 상단 작은 자물쇠(관리자 1탭 진입) — 손님 시선을 덜 끄는 연한 민트 회색 원형 */
+.lockbtn {
+  width: 30px; height: 30px; padding: 0; flex: 0 0 auto;
+  border-radius: 999px; background: #F0F4F2; color: #6F9A89;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.lockbtn svg { display: block; width: 14px; height: 14px; }
+.lockbtn:active { background: #E3EBE7; }
 .cartbtn {
   height: 32px; padding: 0 10px 0 8px; border-radius: 999px;
   background: #0B0D0C; color: #fff;
@@ -761,7 +769,7 @@ input { font: inherit; color: inherit; }
 @keyframes pinshake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
 .pin-t { font-family: 'NotoThai', 'PretendardVar', sans-serif; font-size: 14px; font-weight: 800; color: #0B0D0C; }
 .pin-t span { display: block; font-size: 10.4px; font-weight: 700; color: #8A928E; margin-top: 2px; }
-.pin-dots { display: flex; justify-content: center; gap: 10px; margin: 14px 0 4px; height: 14px; }
+.pin-dots { display: flex; justify-content: center; gap: 8px; margin: 14px 0 4px; height: 14px; }
 .pin-dots i { width: 12px; height: 12px; border-radius: 50%; background: #E4E9E6; transition: background .12s, transform .12s; }
 .pin-dots i.on { background: #0B0D0C; transform: scale(1.06); }
 .pin-err { height: 16px; font-family: 'NotoThai', 'PretendardVar', sans-serif; font-size: 10.4px; font-weight: 700; color: #D93025; line-height: 16px; }
