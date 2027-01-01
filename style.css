@@ -849,3 +849,60 @@ input { font: inherit; color: inherit; }
 .adm-btn:active { transform: translateY(1px); }
 .adm-btn:disabled { opacity: .55; }
 .adm-empty { padding: 44px 10px; text-align: center; font-family: 'NotoThai', 'PretendardVar', sans-serif; font-size: 12.4px; font-weight: 600; color: #8A928E; line-height: 18px; }
+
+/* ══════════════ v13 사장모드: 메인 페이지 인라인 품절 ══════════════ */
+.lockbtn.on { background: #2EE6A4; color: #052218; }
+.lockbtn.on:active { background: #23CDA0; }
+
+/* 상단 고정 헤더(49px) 바로 아래 얇은 사장모드 바 — adminMode 일 때만 */
+.admbar {
+  position: sticky; top: 49px; z-index: 29; flex: none;
+  height: 38px; padding: 0 12px 0 14px;
+  background: #0B0D0C; color: #fff;
+  display: flex; align-items: center; gap: 8px;
+}
+.admbar-t {
+  font-family: 'NotoThai', 'PretendardVar', sans-serif;
+  font-size: 12px; font-weight: 800; line-height: 1; color: #2EE6A4;
+  white-space: nowrap; letter-spacing: -.1px;
+}
+.admbar-chip {
+  margin-left: auto; height: 26px; padding: 0 11px; border-radius: 999px;
+  border: 1px solid rgba(46,230,164,.55); background: transparent; color: #2EE6A4;
+  display: inline-flex; align-items: center;
+  font-family: 'NotoThai', 'PretendardVar', sans-serif;
+  font-size: 11.4px; font-weight: 800; line-height: 1; white-space: nowrap;
+}
+.admbar-chip.on { background: #2EE6A4; border-color: #2EE6A4; color: #052218; }
+.admbar-x {
+  height: 26px; padding: 0 11px; border-radius: 999px;
+  background: rgba(255,255,255,.16); color: #fff;
+  display: inline-flex; align-items: center;
+  font-family: 'NotoThai', 'PretendardVar', sans-serif;
+  font-size: 11.4px; font-weight: 800; line-height: 1; white-space: nowrap;
+}
+.admbar-chip:active, .admbar-x:active { transform: translateY(1px); }
+
+/* 카드 하단 버튼 전환 (사장모드 전용) */
+.padd.admsell { height: 32px; font-size: 11.4px; background: #D93025; color: #fff; box-shadow: 0 4px 10px rgba(217,48,37,.22); }
+.padd.admback { height: 32px; font-size: 11.4px; background: #2EE6A4; color: #052218; box-shadow: 0 4px 10px rgba(24,200,140,.22); }
+.padd.admsell:disabled, .padd.admback:disabled { opacity: .55; }
+.bigadd.admsell { background: #D93025; color: #fff; }
+.bigadd.admback { background: #2EE6A4; color: #052218; }
+.bigadd:disabled { opacity: .55; }
+
+/* 사진 오른쪽 아래 원탭 품절 체크박스(28×28): 판매중=흰 박스, 품절=빨간 ✓ */
+.pchk {
+  position: absolute; right: 6px; bottom: 6px; z-index: 3;
+  width: 28px; height: 28px; padding: 0; border-radius: 9px;
+  background: rgba(255,255,255,.96); color: #fff;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1.5px rgba(11,13,12,.4), 0 3px 9px rgba(0,0,0,.28);
+  display: flex; align-items: center; justify-content: center;
+}
+.pchk svg { width: 15px; height: 15px; opacity: 0; }
+.pchk.on { background: #D93025; border-color: #fff; box-shadow: 0 0 0 1.5px rgba(217,48,37,.55), 0 3px 9px rgba(0,0,0,.28); }
+.pchk.on svg { opacity: 1; }
+.pchk:active { transform: scale(.94); }
+.pchk:disabled { opacity: .55; }
+.card.admcard .psize { max-width: calc(100% - 48px); }

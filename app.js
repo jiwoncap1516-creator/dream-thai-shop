@@ -154,7 +154,11 @@
     /* v2: 단색으로 깨지던 ✨ 이모지 대신 쓰는 선명한 민트 별(스파클) 인라인 SVG — 색은 currentColor 로 따라간다 */
     spark: '<svg class="spk-svg" viewBox="0 0 24 24" width="11" height="11" aria-hidden="true" focusable="false"><path d="M12 1.4c.6 6 4.6 10 10.6 10.6-6 .6-10 4.6-10.6 10.6C11.4 16.6 7.4 12.6 1.4 12 7.4 11.4 11.4 7.4 12 1.4Z" fill="currentColor"/></svg>',
     /* 상단 헤더의 작은 자물쇠(관리자 1탭 진입) — 색은 currentColor */
-    lock: '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.6" width="14" height="9.9" rx="2.2"/><path d="M8.3 10.6V8a3.7 3.7 0 0 1 7.4 0v2.6"/><circle cx="12" cy="15.5" r="1.15" fill="currentColor" stroke="none"/></svg>'
+    lock: '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.6" width="14" height="9.9" rx="2.2"/><path d="M8.3 10.6V8a3.7 3.7 0 0 1 7.4 0v2.6"/><circle cx="12" cy="15.5" r="1.15" fill="currentColor" stroke="none"/></svg>',
+    /* v13: 사장모드(열림) 자물쇠 — 민트 강조 버튼 안에서 쓴다 */
+    lockOpen: '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.6" width="14" height="9.9" rx="2.2"/><path d="M8.3 10.6V7.4a3.7 3.7 0 0 1 6.9-1.6"/><circle cx="12" cy="15.5" r="1.15" fill="currentColor" stroke="none"/></svg>',
+    /* v13: 사장모드 카드 사진 위 품절 체크박스 표시 */
+    checkW: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.6l4.4 4.4L19 7.4"/></svg>'
   };
 
   var viewEl, toastEl, toastTimer, adminRoot;
@@ -176,6 +180,8 @@
   var PICK_CODES = ['B116', 'B124', 'B120', 'B088', 'C017'];
   var galleryIdx = 0, currentCode = null;
   var currentView = { name: 'home', code: null };
+  /* v13 사장모드: PIN 통과 후 메인 페이지에서 인라인 품절(새로고침까지 유지 · 종료로 해제) */
+  var adminMode = false, soldOnly = false;
   var homeScroll = 0, removedNotice = false;
   var copiedOnce = false;
 
@@ -237,7 +243,18 @@
     return '<div class="lang" role="group" aria-label="Language">' + b + '</div>';
   }
   function headerLockHtml() {
-    return '<button type="button" class="lockbtn" data-lock="1" aria-label="Admin">' + SVG.lock + '</button>';
+    return adminMode
+      ? '<button type="button" class="lockbtn on" data-lock="1" aria-label="Admin" aria-pressed="true">' + SVG.lockOpen + '</button>'
+      : '<button type="button" class="lockbtn" data-lock="1" aria-label="Admin">' + SVG.lock + '</button>';
+  }
+  /* v13: 메인 페이지 상단 고정 바(.hd) 아래 얇은 사장모드 바 — adminMode 일 때만 */
+  function adminBarHtml() {
+    if (!adminMode) return '';
+    return '<div class="admbar" id="admbar" role="region" aria-label="사장모드">' +
+      '<span class="admbar-t">👑 사장모드</span>' +
+      '<button type="button" class="admbar-chip' + (soldOnly ? ' on' : '') + '" id="admSoldChip" data-adm-only aria-pressed="' + (soldOnly ? 'true' : 'false') + '">품절만 (' + admSoldCount() + ')</button>' +
+      '<button type="button" class="admbar-x" id="admExit" data-adm-exit>종료</button>' +
+    '</div>';
   }
   function headerCartHtml() {
     return '<button type="button" class="cartbtn" data-go="cart" aria-label="' + esc(L().cart) + '">' + SVG.bag + '<b>' + cart.length + '</b></button>';
@@ -299,6 +316,7 @@
   }
   function filteredProducts() {
     return PRODUCTS.filter(function (p) {
+      if (soldOnly && !sold[p.code]) return false;
       if (activeChip !== 'all' && p.group !== activeChip) return false;
       if (!matchQuick(p, activeQuick)) return false;
       return matchQuery(p, query.trim());
@@ -311,18 +329,32 @@
     return list.map(function (p) {
       var inCart = cart.indexOf(p.code) >= 0;
       var isSold = !!sold[p.code];
-      var btn = isSold
-        ? '<button type="button" class="padd soldb" disabled>' + esc(L().sold) + '</button>'
-        : inCart
-          ? '<button type="button" class="padd in" data-add="' + p.code + '"><b>✓</b> ' + esc(L().inCart) + '</button>'
-          : '<button type="button" class="padd" data-add="' + p.code + '"><b>+</b> ' + esc(L().add) + '</button>';
-      return '<article class="card' + (isSold ? ' sold' : '') + '" data-code="' + p.code + '">' +
+      var busy = !!adm.busy[p.code];
+      var btn;
+      if (adminMode) {
+        /* v13 사장모드: 카드 하단 버튼이 품절 처리/판매중 복구로 전환 */
+        btn = isSold
+          ? '<button type="button" class="padd admback" data-adm-toggle="' + p.code + '" data-act="back"' + (busy ? ' disabled' : '') + '>판매중 복구 · เปิดขาย</button>'
+          : '<button type="button" class="padd admsell" data-adm-toggle="' + p.code + '" data-act="sell"' + (busy ? ' disabled' : '') + '>품절 처리 · ขายแล้ว</button>';
+      } else {
+        btn = isSold
+          ? '<button type="button" class="padd soldb" disabled>' + esc(L().sold) + '</button>'
+          : inCart
+            ? '<button type="button" class="padd in" data-add="' + p.code + '"><b>✓</b> ' + esc(L().inCart) + '</button>'
+            : '<button type="button" class="padd" data-add="' + p.code + '"><b>+</b> ' + esc(L().add) + '</button>';
+      }
+      /* v13 사장모드: 사진 오른쪽 아래 원탭 품절 체크박스(28×28) — 판매중=흰 박스, 품절=빨간 ✓ */
+      var chk = adminMode
+        ? '<button type="button" class="pchk' + (isSold ? ' on' : '') + '" data-adm-toggle="' + p.code + '" data-act="' + (isSold ? 'back' : 'sell') + '" role="checkbox" aria-checked="' + (isSold ? 'true' : 'false') + '" aria-label="' + esc((isSold ? '판매중 복구 ' : '품절 처리 ') + p.code) + '"' + (busy ? ' disabled' : '') + '>' + SVG.checkW + '</button>'
+        : '';
+      return '<article class="card' + (isSold ? ' sold' : '') + (adminMode ? ' admcard' : '') + '" data-code="' + p.code + '">' +
         '<div class="pimg" data-open="' + p.code + '" role="button" tabindex="0" aria-label="' + esc(p.code + ' ' + p.brand + ' ' + pname(p)) + '">' +
           '<img src="' + p.img + '" data-fb="' + esc(p.imageUrl) + '" alt="' + esc(p.code + ' ' + p.brand + ' ' + pname(p)) + '" loading="lazy" width="176" height="220">' +
           (p.hasFit ? '<span class="pfit">' + SVG.spark + esc(L().fitBadge) + '</span>' : '') +
           '<span class="pcode">' + esc(p.code) + '</span>' +
           '<span class="psize">' + esc(p.size) + '</span>' +
           (isSold ? '<span class="psold">' + esc(L().sold) + '</span>' : '') +
+          chk +
         '</div>' +
         '<div class="pinfo">' +
           '<div class="pname" data-open="' + p.code + '"><b>' + esc(p.brand) + '</b> ' + esc(pname(p)) + '</div>' +
@@ -363,6 +395,8 @@
     if (cw) cw.innerHTML = cartBarHtml();
     var hc = viewEl.querySelector('.cartbtn b');
     if (hc) hc.textContent = cart.length;
+    var sc = $('admSoldChip');
+    if (sc) sc.textContent = '품절만 (' + admSoldCount() + ')';
     bindGrid();
   }
   function bindHomePicks() {
@@ -373,6 +407,7 @@
     if (grid) {
       grid.querySelectorAll('[data-open]').forEach(function (b) { b.addEventListener('click', onOpenClick); });
       grid.querySelectorAll('[data-add]').forEach(function (b) { b.addEventListener('click', onAddClick); });
+      grid.querySelectorAll('[data-adm-toggle]').forEach(function (b) { b.addEventListener('click', onAdmToggleClick); });
     }
     var cw = $('cartwrap');
     if (cw) cw.querySelectorAll('[data-go="cart"]').forEach(function (b) { b.addEventListener('click', onGoCart); });
@@ -399,6 +434,7 @@
           '<div class="brand"><div class="b-th">ดรีมห้องเสื้อ</div><div class="b-en">DREAM STUDIO VINTAGE</div></div>' +
           '<div class="hd-r">' + langToggleHtml() + headerLockHtml() + headerCartHtml() + '</div>' +
         '</header>' +
+        adminBarHtml() +
         coverHtml() +
         noticeHtml('') +
         pickHtml() +
@@ -413,6 +449,16 @@
 
     var q = $('q');
     q.addEventListener('input', function () { query = q.value; updateHomeGrid(); });
+
+    var admChip = $('admSoldChip');
+    if (admChip) admChip.addEventListener('click', function () {
+      soldOnly = !soldOnly;
+      admChip.classList.toggle('on', soldOnly);
+      admChip.setAttribute('aria-pressed', soldOnly ? 'true' : 'false');
+      updateHomeGrid();
+    });
+    var admExit = $('admExit');
+    if (admExit) admExit.addEventListener('click', exitAdminMode);
 
     viewEl.querySelectorAll('[data-chip]').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -456,11 +502,20 @@
     var fitIdx = -1;
     for (var i = 0; i < gal.length; i++) if (gal[i].kind === 'fit') { fitIdx = i; break; }
     var showLook = fitIdx >= 0 && galleryIdx !== fitIdx;
-    var addBtn = isSold
-      ? '<button type="button" class="bigadd soldb" disabled>' + esc(L().sold) + '</button>'
-      : inCart
-        ? '<button type="button" class="bigadd in" data-add="' + code + '">' + SVG.check + esc(L().inCart) + '</button>'
-        : '<button type="button" class="bigadd" data-add="' + code + '">' + SVG.plus + esc(L().add) + '</button>';
+    var addBtn;
+    if (adminMode) {
+      /* v13 사장모드: 상세 하단 CTA도 품절 처리/판매중 복구로 전환 */
+      var busyD = !!adm.busy[code];
+      addBtn = isSold
+        ? '<button type="button" class="bigadd admback" data-adm-toggle="' + code + '" data-act="back"' + (busyD ? ' disabled' : '') + '>판매중 복구 · เปิดขาย</button>'
+        : '<button type="button" class="bigadd admsell" data-adm-toggle="' + code + '" data-act="sell"' + (busyD ? ' disabled' : '') + '>품절 처리 · ขายแล้ว</button>';
+    } else {
+      addBtn = isSold
+        ? '<button type="button" class="bigadd soldb" disabled>' + esc(L().sold) + '</button>'
+        : inCart
+          ? '<button type="button" class="bigadd in" data-add="' + code + '">' + SVG.check + esc(L().inCart) + '</button>'
+          : '<button type="button" class="bigadd" data-add="' + code + '">' + SVG.plus + esc(L().add) + '</button>';
+    }
 
     viewEl.innerHTML =
       '<section class="screen s2" id="scr-detail">' +
@@ -787,7 +842,9 @@
     viewEl.querySelectorAll('[data-lang]').forEach(function (b) {
       b.addEventListener('click', function () { setLang(b.dataset.lang); });
     });
-    viewEl.querySelectorAll('[data-lock]').forEach(function (b) { b.addEventListener('click', function () { openPinModal(); }); });
+    viewEl.querySelectorAll('[data-lock]').forEach(function (b) {
+      b.addEventListener('click', function () { if (adminMode) exitAdminMode(); else openPinModal(); });
+    });
     viewEl.querySelectorAll('[data-go="cart"]').forEach(function (b) { b.addEventListener('click', onGoCart); });
     viewEl.querySelectorAll('[data-go="home"]').forEach(function (b) {
       b.addEventListener('click', function () { location.hash = '#/'; });
@@ -797,6 +854,7 @@
     });
     viewEl.querySelectorAll('[data-open]').forEach(function (b) { b.addEventListener('click', onOpenClick); });
     viewEl.querySelectorAll('[data-add]').forEach(function (b) { b.addEventListener('click', onAddClick); });
+    viewEl.querySelectorAll('[data-adm-toggle]').forEach(function (b) { b.addEventListener('click', onAdmToggleClick); });
   }
   function onGoCart() { location.hash = '#/cart'; }
   function onBack() {
@@ -863,7 +921,6 @@
     recomputeSold();
     var pruned = pruneCart();
     if (pruned) showToast(L().removedToast);
-    if (adm.open) renderAdmList();
     if (currentView.name === 'home') updateHomeGrid();
     else if (currentView.name === 'detail') {
       if (!!sold[currentView.code] !== detailSoldSnap) renderDetail(currentView.code);
@@ -895,7 +952,7 @@
     } catch (e) {}
   })();
   function fbDoc(parts) { return FB.fs.doc.apply(null, [FB.db].concat(FB.shop, parts)); }
-  function cloudState(st) { FB.state = st; paintAdmState(); }
+  function cloudState(st) { FB.state = st; }
 
   function cloudStart() {
     if (FB.started) return;
@@ -974,11 +1031,11 @@
     });
   }
 
-  /* ── 숨은 관리자: 상단 자물쇠 1탭(또는 로고 5번 탭) → PIN 230016(6자리) → 품절 보드 ── */
+  /* ── 숨은 관리자: 상단 자물쇠 1탭(또는 로고 5번 탭) → PIN 230016(6자리) → 메인 페이지 사장모드(인라인 품절) ── */
   var ADMIN_PIN = '230016';
   var PIN_LEN = ADMIN_PIN.length;
   var tapTimes = [];
-  var adm = { open: false, q: '', busy: {}, pin: '' };
+  var adm = { busy: {}, pin: '' };
 
   function onBrandTap() {
     var now = Date.now();
@@ -988,8 +1045,24 @@
   }
   function admRoot() { return adminRoot || (adminRoot = $('adminRoot')); }
   function closeAdminRoot() {
-    adm.open = false; adm.pin = '';
+    adm.pin = '';
     var r = admRoot(); if (r) r.innerHTML = '';
+  }
+  /* PIN 통과 → 별도 모달 대신 메인 페이지 그대로 사장모드(adminMode) 활성화 */
+  function enterAdminMode() {
+    closeAdminRoot();
+    adminMode = true; soldOnly = false; adm.busy = {};
+    var y = window.scrollY;
+    renderCurrent();
+    window.scrollTo(0, y);
+    showToast('👑 사장모드 · 사진 체크 또는 품절 버튼으로 처리');
+  }
+  function exitAdminMode() {
+    if (!adminMode) return;
+    adminMode = false; soldOnly = false; adm.busy = {};
+    var y = window.scrollY;
+    renderCurrent();
+    window.scrollTo(0, y);
   }
   function paintPin() {
     var d = $('pinDots'); if (!d) return;
@@ -1004,7 +1077,7 @@
     adm.pin += k;
     paintPin();
     if (adm.pin.length === PIN_LEN) {
-      if (adm.pin === ADMIN_PIN) { adm.pin = ''; openAdminBoard(); }
+      if (adm.pin === ADMIN_PIN) { adm.pin = ''; enterAdminMode(); }
       else {
         var err = $('pinErr'); if (err) err.textContent = 'PIN ไม่ถูกต้อง · PIN이 맞지 않아요';
         var box = admRoot().querySelector('.pinbox');
@@ -1015,7 +1088,7 @@
     }
   }
   function openPinModal() {
-    if (adm.open) return;
+    if (adminMode || $('pinOvl')) return;
     adm.pin = '';
     var r = admRoot();
     var dots = '';
@@ -1040,85 +1113,36 @@
     });
   }
 
-  function paintAdmState() {
-    var el = $('admState'); if (!el) return;
-    var s = FB.state;
-    el.textContent = s === 'live' ? '실시간 연결됨 · เชื่อมต่อแล้ว' : (s === 'error' ? '오프라인 · บันทึกไม่ได้' : '연결 중… · กำลังเชื่อมต่อ');
-    el.className = 'adm-sub' + (s === 'live' ? ' ok' : (s === 'error' ? ' err' : ''));
-  }
   function admSoldCount() {
     var n = 0; PRODUCTS.forEach(function (p) { if (sold[p.code]) n++; }); return n;
   }
-  function renderAdmList() {
-    var el = $('admList'); if (!el) return;
-    var q = (adm.q || '').trim();
-    var list = q ? PRODUCTS.filter(function (p) { return matchQuery(p, q); })
-                 : PRODUCTS.filter(function (p) { return !!sold[p.code]; });
-    var cnt = $('admCnt'); if (cnt) cnt.textContent = '품절 ' + admSoldCount() + '건';
-    if (!list.length) {
-      el.innerHTML = '<div class="adm-empty">' + (q ? '검색 결과 없음 · ไม่พบสินค้า' : '품절된 상품 없음 · ไม่มีสินค้าที่ขายแล้ว') + '</div>';
-      return;
-    }
-    el.innerHTML = list.map(function (p) {
-      var isSold = !!sold[p.code];
-      var busy = !!adm.busy[p.code];
-      return '<div class="adm-row' + (isSold ? ' sold' : '') + '" data-adm-row="' + p.code + '">' +
-        '<img class="adm-img" src="' + p.img + '" data-fb="' + esc(p.imageUrl) + '" alt="" loading="lazy">' +
-        '<div class="adm-info">' +
-          '<div class="adm-code">' + esc(p.code) + '<span class="seq">' + esc(p.seqLabel) + '</span>' +
-            (isSold ? '<span class="adm-tag sold">' + esc(L().sold) + '</span>' : '<span class="adm-tag on">판매중</span>') + '</div>' +
-          '<div class="adm-name">' + esc(p.brand) + ' · ' + esc(pname(p)) + '</div>' +
-          '<div class="adm-price">₩' + fmt(p.price) + ' / ฿' + fmt(p.thb) + ' · ' + esc(p.size) + '</div>' +
-        '</div>' +
-        (isSold
-          ? '<button type="button" class="adm-btn back" data-adm="' + p.code + '" data-act="back"' + (busy ? ' disabled' : '') + '><b>판매중 복구</b><small>เปิดขาย</small></button>'
-          : '<button type="button" class="adm-btn sell" data-adm="' + p.code + '" data-act="sell"' + (busy ? ' disabled' : '') + '><b>품절 처리</b><small>ขายแล้ว</small></button>') +
-      '</div>';
-    }).join('');
-  }
-  function onAdmClick(ev) {
-    var b = ev.target.closest('[data-adm]');
-    if (!b) return;
-    var code = b.dataset.adm, act = b.dataset.act;
-    if (adm.busy[code]) return;
+  /* v13 사장모드 인라인 품절 토글: 카드 체크박스·하단 버튼·상세 CTA 모두 여기로 (즉시 반영 → Firebase 저장) */
+  function onAdmToggleClick(ev) {
+    ev.stopPropagation();
+    var code = this.dataset.admToggle, act = this.dataset.act;
+    if (!code || adm.busy[code]) return;
     if (!FB.db || FB.state === 'error') { showToast(L().toastSaveFail); return; }
     adm.busy[code] = true;
-    /* 즉시 화면에 반영(빨간 ขายแล้ว) — 저장 실패하면 마지막 스냅샷으로 되돌림 */
+    /* 즉시 화면에 반영 — 저장 실패하면 마지막 스냅샷으로 되돌림 */
     if (act === 'sell') { remoteSold[code] = 1; delete remoteRemoved[code]; }
     else { delete remoteSold[code]; if (fileSold[code]) remoteRemoved[code] = 1; }
     applySoldChange();
-    var pr = act === 'sell' ? fbSetSold(code) : fbRestore(code);
-    pr.then(function () {
+    (act === 'sell' ? fbSetSold(code) : fbRestore(code)).then(function () {
       delete adm.busy[code];
       showToast(act === 'sell' ? L().toastSold : L().toastRestore);
-      if (adm.open) renderAdmList();
+      refreshAfterAdm();
     }).catch(function (e) {
       console.warn('[dts] save failed', e && e.message);
       delete adm.busy[code];
       remoteSold = cloneMap(FB.snapSold); remoteRemoved = cloneMap(FB.snapRemoved);
       applySoldChange();
+      refreshAfterAdm();
       showToast(L().toastSaveFail);
     });
   }
-  function openAdminBoard() {
-    adm.open = true; adm.q = ''; adm.busy = {};
-    var r = admRoot();
-    r.innerHTML =
-      '<div class="adm" id="admBoard" role="dialog" aria-modal="true" aria-label="품절 관리">' +
-        '<div class="adm-hd">' +
-          '<div class="adm-hl"><div class="adm-t">품절 관리 <span>ขายแล้ว</span></div><div class="adm-sub" id="admState"></div></div>' +
-          '<div class="adm-cnt" id="admCnt"></div>' +
-          '<button type="button" class="adm-close" id="admClose">닫기<span>ปิด</span></button>' +
-        '</div>' +
-        '<div class="adm-q">' + SVG.search + '<input id="admQ" type="search" autocomplete="off" enterkeyhint="search" placeholder="품번·브랜드 검색  พิมพ์รหัส / แบรนด์" aria-label="품번·브랜드 검색">' + '</div>' +
-        '<div class="adm-list" id="admList"></div>' +
-      '</div>';
-    var q = $('admQ');
-    q.addEventListener('input', function () { adm.q = q.value; renderAdmList(); });
-    $('admClose').addEventListener('click', closeAdminRoot);
-    $('admList').addEventListener('click', onAdmClick);
-    paintAdmState();
-    renderAdmList();
+  function refreshAfterAdm() {
+    if (currentView.name === 'home') updateHomeGrid();
+    else if (currentView.name === 'detail') renderDetail(currentView.code);
   }
 
   /* ── 라우터 ───────────────────────────────── */
@@ -1156,7 +1180,7 @@
     loadState();
     document.documentElement.lang = lang;
     Promise.all([
-      fetch('data/products.json?v=5').then(function (r) { return r.json(); }),
+      fetch('data/products.json?v=6').then(function (r) { return r.json(); }),
       fetch('data/sold.json?t=' + Date.now(), { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : []; })
         .catch(function () { return []; })
