@@ -3,7 +3,7 @@
    거울 사진과 아치 모양은 쓰지 않는다. 모두 각진 면과 가는 선. */
 @font-face { font-family: 'PretendardVar'; src: url('fonts/PretendardVariable.woff2') format('woff2-variations'); font-weight: 45 920; font-display: swap; }
 @font-face { font-family: 'NotoThai'; src: url('fonts/NotoSansThai-VF.ttf') format('truetype'); font-weight: 100 900; font-display: swap; unicode-range: U+0E00-0E7F; }
-@font-face { font-family: 'Batang'; src: url('fonts/GowunBatang-sub.woff2') format('woff2'); font-weight: 400 900; font-display: swap; unicode-range: U+AC00-D7A3; }
+@font-face { font-family: 'Batang'; src: url('fonts/GowunBatang-sub.woff2?v=2') format('woff2'); font-weight: 400 900; font-display: swap; unicode-range: U+AC00-D7A3; }
 @font-face { font-family: 'Tri'; src: url('fonts/Trirong-sub.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
 :root { --sky: #E6E9EF; --ink: #1C2338; --boot: #6A5A2E; --navy: #1F2740; --sub: #5F656B; --line: #DADDE0; --wall: #F1F2F3; --red: #C22B22; --g: 18px;
   --serif: 'Tri', 'Batang', 'PretendardVar', serif; --sans: 'PretendardVar', 'NotoThai', system-ui, sans-serif; }
