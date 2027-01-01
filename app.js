@@ -105,14 +105,16 @@
   var PAY = [
     {
       key: 'kakao', num: '3333287949518', holder: '박지원(드림DREAM STUDIO VINTAGE)',
+      mark: '<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="9" fill="#FEE500"/><text x="16" y="22.6" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18.5" font-weight="900" fill="#111111">B</text></svg>',
       label: {
         th: 'โอนเงินวอน · KakaoBank (카카오뱅크)',
-        ko: '원화 입금 · 카카오뱅크',
+        ko: '원화 입금 · 카카오뱅크 (KakaoBank)',
         en: 'KRW Transfer · KakaoBank'
       }
     },
     {
       key: 'kbank', num: '2258031582', holder: 'ธนพร สุนรกุมภ์',
+      mark: '<svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="9" fill="#138F2D"/><text x="16" y="22.6" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18.5" font-weight="900" fill="#FFFFFF">K</text></svg>',
       label: {
         th: 'โอนเงินบาท · ธนาคารกสิกรไทย (KBank)',
         ko: '바트 입금 · 카시콘은행 (KBank)',
@@ -505,7 +507,7 @@
       var label = a.label[lang] || a.label.th;
       var qrAlt = l.qrAlt;
       return '<div class="paycard" data-pay="' + a.key + '">' +
-        '<div class="pc-label">' + esc(label) + '</div>' +
+        '<div class="pc-label">' + (a.mark ? '<span class="pc-mark">' + a.mark + '</span>' : '') + '<span class="pc-lname">' + esc(label) + '</span></div>' +
         (a.holder ? '<div class="pc-holder"><span>' + esc(l.acctHolder) + '</span><b>' + esc(a.holder) + '</b></div>' : '') +
         '<div class="pc-row">' +
           '<div class="pc-num">' + esc(a.num) + '</div>' +
