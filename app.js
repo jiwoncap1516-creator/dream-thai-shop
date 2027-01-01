@@ -13,6 +13,8 @@
       add: 'ใส่ตะกร้า', inCart: 'อยู่ในตะกร้า', sold: 'ขายแล้ว',
       detail: 'รายละเอียดสินค้า', used: 'มือสอง', tryOn: 'ลองสวม',
       size: 'ไซส์', real: 'ขนาดจริง',
+      notice: 'สินค้ามือสองมีอย่างละ 1 ตัว · ให้สิทธิ์ตามลำดับการโอนเงินนะคะ',
+      measTop: ['อก (หน้าผ้า)', 'ยาว'], measPants: ['รอบเอว (วัดด้านเดียว)', 'ยาว'],
       cartTitle: 'ตะกร้าของคุณ', back: 'ย้อนกลับ', cart: 'ตะกร้า', qty: 'จำนวน',
       cartBar: function (n) { return 'ตะกร้า ' + n + ' ชิ้น'; },
       pieces: function (n) { return n + ' ชิ้น'; },
@@ -38,6 +40,8 @@
       add: '장바구니', inCart: '장바구니에 담김', sold: '판매완료',
       detail: '상품 상세', used: '중고', tryOn: '착샷',
       size: '사이즈', real: '실측',
+      notice: '중고 단벌 상품 · 온라인몰 특성상 입금순 판매됩니다',
+      measTop: ['가단(가슴단면)', '총장'], measPants: ['허리단면', '총장'],
       cartTitle: '장바구니', back: '뒤로', cart: '장바구니', qty: '수량',
       cartBar: function (n) { return '장바구니 ' + n + '개'; },
       pieces: function (n) { return n + '개'; },
@@ -63,6 +67,8 @@
       add: 'Add to cart', inCart: 'In cart', sold: 'Sold',
       detail: 'Product Details', used: 'Pre-owned', tryOn: 'Fit',
       size: 'Size', real: 'Measure',
+      notice: 'Pre-owned single piece · Sold strictly on a first-paid basis',
+      measTop: ['Chest (flat)', 'Length'], measPants: ['Waist (flat)', 'Length'],
       cartTitle: 'Your Cart', back: 'Back', cart: 'Cart', qty: 'Qty',
       cartBar: function (n) { return 'Cart · ' + n + ' item' + (n === 1 ? '' : 's'); },
       pieces: function (n) { return n + ' item' + (n === 1 ? '' : 's'); },
@@ -250,6 +256,20 @@
     var cw = $('cartwrap');
     if (cw) cw.querySelectorAll('[data-go="cart"]').forEach(function (b) { b.addEventListener('click', onGoCart); });
   }
+  function coverHtml() {
+    return '<div class="cover"><img src="img/cover_banner.jpg" width="1120" height="419" alt="ดรีมห้องเสื้อ · DREAM STUDIO VINTAGE" decoding="async"></div>';
+  }
+  function noticeHtml(extra) {
+    return '<div class="noticebar' + (extra ? ' ' + extra : '') + '" role="note"><span class="ni" aria-hidden="true">📌</span><span class="nt">' + esc(L().notice) + '</span></div>';
+  }
+  function measChips(p) {
+    if (!p.mChestTxt || !p.mLenTxt) {
+      return p.realSize ? '<span class="spec hi">' + esc(L().real) + ' <b>' + esc(p.realSize) + '</b></span>' : '';
+    }
+    var lb = p.mKind === 'pants' ? L().measPants : L().measTop;
+    return '<span class="spec hi">' + esc(lb[0]) + ' <b>' + esc(p.mChestCm + ' cm') + '</b><i>' + esc(p.mChestIn + '"') + '</i></span>' +
+      '<span class="spec hi">' + esc(lb[1]) + ' <b>' + esc(p.mLenCm + ' cm') + '</b><i>' + esc(p.mLenIn + '"') + '</i></span>';
+  }
   function renderHome() {
     bindImgFallback();
     viewEl.innerHTML =
@@ -258,6 +278,8 @@
           '<div class="brand"><div class="b-th">ดรีมห้องเสื้อ</div><div class="b-en">DREAM STUDIO VINTAGE</div></div>' +
           '<div class="hd-r">' + langToggleHtml() + headerCartHtml() + '</div>' +
         '</header>' +
+        coverHtml() +
+        noticeHtml('') +
         '<div class="search">' + SVG.search +
           '<input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="' + esc(L().searchPh) + '" aria-label="' + esc(L().searchPh) + '" value="' + esc(query) + '">' +
         '</div>' +
@@ -327,10 +349,10 @@
           '<div class="dname' + (lang === 'en' ? ' en' : '') + '">' + esc(pname(p)) + '</div>' +
           '<div class="dspecs">' +
             '<span class="spec">' + esc(L().size) + ' <b>' + esc(p.size) + '</b></span>' +
-            (p.realSize ? '<span class="spec hi">' + esc(L().real) + ' <b>' + esc(p.realSize) + '</b></span>' : '') +
+            measChips(p) +
           '</div>' +
           '<div class="dprice"><b class="krw">₩' + fmt(p.price) + '</b><span class="sl">/</span><b class="thb">฿' + fmt(p.thb) + '</b></div>' +
-          '<div class="ddesc">' + pdesc(p) + '</div>' +
+          '<div class="ddesc">' + esc(pdesc(p)) + '</div>' +
         '</div>' +
         '<div class="dbar">' +
           '<div class="dp"><div class="k">₩' + fmt(p.price) + '</div><div class="t">฿' + fmt(p.thb) + '</div></div>' +
@@ -512,6 +534,7 @@
         '</div>' +
         '<div class="chatnote"><i></i>' + esc(l.chatnote) + '</div>' +
         '<div class="cartfoot">' +
+          noticeHtml('incart') +
           '<button type="button" class="cta" id="cta">' + SVG.messenger + esc(l.cta) + '</button>' +
           '<div class="cta-help">' + esc(l.ctaHelp) + '</div>' +
         '</div>' +
@@ -658,7 +681,7 @@
     loadState();
     document.documentElement.lang = lang;
     Promise.all([
-      fetch('data/products.json').then(function (r) { return r.json(); }),
+      fetch('data/products.json?v=4').then(function (r) { return r.json(); }),
       fetch('data/sold.json?t=' + Date.now(), { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : []; })
         .catch(function () { return []; })

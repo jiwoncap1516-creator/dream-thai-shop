@@ -51,9 +51,34 @@ input { font: inherit; color: inherit; }
 .s1 { display: flex; flex-direction: column; }
 
 .hd {
+  position: sticky; top: 0; z-index: 30;
   display: flex; align-items: center; justify-content: space-between;
-  padding: 9px 14px 0;
+  padding: 9px 14px 8px; background: #fff;
 }
+
+/* 상단 커버 배너 */
+.cover {
+  margin: 2px 12px 0; border-radius: 14px; overflow: hidden;
+  border: 1px solid #ECEFEA; box-shadow: 0 5px 14px rgba(11, 13, 12, .07);
+  background: #F4F1E9;
+}
+.cover img { display: block; width: 100%; height: auto; }
+
+/* 상단 1줄 공지 바 (얇고 온은하게) */
+.noticebar {
+  margin: 9px 14px 0; padding: 6px 10px 6px 9px;
+  display: flex; align-items: flex-start; gap: 6px;
+  background: #F3FAF6; border: 1px solid rgba(12, 142, 98, .13);
+  border-radius: 10px;
+  font-family: 'NotoThai', 'PretendardVar', sans-serif;
+}
+.noticebar .ni { flex: none; font-size: 10px; line-height: 15px; }
+.noticebar .nt {
+  flex: 1; min-width: 0;
+  font-size: 11.2px; font-weight: 600; line-height: 15px;
+  color: #33544A; letter-spacing: -.05px; overflow-wrap: anywhere;
+}
+.noticebar.incart { margin: 0 0 10px; }
 .b-th {
   font-family: 'NotoThai', 'PretendardVar', sans-serif;
   font-size: 18.5px; font-weight: 800; line-height: 21px; letter-spacing: -.1px;
@@ -335,14 +360,16 @@ input { font: inherit; color: inherit; }
 .spec b { color: #0B0D0C; font-weight: 800; font-size: 11.4px; }
 .spec.hi { background: #E2FAF1; }
 .spec.hi b { color: #075E43; }
+.spec.hi i { font-style: normal; font-weight: 700; font-size: 10.4px; color: #0C8E62; margin-left: 5px; letter-spacing: .1px; }
 .dprice { margin-top: 8px; height: 28px; display: flex; align-items: baseline; gap: 6px; white-space: nowrap; }
 .dprice .krw { font-size: 22px; font-weight: 800; letter-spacing: -.4px; line-height: 28px; }
 .dprice .sl { color: #C4CAC6; font-size: 15px; font-weight: 600; }
 .dprice .thb { font-size: 17px; font-weight: 800; color: #0C8E62; letter-spacing: -.1px; }
 .ddesc {
-  margin-top: 6px;
+  margin-top: 8px;
   font-family: 'NotoThai', 'PretendardVar', sans-serif;
-  font-size: 11.2px; line-height: 16.5px; color: #6E7773;
+  font-size: 11.4px; line-height: 17px; color: #5E6763;
+  white-space: pre-line;
   overflow-wrap: anywhere;
 }
 
