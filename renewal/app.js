@@ -195,8 +195,8 @@
   (function () {
     try {
       var s = new URLSearchParams(location.search);
-      /* 리뉴얼은 한국 미니샵 전용이다. 태국 미니샵은 기존 루트 app.js 를 그대로 쓴다 */
-      KR = true;
+      /* 시안 주소는 한국 미니샵으로 열린다. ?lang=th 를 붙이면 태국 화면도 같은 디자인으로 볼 수 있다 */
+      KR = s.get('mode') === 'kr' || (/\/renewal\//.test(location.pathname) && s.get('lang') !== 'th' && s.get('lang') !== 'en');
       var l = s.get('lang');
       if (l === 'th' || l === 'ko' || l === 'en') urlLang = l;
     } catch (e) {}
@@ -352,14 +352,16 @@
     for (var i = 0; i < p.gallery.length; i++) if (p.gallery[i].kind === 'fit') return p.gallery[i].src;
     return '';
   }
+  /* 모델 사진 줄에는 여자 모델 착용 사진만 쓴다 */
+  function womenFits(p) { return p.gallery.filter(function (g) { return g.kind === 'fit' && !/fit_m\//.test(g.src); }); }
   function pickHtml() {
     var first = PICK_CODES.map(function (c) { return BY_CODE[c]; });
-    var items = first.concat(PRODUCTS).filter(function (p, i, a) { return p && p.hasFit && !sold[p.code] && a.indexOf(p) === i; }).slice(0, 12);
+    var items = first.concat(PRODUCTS).filter(function (p, i, a) { return p && p.code !== HERO_CODE && womenFits(p).length && !sold[p.code] && a.indexOf(p) === i; }).slice(0, 12);
     if (!items.length) return '';
     return '<section class="picks" aria-label="' + esc(L().pickTitle) + '"><h2>' + esc(L().pickTitle) + '</h2>' +
       '<div class="picks-scroll"><div class="picks-track">' +
       items.map(function (p, i) {
-        var fits = p.gallery.filter(function (g) { return g.kind === 'fit'; });
+        var fits = womenFits(p);
         return '<article class="pick" role="button" tabindex="0" data-open="' + p.code + '" aria-label="' + esc(p.code + ' ' + p.brand + ' ' + pname(p)) + '">' +
           mirrorHtml(fits[i % fits.length].src, p) +
           '<div class="pick-brand">' + esc(p.brand) + '</div>' +
@@ -476,10 +478,15 @@
     var cw = $('cartwrap');
     if (cw) cw.querySelectorAll('[data-go="cart"]').forEach(function (b) { b.addEventListener('click', onGoCart); });
   }
+  var HERO_CODE = 'C069';   /* 첫 화면 모델이 입은 상품 */
   function coverHtml() {
-    return '<div class="hero' + (lang === 'th' ? ' th' : '') + '">' +
-      '<div class="hero-t"><h1>' + esc(L().heroA) + '<br>' + esc(L().heroB) + '</h1><p id="availN">' + esc(L().left(availCount())) + '</p></div>' +
-      '<div class="hero-m"><img src="' + (ROOT ? '' : 'renewal/') + 'img/mirror.jpg" width="552" height="880" alt="DREAM STUDIO VINTAGE"></div>' +
+    var p = BY_CODE[HERO_CODE], off = !p || sold[HERO_CODE];
+    return '<div class="hero' + (lang === 'th' ? ' tha' : '') + '">' +
+      '<div class="hero-m"' + (p ? ' data-open="' + HERO_CODE + '" role="button" tabindex="0" aria-label="' + esc(p.brand + ' ' + pname(p)) + '"' : '') + '>' +
+        '<img src="' + ROOT + 'img/fit/C069.jpg" width="823" height="1000" alt="">' +
+        (p ? '<span class="hero-p"><b>' + esc(p.brand) + '</b> ' + esc(pname(p)) + '<br>' + (off ? esc(L().sold) : priceHtml(p)) + '</span>' : '') +
+      '</div>' +
+      '<div class="hero-t"><h1>' + esc(L().heroA) + (lang === 'ko' ? ' ' : '<br>') + esc(L().heroB) + '</h1><p id="availN">' + esc(L().left(availCount())) + '</p></div>' +
     '</div>';
   }
   /* v14 한국 전용 모드 하단 사업자 정보 */

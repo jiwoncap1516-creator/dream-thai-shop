@@ -1,11 +1,11 @@
 /* DREAM STUDIO VINTAGE — 리뉴얼 시안
-   착용 사진의 겨울 하늘(파랑) · 거울 아치 · 부츠(갈색)에서 색과 모양을 가져왔다.
+   첫 화면 모델 사진의 네이비 치마 · 올리브 자켓에서 색을 가져왔다.
    아치 모양은 거울 사진에만 쓴다. 나머지는 모두 각진 면과 가는 선. */
 @font-face { font-family: 'PretendardVar'; src: url('fonts/PretendardVariable.woff2') format('woff2-variations'); font-weight: 45 920; font-display: swap; }
 @font-face { font-family: 'NotoThai'; src: url('fonts/NotoSansThai-VF.ttf') format('truetype'); font-weight: 100 900; font-display: swap; unicode-range: U+0E00-0E7F; }
 @font-face { font-family: 'Batang'; src: url('fonts/GowunBatang-sub.woff2') format('woff2'); font-weight: 400 900; font-display: swap; unicode-range: U+AC00-D7A3; }
 @font-face { font-family: 'Tri'; src: url('fonts/Trirong-sub.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
-:root { --sky: #CFE0EE; --ink: #16191D; --boot: #84401F; --sub: #5F656B; --line: #DADDE0; --wall: #F1F2F3; --red: #C22B22; --g: 18px;
+:root { --sky: #E6E9EF; --ink: #1C2338; --boot: #6A5A2E; --navy: #1F2740; --sub: #5F656B; --line: #DADDE0; --wall: #F1F2F3; --red: #C22B22; --g: 18px;
   --serif: 'Tri', 'Batang', 'PretendardVar', serif; --sans: 'PretendardVar', 'NotoThai', system-ui, sans-serif; }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html { -webkit-text-size-adjust: 100%; }
@@ -20,27 +20,29 @@ input { font: inherit; color: inherit; }
 .screen { min-height: 100vh; min-height: 100dvh; background: #fff; }
 
 /* 머리말 */
-.hd { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; gap: 6px; min-height: 60px; padding: 0 var(--g); background: var(--sky); }
+.hd { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; gap: 6px; min-height: 60px; padding: 0 var(--g); background: #fff; }
 .brand { min-width: 0; cursor: default; }
 .b-en { font: 500 21px/1.1 var(--serif); letter-spacing: -.02em; }
-.b-th { font-size: 12px; line-height: 1.3; color: #3F4B55; white-space: nowrap; }
+.b-th { font-size: 12px; line-height: 1.3; color: #4D5464; white-space: nowrap; }
 .hd-r { margin-left: auto; display: flex; align-items: center; gap: 2px; }
 .lang { display: flex; white-space: nowrap; }
-.lang button { min-height: 44px; padding: 0 5px; font-size: 12.5px; color: #51606C; }
+.lang button { min-height: 44px; padding: 0 5px; font-size: 12.5px; color: #5A6171; }
 .lang button.on { color: var(--ink); font-weight: 800; }
-.lockbtn { width: 32px; height: 44px; display: grid; place-items: center; color: #51606C; }
+.lockbtn { width: 32px; height: 44px; display: grid; place-items: center; color: #5A6171; }
 .lockbtn.on { color: var(--red); }
 .cartbtn, .mini-cart { min-height: 44px; padding-left: 6px; font-size: 14px; font-weight: 700; white-space: nowrap; }
 .cartbtn b, .mini-cart b { display: inline-block; min-width: 22px; padding: 0 5px; margin-left: 2px; background: var(--ink); color: #fff; font-size: 13px; line-height: 22px; text-align: center; }
 
-/* 첫 화면: 하늘 앞에 세운 거울 */
-.hero { display: grid; grid-template-columns: minmax(0, 43fr) minmax(0, 57fr); align-items: end; background: linear-gradient(var(--sky) 0 calc(100% - 46px), #fff 0); padding-left: var(--g); }
-.hero-t { padding-bottom: 76px; position: relative; z-index: 1; }
-.hero h1 { font: 700 33px/1.24 var(--serif); letter-spacing: -.045em; white-space: nowrap; }
-.hero.th h1 { font-size: 21px; line-height: 1.5; letter-spacing: 0; }
-.hero p { margin-top: 14px; font-size: 15px; font-weight: 600; }
-.hero-m { border-radius: 999px 0 0 0; overflow: hidden; border: 2px solid var(--ink); border-width: 2px 0 0 2px; margin-top: 10px; }
-.hero-m img { width: 100%; height: auto; }
+/* 첫 화면: 판매 중인 옷을 입은 모델 */
+.hero { background: var(--navy); color: #fff; }
+.hero-m { position: relative; cursor: pointer; }
+.hero-m img { width: 100%; height: auto; aspect-ratio: 823 / 790; object-fit: cover; object-position: top; }
+.hero-p { position: absolute; left: 0; bottom: 0; padding: 10px 14px; background: #fff; color: var(--ink); font-size: 14px; line-height: 1.45; }
+.hero-p i { font-style: normal; display: inline-block; width: 7px; overflow: hidden; color: transparent; }
+.hero-t { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; padding: 24px var(--g) 28px; }
+.hero h1 { font: 700 31px/1.3 var(--serif); letter-spacing: -.045em; white-space: nowrap; }
+.hero.tha h1 { font-size: 25px; line-height: 1.55; letter-spacing: 0; }
+.hero p { font-size: 15px; font-weight: 600; white-space: nowrap; padding-bottom: 5px; }
 
 /* 거울 앞에서 */
 .picks { padding-top: 26px; }
@@ -273,12 +275,12 @@ input { font: inherit; color: inherit; }
 
 html:not(.krmode) .hd { padding: 0 12px 0 var(--g); }
 html:not(.krmode) .b-en { font-size: 18px; }
-@media (max-width: 374px) { html:not(.krmode) .b-en { font-size: 15px; } html:not(.krmode) .lockbtn { width: 26px; } .b-en { font-size: 18px; } .lang button { padding: 0 3px; font-size: 12px; } .hero h1 { font-size: 28px; } .hero.th h1 { font-size: 20px; } }
+@media (max-width: 374px) { html:not(.krmode) .b-en { font-size: 15px; } html:not(.krmode) .lockbtn { width: 26px; } .b-en { font-size: 18px; } .lang button { padding: 0 3px; font-size: 12px; } .hero h1 { font-size: 27px; } .hero.tha h1 { font-size: 21px; } }
 @media (min-width: 720px) {
   :root { --g: 28px; }
-  .hero { grid-template-columns: 1fr 340px; padding-right: 9%; }
-  .hero h1 { font-size: 68px; } .hero.th h1 { font-size: 50px; }
-  .hero-m { border-width: 2px 2px 0; border-radius: 999px 999px 0 0; }
+  .hero { display: grid; grid-template-columns: minmax(0, 54fr) minmax(0, 46fr); }
+  .hero-t { flex-direction: column; align-items: flex-start; justify-content: flex-end; padding: 44px; }
+  .hero h1 { font-size: clamp(34px, 4.4vw, 54px); } .hero.tha h1 { font-size: clamp(28px, 3.5vw, 42px); }
   .pick { width: 210px; }
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 2px; }
   .card:nth-child(n) .pinfo { padding: 12px 16px 0; }
