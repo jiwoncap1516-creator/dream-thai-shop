@@ -4,6 +4,8 @@
 
   var MME = 'https://m.me/61558480571860';
   var FBPAGE = 'https://www.facebook.com/profile.php?id=61558480571860';
+  /* v14: 한국 전용 모드(?lang=ko&mode=kr) 주문 → 드림스튜디오빈티지 카카오톡 채널 1:1 채팅 */
+  var KAKAO_CHAT = 'http://pf.kakao.com/_xjJxeCn/chat';
   var LANG_KEY = 'dts_lang_v1';
   var CART_KEY = 'dts_cart_v1';
 
@@ -115,6 +117,22 @@
     }
   };
 
+  /* v14: 한국 전용 모드(?lang=ko&mode=kr)에서만 T.ko 위에 덮어쓰는 문구.
+     일반 `?lang=ko`(태국샵 한국어 화면)는 건드리지 않는다. */
+  var TKR = (function () {
+    var o = {};
+    Object.keys(T.ko).forEach(function (k) { o[k] = T.ko[k]; });
+    o.orderHeader = '드림스튜디오빈티지 카카오톡 주문';
+    o.steps = ['장바구니 확인', '메시지 복사', '카카오톡 1:1 전송'];
+    o.chatnote = '메시지를 보내면 매장에서 카카오톡으로 재고·배송을 확인해 드립니다';
+    o.ctaKakao = '💬 주문 복사 & 카카오톡 1:1 채팅 주문';
+    o.ctaCaption = '주문 메시지(품번·상품명·가격·합계) 자동 복사 · 카카오톡 채널 1:1 채팅이 열립니다';
+    o.toastCopied = '주문 메시지 복사 완료 · 카카오톡 1:1 채팅을 엽니다';
+    o.toastCopyFail = '복사에 실패했어요. 주문 메시지를 직접 복사해 주세요';
+    o.payTitle = '입금 계좌 안내 · 카카오뱅크';
+    return o;
+  })();
+
   var PAY = [
     {
       key: 'kakao', num: '3333287949518', holder: '박지원(드림DREAM STUDIO VINTAGE)',
@@ -166,6 +184,18 @@
   /* 품절 = data/sold.json(배포 시드) ∪ Firestore sold − removed  (관리자 보드가 실시간으로 더하고 뺀다) */
   var fileSold = {}, remoteSold = {}, remoteRemoved = {}, sold = {};
   var lang = 'th';
+  /* v14: ?mode=kr = 한국 손님 전용 미니샵 (한국어 고정 · 원화만 · 카카오뱅크만 · 카카오톡 1:1 주문)
+     · ?lang=ko&mode=kr 로 열린다. mode 없이는 아무것도 바뀌지 않는다.
+     · 품절은 기존 data/sold.json + Firestore shops/dream-thai-shop/config/sold 를 그대로 공유. */
+  var KR = false, urlLang = '';
+  (function () {
+    try {
+      var s = new URLSearchParams(location.search);
+      if (s.get('mode') === 'kr') KR = true;
+      var l = s.get('lang');
+      if (l === 'th' || l === 'ko' || l === 'en') urlLang = l;
+    } catch (e) {}
+  })();
   var cart = [];
   var activeChip = 'all', query = '';
   var activeQuick = 'all';
@@ -192,12 +222,17 @@
     });
   }
   function fmt(n) { return Number(n).toLocaleString('en-US'); }
-  function L() { return T[lang]; }
+  function L() { return KR ? TKR : T[lang]; }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   function pname(p) { return p['name' + cap(lang)]; }
   function pcolor(p) { return p['color' + cap(lang)]; }
   function pdesc(p) { return p['desc' + cap(lang)]; }
   function chipLabel(c) { return c.key === 'all' ? L().chipAll : c['label' + cap(lang)]; }
+  /* v14: 가격 표기. 한국 전용 모드(KR)는 원화(₩)만, 그 외에는 기존 ₩ / ฿ 그대로 */
+  function priceHtml(p) {
+    if (KR) return '₩' + fmt(p.price);
+    return '₩' + fmt(p.price) + '<i>/</i><span class="thb">฿' + fmt(p.thb) + '</span>';
+  }
 
   /* ── 저장 ─────────────────────────────────── */
   function loadState() {
@@ -205,6 +240,8 @@
       var l = localStorage.getItem(LANG_KEY);
       if (l === 'th' || l === 'ko' || l === 'en') lang = l;
     } catch (e) {}
+    if (KR) lang = 'ko';            /* 한국 전용 모드: 언어 고정 */
+    else if (urlLang) lang = urlLang;
     try {
       var c = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
       if (Array.isArray(c)) cart = c.filter(function (x) { return typeof x === 'string'; });
@@ -301,7 +338,7 @@
             '<span class="pick-code">' + esc(p.code) + '</span>' +
             (isSold ? '<span class="pick-sold">' + esc(L().sold) + '</span>' : '') + '</div>' +
           '<div class="pick-brand">' + esc(p.brand) + '</div>' +
-          '<div class="pick-price">₩' + fmt(p.price) + '<i>/</i><span class="thb">฿' + fmt(p.thb) + '</span></div>' +
+          '<div class="pick-price">' + priceHtml(p) + '</div>' +
         '</article>';
       }).join('') +
       '</div></div></section>';
@@ -358,7 +395,7 @@
         '</div>' +
         '<div class="pinfo">' +
           '<div class="pname" data-open="' + p.code + '"><b>' + esc(p.brand) + '</b> ' + esc(pname(p)) + '</div>' +
-          '<div class="pprice">₩' + fmt(p.price) + '<i>/</i><span class="thb">฿' + fmt(p.thb) + '</span></div>' +
+          '<div class="pprice">' + priceHtml(p) + '</div>' +
           btn +
         '</div>' +
       '</article>';
@@ -375,7 +412,7 @@
     return '<div class="cartwrap"><button type="button" class="cartpill" data-go="cart">' +
       '<span class="cico">' + SVG.bagDark + '</span>' +
       '<div class="ctxt"><div class="l1">' + esc(L().cartBar(cart.length)) + '</div>' +
-      '<div class="l2">₩' + fmt(t.krw) + '<i>/</i><span class="thb">฿' + fmt(t.thb) + '</span></div></div>' +
+      '<div class="l2">' + (KR ? '₩' + fmt(t.krw) : '₩' + fmt(t.krw) + '<i>/</i><span class="thb">฿' + fmt(t.thb) + '</span>') + '</div></div>' +
       '<span class="go">' + SVG.arrow + '</span></button></div>';
   }
   function updateHomeGrid() {
@@ -413,7 +450,24 @@
     if (cw) cw.querySelectorAll('[data-go="cart"]').forEach(function (b) { b.addEventListener('click', onGoCart); });
   }
   function coverHtml() {
+    if (KR) {
+      /* v14 한국 전용 모드: 태국어 커버 배너 대신 한국어 히어로 */
+      return '<div class="krhero">' +
+        '<div class="kh-kicker">DREAM STUDIO VINTAGE</div>' +
+        '<div class="kh-hair" aria-hidden="true"></div>' +
+        '<div class="kh-title">선별된 <em>빈티지</em></div>' +
+        '<div class="kh-desc">매일 선별하는 정품 빈티지 · 단벌 입금순 · 실측 cm/inch</div>' +
+      '</div>';
+    }
     return '<div class="cover"><img src="img/cover_banner.jpg" width="1120" height="419" alt="ดรีมห้องเสื้อ · DREAM STUDIO VINTAGE" decoding="async"></div>';
+  }
+  /* v14 한국 전용 모드 하단 사업자 정보 */
+  function krFooterHtml() {
+    return '<footer class="krfoot">' +
+      '<div class="kf-b">드림DREAM STUDIO VINTAGE</div>' +
+      '<div class="kf-l">사업자 557-16-02316 · 통신판매업 2025-경기송탄-0003</div>' +
+      '<div class="kf-l">경기도 평택시 목천로 74-24 1층 (12:00~19:00, 월·화 휴무)</div>' +
+    '</footer>';
   }
   function noticeHtml(extra) {
     return '<div class="noticebar' + (extra ? ' ' + extra : '') + '" role="note"><span class="ni" aria-hidden="true">📌</span><span class="nt">' + esc(L().notice) + '</span></div>';
@@ -431,8 +485,8 @@
     viewEl.innerHTML =
       '<section class="screen s1' + (cart.length ? ' has-cart' : '') + '" id="scr-home">' +
         '<header class="hd">' +
-          '<div class="brand"><div class="b-th">ดรีมห้องเสื้อ</div><div class="b-en">DREAM STUDIO VINTAGE</div></div>' +
-          '<div class="hd-r">' + langToggleHtml() + headerLockHtml() + headerCartHtml() + '</div>' +
+          '<div class="brand"><div class="b-th">' + (KR ? '드림스튜디오빈티지' : 'ดรีมห้องเสื้อ') + '</div><div class="b-en">DREAM STUDIO VINTAGE</div></div>' +
+          '<div class="hd-r">' + (KR ? '' : langToggleHtml()) + headerLockHtml() + headerCartHtml() + '</div>' +
         '</header>' +
         adminBarHtml() +
         coverHtml() +
@@ -445,6 +499,7 @@
         '<div class="chipwrap"><div class="chips" id="chips">' + chipsHtml() + '</div></div>' +
         '<div class="gridwrap"><div class="grid" id="grid">' + cardsHtml(filteredProducts()) + '</div></div>' +
         '<div id="cartwrap">' + cartBarHtml() + '</div>' +
+        (KR ? krFooterHtml() : '') +
       '</section>';
 
     var q = $('q');
@@ -545,11 +600,11 @@
             '<span class="spec">' + esc(L().size) + ' <b>' + esc(p.size) + '</b></span>' +
             measChips(p) +
           '</div>' +
-          '<div class="dprice"><b class="krw">₩' + fmt(p.price) + '</b><span class="sl">/</span><b class="thb">฿' + fmt(p.thb) + '</b></div>' +
+          '<div class="dprice"><b class="krw">₩' + fmt(p.price) + '</b>' + (KR ? '' : '<span class="sl">/</span><b class="thb">฿' + fmt(p.thb) + '</b>') + '</div>' +
           '<div class="ddesc">' + esc(pdesc(p)) + '</div>' +
         '</div>' +
         '<div class="dbar">' +
-          '<div class="dp"><div class="k">₩' + fmt(p.price) + '</div><div class="t">฿' + fmt(p.thb) + '</div></div>' +
+          '<div class="dp"><div class="k">₩' + fmt(p.price) + '</div>' + (KR ? '' : '<div class="t">฿' + fmt(p.thb) + '</div>') + '</div>' +
           addBtn +
         '</div>' +
       '</section>';
@@ -648,21 +703,25 @@
     blocks.push('<span class="ln hdr">' + esc(l.orderHeader) + '</span>');
     items.forEach(function (p, i) {
       var it = (i + 1) + ') ' + p.code + ' · ' + p.brand;
-      var prText = pname(p) + ' (' + p.sizeMsg + ') — ₩' + fmt(p.price) + ' / ฿' + fmt(p.thb);
+      var prText = KR
+        ? (pname(p) + ' (' + p.sizeMsg + ') — ₩' + fmt(p.price))
+        : (pname(p) + ' (' + p.sizeMsg + ') — ₩' + fmt(p.price) + ' / ฿' + fmt(p.thb));
       blocks.push('<span class="ln it">' + esc(it) + '</span>');
-      blocks.push('<span class="ln pr">' + esc(pname(p)) + ' (' + esc(p.sizeMsg) + ') — ₩' + fmt(p.price) + ' / <b>฿' + fmt(p.thb) + '</b></span>');
+      blocks.push('<span class="ln pr">' + esc(pname(p)) + ' (' + esc(p.sizeMsg) + ') — ₩' + fmt(p.price) + (KR ? '' : ' / <b>฿' + fmt(p.thb) + '</b>') + '</span>');
       textLines.push(it);
       textLines.push('   ' + prText);
     });
     var prefix = l.orderTotalPrefix(cart.length);
-    blocks.push('<span class="ln tot">' + esc(prefix) + '₩' + fmt(t.krw) + ' / <span>฿' + fmt(t.thb) + '</span></span>');
-    textLines.push(prefix + '₩' + fmt(t.krw) + ' / ฿' + fmt(t.thb));
+    blocks.push('<span class="ln tot">' + esc(prefix) + '₩' + fmt(t.krw) + (KR ? '' : ' / <span>฿' + fmt(t.thb) + '</span>') + '</span>');
+    textLines.push(prefix + '₩' + fmt(t.krw) + (KR ? '' : ' / ฿' + fmt(t.thb)));
     return { html: blocks.join(''), text: textLines.join('\n'), krw: t.krw, thb: t.thb };
   }
 
   function paySectionHtml() {
     var l = L();
-    var cards = PAY.map(function (a) {
+    /* v14 한국 전용 모드: 카카오뱅크 계좌 카드만 (카시콘은행·QR 숨김) */
+    var pays = KR ? PAY.filter(function (a) { return a.key === 'kakao'; }) : PAY;
+    var cards = pays.map(function (a) {
       var label = a.label[lang] || a.label.th;
       var qrAlt = l.qrAlt;
       return '<div class="paycard" data-pay="' + a.key + '">' +
@@ -681,6 +740,7 @@
     '</div>';
   }
   function qrModalHtml() {
+    if (KR) return '';          /* v14 한국 전용 모드: 카시콘 QR 모달 없음 */
     var l = L();
     return '<div class="qr-modal" id="qrModal" hidden role="dialog" aria-modal="true" aria-label="' + esc(l.qrAlt) + '">' +
       '<button type="button" class="qm-close" data-qr-close aria-label="' + esc(l.closeLabel) + '">' + SVG.close + '</button>' +
@@ -722,7 +782,7 @@
           '<div class="cname">' + esc(pname(p)) + '</div>' +
           '<div class="csize">' + esc(l.size) + ' <b>' + esc(p.size) + '</b>' + (pcolor(p) ? ' · ' + esc(pcolor(p)) : '') + '</div>' +
           '<div class="crow2">' +
-            '<div class="cprice">₩' + fmt(p.price) + '<i>/</i><b>฿' + fmt(p.thb) + '</b></div>' +
+            '<div class="cprice">₩' + fmt(p.price) + (KR ? '' : '<i>/</i><b>฿' + fmt(p.thb) + '</b>') + '</div>' +
             '<div class="qty" aria-label="' + esc(l.qty) + ' 1"><span>' + esc(l.qty) + '</span><em>1</em></div>' +
           '</div>' +
         '</div>' +
@@ -739,7 +799,7 @@
         '<div class="cbox">' + rows + '</div>' +
         '<div class="sum">' +
           '<div class="sl">' + esc(l.sumLabel(items.length)) + '</div>' +
-          '<div class="sv">₩' + fmt(parts.krw) + '<i>/</i><span class="thb">฿' + fmt(parts.thb) + '</span></div>' +
+          '<div class="sv">₩' + fmt(parts.krw) + (KR ? '' : '<i>/</i><span class="thb">฿' + fmt(parts.thb) + '</span>') + '</div>' +
         '</div>' +
         '<div class="msglabel">' +
           '<span class="t">' + esc(l.msgLabel) + '</span>' +
@@ -758,10 +818,12 @@
         paySectionHtml() +
         '<div class="cartfoot">' +
           noticeHtml('incart') +
-          '<div class="cta2">' +
-            '<button type="button" class="cta cta-ms" id="ctaMs">' + SVG.messengerBlue + '<span>' + esc(l.ctaMs) + '</span></button>' +
-            '<button type="button" class="cta cta-fb" id="ctaFb">' + SVG.facebook + '<span>' + esc(l.ctaFbBtn) + '</span></button>' +
-          '</div>' +
+          (KR
+            ? '<button type="button" class="cta cta-kakao" id="ctaKakao">' + esc(l.ctaKakao) + '</button>'
+            : '<div class="cta2">' +
+                '<button type="button" class="cta cta-ms" id="ctaMs">' + SVG.messengerBlue + '<span>' + esc(l.ctaMs) + '</span></button>' +
+                '<button type="button" class="cta cta-fb" id="ctaFb">' + SVG.facebook + '<span>' + esc(l.ctaFbBtn) + '</span></button>' +
+              '</div>') +
           '<div class="cta-help">' + esc(l.ctaCaption) + '</div>' +
         '</div>' +
         qrModalHtml() +
@@ -785,6 +847,12 @@
     if (ctaFb) ctaFb.addEventListener('click', function () {
       var msg = orderParts().text;
       copyAndOpen(msg, FBPAGE);
+    });
+    /* v14 한국 전용 모드: 주문 메시지 복사 → 카카오톡 채널 1:1 채팅 열기 */
+    var ctaKakao = $('ctaKakao');
+    if (ctaKakao) ctaKakao.addEventListener('click', function () {
+      var msg = orderParts().text;
+      copyAndOpen(msg, KAKAO_CHAT);
     });
     viewEl.querySelectorAll('[data-copy]').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -881,6 +949,7 @@
     location.hash = '#/p/' + encodeURIComponent(code);
   }
   function setLang(nl) {
+    if (KR) return;                 /* 한국 전용 모드: 언어 전환 불가 */
     if (nl === lang || !T[nl]) return;
     lang = nl;
     saveLang();
@@ -1177,6 +1246,12 @@
   function init() {
     viewEl = $('view');
     toastEl = $('toast');
+    if (KR) {
+      document.documentElement.classList.add('krmode');
+      document.title = '드림스튜디오빈티지 · DREAM STUDIO VINTAGE';
+      var md = document.querySelector('meta[name="description"]');
+      if (md) md.setAttribute('content', '드림스튜디오빈티지 · DREAM STUDIO VINTAGE — 매일 선별하는 정품 빈티지 · 단벌 입금순 · 실측 cm/inch');
+    }
     loadState();
     document.documentElement.lang = lang;
     Promise.all([

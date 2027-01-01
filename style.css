@@ -906,3 +906,50 @@ input { font: inherit; color: inherit; }
 .pchk:active { transform: scale(.94); }
 .pchk:disabled { opacity: .55; }
 .card.admcard .psize { max-width: calc(100% - 48px); }
+
+/* ══════════════ v14 한국 전용 모드 (?lang=ko&mode=kr) — 원화만 · 카카오뱅크만 · 카카오톡 1:1 주문 ══════════════ */
+/* 태국어 커버 배너 대신: 아이보리 화보 톤 한국어 히어로 (카톡 채널 밝은 v3 커버와 동일 톤) */
+.krhero {
+  margin: 2px 12px 0; padding: 15px 16px 14px;
+  border-radius: 14px; border: 1px solid #ECE5D6;
+  background: linear-gradient(180deg, #F5EEE1 0%, #FBF7EF 60%, #FFFFFF 100%);
+  box-shadow: 0 5px 14px rgba(11, 13, 12, .06);
+  text-align: center;
+}
+.krhero .kh-kicker {
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  font-size: 9.6px; font-weight: 800; letter-spacing: 2.5px; line-height: 12px;
+  color: #15B87B; white-space: nowrap;
+}
+.krhero .kh-kicker::before, .krhero .kh-kicker::after {
+  content: ''; width: 18px; height: 1px; background: #15B87B; opacity: .55; flex: none;
+}
+.krhero .kh-hair { width: 40px; height: 1px; margin: 7px auto 0; background: #C9B078; }
+.krhero .kh-title {
+  margin-top: 7px; font-size: 26px; font-weight: 800; letter-spacing: -1px; line-height: 32px;
+  color: #1A1E1C; white-space: nowrap;
+}
+.krhero .kh-title em { font-style: normal; color: #15B87B; }
+.krhero .kh-desc {
+  margin-top: 6px; font-size: 10.8px; font-weight: 600; line-height: 15px; letter-spacing: -.1px;
+  color: #5A6560; overflow-wrap: anywhere;
+}
+
+/* 장바구니 주문 버튼: 카카오톡 옐로 단일 큰 버튼 */
+.cta.cta-kakao {
+  background: #FEE500; color: #191600;
+  font-family: 'PretendardVar', 'NotoThai', sans-serif;
+  font-size: 14.6px; font-weight: 800; letter-spacing: -.3px;
+  box-shadow: 0 6px 14px rgba(250, 225, 0, .30);
+}
+
+/* 하단 사업자 정보 */
+.krfoot {
+  margin-top: 22px; padding: 16px 16px 28px;
+  border-top: 1px solid #EDF0EE; background: #FAFBFA;
+  text-align: center;
+}
+.krfoot .kf-b { font-size: 11px; font-weight: 800; letter-spacing: .2px; color: #3C4441; line-height: 16px; }
+.krfoot .kf-l { margin-top: 3px; font-size: 10px; font-weight: 500; color: #7C8581; line-height: 15px; }
+/* KR 모드에는 장바구니 바 아래 사업자 정보가 있어 마지막 줄이 바에 안 가리므로 빈 여백을 줄인다 */
+.krmode .s1.has-cart .grid { padding-bottom: 10px; }
