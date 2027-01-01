@@ -368,7 +368,7 @@
     var book = looks.length >= (KR ? 1 : 4);   /* 한국샵은 화보가 팔려 줄어도 남은 화보를 계속 보여 준다 */
     items = (book ? looks : looks.concat(items.filter(function (p) { return looks.indexOf(p) < 0; }))).slice(0, 12);
     if (!items.length || (KR && !book)) return '';
-    var title = book ? '입은 모습' : L().pickTitle;
+    var title = book ? '스타일링' : L().pickTitle;
     return '<section class="picks' + (book ? ' book' : '') + '" aria-label="' + esc(title) + '"><h2>' + esc(title) + '</h2>' +
       '<div class="picks-scroll"><div class="picks-track">' +
       items.map(function (p, i) {
