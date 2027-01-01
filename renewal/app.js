@@ -5,6 +5,9 @@
   /* 사진·상품 자료는 기존 미니샵 것을 그대로 쓴다 */
   var ROOT = /\/renewal\//.test(location.pathname) ? '../' : '';
 
+  /* 한국샵 전용 모델 사진(img/model/품번.jpg + list.json). 태국샵은 채널 주인 사진을 그대로 쓴다 */
+  var MODEL_DIR = ((document.currentScript && document.currentScript.src) || '').replace(/app\.js.*$/, '') + 'img/model/';
+
   var MME = 'https://m.me/61558480571860';
   var FBPAGE = 'https://www.facebook.com/profile.php?id=61558480571860';
   /* v15: 공용 4벌(B041·B120·B088·B119) 남자 모델 착샷(img/fit_m) 추가 */
@@ -195,8 +198,8 @@
   (function () {
     try {
       var s = new URLSearchParams(location.search);
-      /* 시안 주소는 한국 미니샵으로 열린다. ?lang=th 를 붙이면 태국 화면도 같은 디자인으로 볼 수 있다 */
-      KR = s.get('mode') === 'kr' || (/\/renewal\//.test(location.pathname) && s.get('lang') !== 'th' && s.get('lang') !== 'en');
+      /* 이 디자인은 한국 미니샵 전용이다. 태국 미니샵은 다른 분위기로 따로 간다 */
+      KR = s.get('mode') === 'kr' || /\/renewal\//.test(location.pathname);
       var l = s.get('lang');
       if (l === 'th' || l === 'ko' || l === 'en') urlLang = l;
     } catch (e) {}
@@ -335,7 +338,7 @@
   function availCount() { return PRODUCTS.filter(function (p) { return !sold[p.code]; }).length; }
   /* 거울 사진은 사람이 크게 보이도록 아치 안에서 확대한다 (C069 는 다른 구도) */
   function mirrorHtml(src, p) {
-    return '<span class="mir' + (/C069/.test(src) ? ' near' : /fit_m\//.test(src) ? ' m' : '') + '"><img src="' + src + '" alt="' + esc(p.code + ' ' + p.brand + ' ' + pname(p)) + '" loading="lazy" width="823" height="1000"></span>';
+    return '<span class="mir' + (/C069|\/model\//.test(src) ? ' near' : /fit_m\//.test(src) ? ' m' : '') + '"><img src="' + src + '" alt="' + esc(p.code + ' ' + p.brand + ' ' + pname(p)) + '" loading="lazy" width="823" height="1000"></span>';
   }
   function matchQuick(p, key) {
     if (key === 'all') return true;
@@ -1308,6 +1311,9 @@
       fetch(ROOT + 'data/products.json?v=8').then(function (r) { return r.json(); }),
       fetch(ROOT + 'data/sold.json?t=' + Date.now(), { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : []; })
+        .catch(function () { return []; }),
+      !KR ? [] : fetch(MODEL_DIR + 'list.json?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : []; })
         .catch(function () { return []; })
     ]).then(function (res) {
       data = res[0];
@@ -1316,6 +1322,14 @@
         BY_CODE[p.code] = p;
         p.img = ROOT + p.img;
         p.gallery.forEach(function (g) { g.src = ROOT + g.src; });
+        if (KR && Array.isArray(res[2]) && res[2].indexOf(p.code) >= 0) {
+          /* 새 모델 사진이 있으면 기존 착용 사진(여·남) 대신 쓴다 */
+          var at = 0;
+          p.gallery.some(function (g, i) { if (g.kind === 'fit') { at = i; return true; } return false; });
+          p.gallery = p.gallery.filter(function (g) { return g.kind !== 'fit'; });
+          p.gallery.splice(at || 1, 0, { src: MODEL_DIR + p.code + '.jpg', kind: 'fit' });
+          p.hasFit = true;
+        }
         p.descKo = p.descKo.replace(/거울솜털|거깃솜털/g, '거위솜털').replace(/거울깃털|거깃깃털/g, '거위깃털');   /* 표기 오류 바로잡기 */
         p.down = downOf(p);
       });
