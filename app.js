@@ -421,7 +421,10 @@
     viewEl.querySelectorAll('[data-quick]').forEach(function (b) {
       b.addEventListener('click', function () {
         activeQuick = b.dataset.quick;
+        /* 브랜드 챁 줄에는 이제 '전체'가 없다 — 퀵 줄의 '전체'가 모든 필터를 함께 해제 */
+        if (activeQuick === 'all') activeChip = 'all';
         viewEl.querySelectorAll('[data-quick]').forEach(function (x) { x.classList.toggle('on', x.dataset.quick === activeQuick); });
+        viewEl.querySelectorAll('[data-chip]').forEach(function (x) { x.classList.toggle('on', x.dataset.chip === activeChip); });
         var qwrap = viewEl.querySelector('.qwrap');
         if (qwrap) b.scrollIntoView({ inline: 'center', block: 'nearest' });
         updateHomeGrid();
