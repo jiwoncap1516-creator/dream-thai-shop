@@ -32,7 +32,8 @@
 - 주문: 장바구니 → `คัดลอก & สั่งซื้อทาง Messenger` → 주문 메시지 자동 복사 + `https://m.me/61558480571860` 새 창
 
 ## 한국 손님 전용 모드 (`?lang=ko&mode=kr`) — v14
-- 주소: **https://jiwoncap1516-creator.github.io/dream-thai-shop/?lang=ko&mode=kr** (카톡 채널 `드림스튜디오빈티지` 연결용)
+- 손님에게 보내는 주소: **https://jiwoncap1516-creator.github.io/dream-thai-shop/kr/** (카톡 자동응답 · 메뉴 · 소식은 모두 이 주소. 한국 그림 카드가 뜬다)
+- 안에서 열리는 주소: https://jiwoncap1516-creator.github.io/dream-thai-shop/?lang=ko&mode=kr (이 주소를 카톡에 보내면 **태국샵 그림 카드**가 뜨므로 손님에게 보내지 않는다)
 - `mode=kr`일 때만 바뀌고, `mode` 없는 기본 태국 주소는 1바이트도 달라지지 않는다. (`?lang=ko`만 붙이면 기존 태국상점의 한국어 화면 그대로.)
 - 바뀌는 것: 언어 `한국어` 고정(토글 숨김) · 통화 **원화 `₩`만**(바트 숨김) · 상단 태국어 커버 → 아이보리 `DREAM STUDIO VINTAGE / 선별된 빈티지 / 매일 선별하는 정품 빈티지 · 단벌 입금순 · 실측 cm/inch` 히어로 · 장바구니 계좌 **카카오뱅크 `3333-28-7949518` 박지원(드림DREAM STUDIO VINTAGE)만**(카시콘·QR 숨김) · 주문 버튼은 **`💬 주문 복사 & 카카오톡 1:1 채팅 주문`** 하나 → 주문 메시지 복사 후 `http://pf.kakao.com/_xjJxeCn/chat` 열기 · 홈 하단 사업자 정보(사업자 557-16-02316 · 통신판매업 2025-경기송탄-0003 · 경기도 평택시 목천로 74-24 1층, 12:00~19:00 월·화 휴무).
 - 품절은 기존 `data/sold.json` + Firestore `shops/dream-thai-shop/config/sold`를 그대로 공유(어느 쪽이든 팔리면 동시에 품절). 사장모드(PIN 230016)도 그대로 동작.
