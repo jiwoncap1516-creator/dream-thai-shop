@@ -3,6 +3,7 @@
   'use strict';
 
   var MME = 'https://m.me/61558480571860';
+  var FBPAGE = 'https://www.facebook.com/profile.php?id=61558480571860';
   var LANG_KEY = 'dts_lang_v1';
   var CART_KEY = 'dts_cart_v1';
 
@@ -25,6 +26,8 @@
       chatnote: 'ส่งข้อความแล้ว ทางร้านจะยืนยันสินค้าและการจัดส่งทางแชท',
       cta: 'คัดลอก & สั่งซื้อทาง Messenger',
       ctaHelp: 'คัดลอกข้อความให้อัตโนมัติ แล้วเปิดแชทเพจเพื่อส่งได้ทันที',
+      ctaFb: 'เปิด Messenger ไม่ได้? เปิดเพจ Facebook',
+      toastFbCopied: 'คัดลอกข้อความแล้ว · กำลังเปิดเพจ Facebook',
       toastAdded: 'เพิ่มลงตะกร้าแล้ว',
       toastCopied: 'คัดลอกข้อความแล้ว · กำลังเปิด Messenger',
       toastCopyFail: 'คัดลอกไม่สำเร็จ กรุณาคัดลอกข้อความเอง',
@@ -56,6 +59,8 @@
       chatnote: '메시지를 보내면 매장에서 채팅으로 재고·배송을 확인해 드립니다',
       cta: '복사 & Messenger로 주문',
       ctaHelp: '메시지를 자동 복사한 뒤 페이지 채팅을 열어 바로 보내세요',
+      ctaFb: 'Messenger가 안 열리면? Facebook 페이지로 열기',
+      toastFbCopied: '복사 완료 · Facebook 페이지를 엽니다',
       toastAdded: '장바구니에 담았습니다',
       toastCopied: '복사 완료 · Messenger를 엽니다',
       toastCopyFail: '복사에 실패했어요. 메시지를 직접 복사해 주세요',
@@ -87,6 +92,8 @@
       chatnote: 'Once you send, we will confirm the item and shipping in chat',
       cta: 'Copy & Order on Messenger',
       ctaHelp: 'Copies the message and opens the page chat so you can send it right away',
+      ctaFb: 'Messenger not opening? Open Facebook Page',
+      toastFbCopied: 'Copied · Opening Facebook page',
       toastAdded: 'Added to cart',
       toastCopied: 'Copied · Opening Messenger',
       toastCopyFail: 'Copy failed. Please copy the message manually.',
@@ -601,6 +608,7 @@
           noticeHtml('incart') +
           '<button type="button" class="cta" id="cta">' + SVG.messenger + esc(l.cta) + '</button>' +
           '<div class="cta-help">' + esc(l.ctaHelp) + '</div>' +
+          '<div class="cta-fbrow"><a class="cta-fb" id="ctaFb" href="' + FBPAGE + '" target="_blank" rel="noopener">' + esc(l.ctaFb) + '</a></div>' +
         '</div>' +
         qrModalHtml() +
       '</section>';
@@ -618,6 +626,15 @@
     cta.addEventListener('click', function () {
       var msg = orderParts().text;
       copyAndOpen(msg);
+    });
+    var ctaFb = $('ctaFb');
+    if (ctaFb) ctaFb.addEventListener('click', function () {
+      // 새 창 열기는 <a target="_blank"> 기본 동작으로, 주문 메시지는 같이 복사
+      var msg = orderParts().text;
+      copyText(msg).then(function (ok) {
+        copiedOnce = !!ok;
+        showToast(ok ? L().toastFbCopied : L().toastCopyFail);
+      });
     });
     viewEl.querySelectorAll('[data-copy]').forEach(function (b) {
       b.addEventListener('click', function () {

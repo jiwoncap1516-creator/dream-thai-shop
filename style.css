@@ -610,6 +610,13 @@ input { font: inherit; color: inherit; }
   font-family: 'NotoThai', 'PretendardVar', sans-serif;
   font-size: 10.4px; color: #8A928E; line-height: 14px;
 }
+.cta-fbrow { margin-top: 2px; text-align: center; }
+.cta-fb {
+  display: inline-block; padding: 7px 10px;
+  font-family: 'NotoThai', 'PretendardVar', sans-serif;
+  font-size: 11px; font-weight: 700; color: #075E43; line-height: 15px;
+  text-decoration: underline; text-underline-offset: 2px;
+}
 
 .cartempty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 24px 90px; text-align: center; }
 .cartempty .eic { width: 64px; height: 64px; border-radius: 50%; background: #F1F4F2; display: flex; align-items: center; justify-content: center; }
