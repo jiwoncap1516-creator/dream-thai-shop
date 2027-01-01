@@ -594,28 +594,30 @@ input { font: inherit; color: inherit; }
   background: linear-gradient(180deg, rgba(255,255,255,0), #fff 22%);
   padding: 18px 14px 10px;
 }
+.cta2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .cta {
-  width: 100%; height: 54px; border-radius: 16px;
-  background: linear-gradient(135deg, #2EE6A4 0%, #1BD296 100%);
-  color: #052218;
-  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; height: 48px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
   font-family: 'NotoThai', 'PretendardVar', sans-serif;
-  font-size: 14.6px; font-weight: 800; line-height: 1;
-  box-shadow: 0 8px 18px rgba(24, 200, 140, .28);
-  padding: 0 8px;
+  font-size: 13.8px; font-weight: 800; line-height: 1;
+  padding: 0 8px; white-space: nowrap;
 }
 .cta svg { width: 19px; height: 19px; flex: none; }
+.cta-ms {
+  background: #FFFFFF; color: #0B0D0C;
+  border: 1.5px solid #D9E6DF;
+  box-shadow: 0 4px 12px rgba(11, 13, 12, .06);
+}
+.cta-fb {
+  background: linear-gradient(135deg, #2EE6A4 0%, #21D087 100%);
+  color: #052218;
+  box-shadow: 0 6px 14px rgba(24, 200, 140, .26);
+}
+.cta:active { transform: translateY(1px); }
 .cta-help {
   margin-top: 7px; text-align: center;
   font-family: 'NotoThai', 'PretendardVar', sans-serif;
   font-size: 10.4px; color: #8A928E; line-height: 14px;
-}
-.cta-fbrow { margin-top: 2px; text-align: center; }
-.cta-fb {
-  display: inline-block; padding: 7px 10px;
-  font-family: 'NotoThai', 'PretendardVar', sans-serif;
-  font-size: 11px; font-weight: 700; color: #075E43; line-height: 15px;
-  text-decoration: underline; text-underline-offset: 2px;
 }
 
 .cartempty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 24px 90px; text-align: center; }

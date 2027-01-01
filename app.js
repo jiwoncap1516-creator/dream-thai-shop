@@ -24,9 +24,9 @@
       msgCount: function (n) { return n + ' รายการ'; },
       steps: ['ตรวจสอบตะกร้า', 'คัดลอกข้อความ', 'ส่งทาง Messenger'],
       chatnote: 'ส่งข้อความแล้ว ทางร้านจะยืนยันสินค้าและการจัดส่งทางแชท',
-      cta: 'คัดลอก & สั่งซื้อทาง Messenger',
-      ctaHelp: 'คัดลอกข้อความให้อัตโนมัติ แล้วเปิดแชทเพจเพื่อส่งได้ทันที',
-      ctaFb: 'เปิด Messenger ไม่ได้? เปิดเพจ Facebook',
+      ctaMs: 'Messenger',
+      ctaFbBtn: 'Facebook',
+      ctaCaption: 'คัดลอกแล้วเปิดแชท',
       toastFbCopied: 'คัดลอกข้อความแล้ว · กำลังเปิดเพจ Facebook',
       toastAdded: 'เพิ่มลงตะกร้าแล้ว',
       toastCopied: 'คัดลอกข้อความแล้ว · กำลังเปิด Messenger',
@@ -57,9 +57,9 @@
       msgCount: function (n) { return n + '개 항목'; },
       steps: ['장바구니 확인', '메시지 복사', 'Messenger로 전송'],
       chatnote: '메시지를 보내면 매장에서 채팅으로 재고·배송을 확인해 드립니다',
-      cta: '복사 & Messenger로 주문',
-      ctaHelp: '메시지를 자동 복사한 뒤 페이지 채팅을 열어 바로 보내세요',
-      ctaFb: 'Messenger가 안 열리면? Facebook 페이지로 열기',
+      ctaMs: 'Messenger',
+      ctaFbBtn: 'Facebook',
+      ctaCaption: '복사 후 열기',
       toastFbCopied: '복사 완료 · Facebook 페이지를 엽니다',
       toastAdded: '장바구니에 담았습니다',
       toastCopied: '복사 완료 · Messenger를 엽니다',
@@ -90,9 +90,9 @@
       msgCount: function (n) { return n + ' item' + (n === 1 ? '' : 's'); },
       steps: ['Review cart', 'Copy message', 'Send on Messenger'],
       chatnote: 'Once you send, we will confirm the item and shipping in chat',
-      cta: 'Copy & Order on Messenger',
-      ctaHelp: 'Copies the message and opens the page chat so you can send it right away',
-      ctaFb: 'Messenger not opening? Open Facebook Page',
+      ctaMs: 'Messenger',
+      ctaFbBtn: 'Facebook',
+      ctaCaption: 'Auto-copy & open',
       toastFbCopied: 'Copied · Opening Facebook page',
       toastAdded: 'Added to cart',
       toastCopied: 'Copied · Opening Messenger',
@@ -142,7 +142,9 @@
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="#075E43" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
     close: '<svg viewBox="0 0 24 24" fill="none" stroke="#5E6763" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
     copy: '<svg viewBox="0 0 24 24" fill="none" stroke="#052218" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.6"/><path d="M5.6 15H5a1.6 1.6 0 0 1-1.6-1.6V5A1.6 1.6 0 0 1 5 3.4h8.4A1.6 1.6 0 0 1 15 5v.6"/></svg>',
-    messenger: '<svg viewBox="0 0 24 24" fill="none"><path d="M12 2.6C6.6 2.6 2.2 6.6 2.2 11.6c0 2.8 1.4 5.3 3.6 6.9v3.2l3.2-1.8c1 .3 2 .4 3 .4 5.4 0 9.8-4 9.8-8.9S17.4 2.6 12 2.6z" fill="#052218"/><path d="M6.6 14.6l4.6-4.9 2.6 2.4 3.9-2.6-4.6 4.9-2.6-2.4-3.9 2.6z" fill="#2EE6A4"/></svg>'
+    messenger: '<svg viewBox="0 0 24 24" fill="none"><path d="M12 2.6C6.6 2.6 2.2 6.6 2.2 11.6c0 2.8 1.4 5.3 3.6 6.9v3.2l3.2-1.8c1 .3 2 .4 3 .4 5.4 0 9.8-4 9.8-8.9S17.4 2.6 12 2.6z" fill="#052218"/><path d="M6.6 14.6l4.6-4.9 2.6 2.4 3.9-2.6-4.6 4.9-2.6-2.4-3.9 2.6z" fill="#2EE6A4"/></svg>',
+    messengerBlue: '<svg viewBox="0 0 24 24" fill="none"><path d="M12 2.6C6.6 2.6 2.2 6.6 2.2 11.6c0 2.8 1.4 5.3 3.6 6.9v3.2l3.2-1.8c1 .3 2 .4 3 .4 5.4 0 9.8-4 9.8-8.9S17.4 2.6 12 2.6z" fill="#0084FF"/><path d="M6.6 14.6l4.6-4.9 2.6 2.4 3.9-2.6-4.6 4.9-2.6-2.4-3.9 2.6z" fill="#FFFFFF"/></svg>',
+    facebook: '<svg viewBox="0 0 24 24" fill="none"><path d="M12 2C6.5 2 2 6.5 2 12c0 5 3.7 9.1 8.4 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7C18.3 21.1 22 17 22 12c0-5.5-4.5-10-10-10z" fill="#052218"/></svg>'
   };
 
   var viewEl, toastEl, toastTimer;
@@ -606,9 +608,11 @@
         paySectionHtml() +
         '<div class="cartfoot">' +
           noticeHtml('incart') +
-          '<button type="button" class="cta" id="cta">' + SVG.messenger + esc(l.cta) + '</button>' +
-          '<div class="cta-help">' + esc(l.ctaHelp) + '</div>' +
-          '<div class="cta-fbrow"><a class="cta-fb" id="ctaFb" href="' + FBPAGE + '" target="_blank" rel="noopener">' + esc(l.ctaFb) + '</a></div>' +
+          '<div class="cta2">' +
+            '<button type="button" class="cta cta-ms" id="ctaMs">' + SVG.messengerBlue + '<span>' + esc(l.ctaMs) + '</span></button>' +
+            '<button type="button" class="cta cta-fb" id="ctaFb">' + SVG.facebook + '<span>' + esc(l.ctaFbBtn) + '</span></button>' +
+          '</div>' +
+          '<div class="cta-help">' + esc(l.ctaCaption) + '</div>' +
         '</div>' +
         qrModalHtml() +
       '</section>';
@@ -622,19 +626,15 @@
         window.scrollTo(0, 0);
       });
     });
-    var cta = $('cta');
-    cta.addEventListener('click', function () {
+    var ctaMs = $('ctaMs');
+    if (ctaMs) ctaMs.addEventListener('click', function () {
       var msg = orderParts().text;
-      copyAndOpen(msg);
+      copyAndOpen(msg, MME);
     });
     var ctaFb = $('ctaFb');
     if (ctaFb) ctaFb.addEventListener('click', function () {
-      // 새 창 열기는 <a target="_blank"> 기본 동작으로, 주문 메시지는 같이 복사
       var msg = orderParts().text;
-      copyText(msg).then(function (ok) {
-        copiedOnce = !!ok;
-        showToast(ok ? L().toastFbCopied : L().toastCopyFail);
-      });
+      copyAndOpen(msg, FBPAGE);
     });
     viewEl.querySelectorAll('[data-copy]').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -671,12 +671,12 @@
       return !!ok;
     } catch (e) { return false; }
   }
-  function copyAndOpen(msg) {
+  function copyAndOpen(msg, url) {
     // 새 창 열기는 클릭 이벤트 안에서 동기로 (팝업 차단 방지)
-    try { window.open(MME, '_blank', 'noopener,noreferrer'); } catch (e) {}
+    try { window.open(url || MME, '_blank', 'noopener,noreferrer'); } catch (e) {}
     copyText(msg).then(function (ok) {
       copiedOnce = !!ok;
-      showToast(ok ? L().toastCopied : L().toastCopyFail);
+      showToast(ok ? (url === FBPAGE ? L().toastFbCopied : L().toastCopied) : L().toastCopyFail);
     });
   }
 
