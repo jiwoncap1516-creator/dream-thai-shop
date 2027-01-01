@@ -44,6 +44,10 @@ input { font: inherit; color: inherit; }
 .room { position: relative; overflow: hidden; aspect-ratio: 1 / 1.02; background: #C9B99D; cursor: pointer; touch-action: pan-y; user-select: none; }
 .room-i { position: absolute; left: 0; top: 0; width: 178.9%; max-width: none; height: auto; margin: -81% 0 0 -41.3%; opacity: 0; transition: opacity .28s; pointer-events: none; }
 .room-i.on { opacity: 1; }
+.room.man .room-i { width: 182.9%; margin: -66.2% 0 0 -37.3%; }
+.sex { position: absolute; z-index: 2; left: 12px; top: 36px; display: flex; padding: 3px; border-radius: 25px; background: #fff; }
+.sex button { min-width: 62px; min-height: 42px; padding: 0 13px; border-radius: 21px; font-size: 14.5px; font-weight: 700; color: var(--pink); }
+.sex button[aria-pressed=true] { background: var(--pink); color: #fff; }
 .tag { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: end; margin: -58px 12px 0; padding: 14px 14px 14px 16px; background: var(--gold); border-radius: 4px 22px 22px 22px; }
 .tag-t { min-width: 0; line-height: 1.45; }
 .tag-t b { display: block; font-size: 15px; font-weight: 700; }
@@ -134,7 +138,7 @@ input { font: inherit; color: inherit; }
 .photo.dragging { cursor: grabbing; }
 .photo > img { width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
 img.cut, .photo > img.cut, .thumbs .th img.cut, .lookcard img.cut { width: 178.9%; max-width: none; height: auto; margin: -83.7% 0 0 -41.3%; object-fit: fill; }
-img.cut.m, .photo > img.cut.m, .thumbs .th img.cut.m, .lookcard img.cut.m { margin: -81% 0 0 -44%; }
+img.cut.m, .photo > img.cut.m, .thumbs .th img.cut.m, .lookcard img.cut.m { width: 175.1%; margin: -69.1% 0 0 -31.9%; }
 .ov { position: absolute; bottom: 12px; padding: 3px 12px; border-radius: 15px; background: #fff; font-size: 14px; font-weight: 700; pointer-events: none; }
 .ov.code { left: 12px; }
 .ov.slide { right: 12px; font-variant-numeric: tabular-nums; }
@@ -288,7 +292,8 @@ img.cut.m, .photo > img.cut.m, .thumbs .th img.cut.m, .lookcard img.cut.m { marg
 @media (min-width: 760px) {
   :root { --g: 28px; }
   .picks { display: grid; grid-template-columns: 1.05fr 1fr; grid-template-rows: auto auto 1fr; column-gap: 34px; padding: 0 var(--g) 0 0; }
-  .room { grid-row: 1 / 4; }
+  .room { grid-row: 1 / 4; grid-column: 1; }
+  .sex { left: 24px; top: 44px; }
   .tag { grid-column: 2; order: 2; margin: 0; align-self: start; }
   .picks h1 { grid-column: 2; order: 1; padding: 54px 0 16px; font-size: clamp(24px, 2.7vw, 31px); }
   .picks-scroll { grid-column: 2; order: 3; overflow: visible; margin-top: 18px; }

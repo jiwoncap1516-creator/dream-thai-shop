@@ -23,7 +23,7 @@
       add: 'ใส่ตะกร้า', inCart: 'อยู่ในตะกร้า', sold: 'ขายแล้ว',
       detail: 'รายละเอียดสินค้า', used: 'มือสอง', tryOn: 'ลองสวม',
       size: 'ไซส์', real: 'ขนาดจริง',
-      tryHead: 'แตะเสื้อตัวไหน ลองให้ดูตัวนั้น', trySee: 'ดูรายละเอียด', shopBy: 'เลือกตามสไตล์', allHead: 'เสื้อทั้งหมด', tCrop: 'ตัวสั้น ไม่เกิน 65 ซม.',
+      tryHead: 'แตะเสื้อตัวไหน ลองให้ดูตัวนั้น', sexW: 'ผู้หญิง', sexM: 'ผู้ชาย', sexLabel: 'เลือกนายแบบหรือนางแบบ', trySee: 'ดูรายละเอียด', shopBy: 'เลือกตามสไตล์', allHead: 'เสื้อทั้งหมด', tCrop: 'ตัวสั้น ไม่เกิน 65 ซม.',
       notice: 'สินค้ามือสองมีอย่างละ 1 ตัว · ให้สิทธิ์ตามลำดับการโอนเงินนะคะ',
       pickTitle: 'ลองสวม', pickHint: '', fitBadge: 'มีรูปสวม', heroA: 'เสื้อวินเทจ', heroB: 'มีแบบละตัวเดียว', left: function (n) { return 'พร้อมขาย ' + n + ' ตัว'; }, downBig: 'ไส้ขนเป็ด·ขนห่าน', downNote: 'ไส้ขนธรรมชาติ เบาและอุ่น', measTitle: 'ขนาดจริง', infoTitle: 'รายละเอียด', brandAll: 'ทุกแบรนด์',
       toastSold: 'ขายแล้ว · อัปเดตหน้าเว็บแล้ว', toastRestore: 'เปิดขายอีกครั้งแล้ว', toastSaveFail: 'บันทึกไม่สำเร็จ · ตรวจสอบอินเทอร์เน็ต',
@@ -54,7 +54,7 @@
       toastAcctCopyFail: 'คัดลอกไม่สำเร็จ กรุณาคัดลอกเลขที่บัญชีเอง'
     },
     ko: {
-      tryHead: '옷을 누르면 입어 봐 드려요', trySee: '자세히 보기', shopBy: '스타일로 찾기', allHead: '전체 상품', tCrop: '짧은 기장 65cm 이하',
+      tryHead: '옷을 누르면 입어 봐 드려요', sexW: '여자', sexM: '남자', sexLabel: '모델 고르기', trySee: '자세히 보기', shopBy: '스타일로 찾기', allHead: '전체 상품', tCrop: '짧은 기장 65cm 이하',
       searchPh: '브랜드·상품명·품번 검색',
       chipAll: '전체',
       add: '장바구니 담기', inCart: '담았어요 · 보기', sold: '판매완료',
@@ -90,7 +90,7 @@
       toastAcctCopyFail: '복사에 실패했어요. 계좌번호를 직접 복사해 주세요'
     },
     en: {
-      tryHead: 'Tap a jacket to see it on', trySee: 'See details', shopBy: 'Shop by style', allHead: 'All items', tCrop: 'Short, 65 cm or less',
+      tryHead: 'Tap a jacket to see it on', sexW: 'Women', sexM: 'Men', sexLabel: 'Choose a model', trySee: 'See details', shopBy: 'Shop by style', allHead: 'All items', tCrop: 'Short, 65 cm or less',
       searchPh: 'Search brand or product code',
       chipAll: 'All',
       add: 'Add to cart', inCart: 'In cart', sold: 'Sold',
@@ -359,25 +359,46 @@
   /* 모델 사진 줄에는 여자 모델 착용 사진만 쓴다 */
   function womenFits(p) { return p.gallery.filter(function (g) { return g.kind === 'fit' && !/fit_m\//.test(g.src); }); }
   /* ── 입어보기: 채널 주인 사진은 모두 같은 자리에서 찍혀, 사진만 바꾸면 옷이 갈아입혀진다 ── */
-  var tryCode = '';
+  var tryCode = '', sex = 'w';   /* w 채널 주인 · m 남자 모델 */
   function tryItems() {
     var first = PICK_CODES.map(function (c) { return BY_CODE[c]; });
     return first.concat(PRODUCTS).filter(function (p, i, a) { return p && a.indexOf(p) === i && !sold[p.code] && ownerFit(p); });
   }
   /* C069 는 다른 모델 사진이라 뺀다 */
-  function ownerFit(p) { var f = p.code === 'C069' ? null : womenFits(p)[0]; return f ? f.src : ''; }
+  function fitOf(p, x) {
+    var f = p.code === 'C069' ? null : p.gallery.filter(function (g) { return g.kind === 'fit' && /fit_m\//.test(g.src) === (x === 'm'); })[0];
+    return f ? f.src : '';
+  }
+  function ownerFit(p) { return fitOf(p, sex); }
+  function hasSex(x) { return PRODUCTS.some(function (p) { return !sold[p.code] && fitOf(p, x); }); }
+  function sexHtml() {
+    if (!hasSex('w') || !hasSex('m')) return '';
+    return '<div class="sex" role="group" aria-label="' + esc(L().sexLabel) + '">' + [['w', L().sexW], ['m', L().sexM]].map(function (x) {
+      return '<button type="button" data-sex="' + x[0] + '" aria-pressed="' + (sex === x[0]) + '">' + esc(x[1]) + '</button>';
+    }).join('') + '</div>';
+  }
+  /* 모델을 바꿔도 그 모델 사진이 있는 옷이면 같은 옷을 그대로 입고 있다 */
+  function setSex(x) {
+    if (x === sex) return;
+    sex = x;
+    viewEl.querySelector('.picks').outerHTML = pickHtml();
+    bindHomePicks();
+    var sc = viewEl.querySelector('.picks-scroll'), on = viewEl.querySelector('.hang.on');
+    if (sc && on) sc.scrollLeft = on.offsetLeft - (sc.clientWidth - on.offsetWidth) / 2;
+  }
   function tagHtml(p) {
     return '<div class="tag-t"><b>' + esc(p.brand) + '</b><span>' + esc(pname(p)) + '</span><em>' + esc(L().size) + ' ' + esc(p.size) + (p.down ? ' · ' + esc(downLabel(p)) : '') + '</em></div>' +
       '<div class="tag-p">' + priceHtml(p) + '</div>' +
       '<button type="button" class="tag-go" data-open="' + p.code + '">' + esc(L().trySee) + '</button>';
   }
   function pickHtml() {
+    if (!hasSex(sex) && hasSex(sex === 'w' ? 'm' : 'w')) sex = sex === 'w' ? 'm' : 'w';
     var items = tryItems();
     if (!items.length) return '<section class="picks" hidden></section>';
     var cur = items.filter(function (p) { return p.code === tryCode; })[0] || items[0];
     tryCode = cur.code;
     return '<section class="picks" aria-label="' + esc(L().tryHead) + '">' +
-      '<div class="room" id="room"><img class="room-i on" src="' + ownerFit(cur) + '" alt="' + esc(cur.code + ' ' + cur.brand + ' ' + pname(cur)) + '" width="823" height="1000"></div>' +
+      '<div class="room' + (sex === 'm' ? ' man' : '') + '" id="room"><img class="room-i on" src="' + ownerFit(cur) + '" alt="' + esc(cur.code + ' ' + cur.brand + ' ' + pname(cur)) + '" width="823" height="1000"></div>' + sexHtml() +
       '<div class="tag" id="tag" aria-live="polite">' + tagHtml(cur) + '</div>' +
       '<h1>' + esc(L().tryHead) + '</h1>' +
       '<div class="picks-scroll"><div class="rail">' + items.map(function (p) {
@@ -520,6 +541,7 @@
   }
   function bindHomePicks() {
     viewEl.querySelectorAll('[data-try]').forEach(function (b) { b.addEventListener('click', function () { wear(b.dataset.try); }); });
+    viewEl.querySelectorAll('[data-sex]').forEach(function (b) { b.addEventListener('click', function () { setSex(b.dataset.sex); }); });
     var go = viewEl.querySelector('#tag [data-open]');
     if (go) go.addEventListener('click', onOpenClick);
     var room = $('room'), x0 = null, y0 = 0;
