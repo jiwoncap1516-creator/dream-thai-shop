@@ -239,6 +239,16 @@
     if (cw) cw.innerHTML = cartBarHtml();
     var hc = viewEl.querySelector('.cartbtn b');
     if (hc) hc.textContent = cart.length;
+    bindGrid();
+  }
+  function bindGrid() {
+    var grid = $('grid');
+    if (grid) {
+      grid.querySelectorAll('[data-open]').forEach(function (b) { b.addEventListener('click', onOpenClick); });
+      grid.querySelectorAll('[data-add]').forEach(function (b) { b.addEventListener('click', onAddClick); });
+    }
+    var cw = $('cartwrap');
+    if (cw) cw.querySelectorAll('[data-go="cart"]').forEach(function (b) { b.addEventListener('click', onGoCart); });
   }
   function renderHome() {
     bindImgFallback();
@@ -507,36 +517,35 @@
     viewEl.querySelectorAll('[data-lang]').forEach(function (b) {
       b.addEventListener('click', function () { setLang(b.dataset.lang); });
     });
-    viewEl.querySelectorAll('[data-go="cart"]').forEach(function (b) {
-      b.addEventListener('click', function () { location.hash = '#/cart'; });
-    });
+    viewEl.querySelectorAll('[data-go="cart"]').forEach(function (b) { b.addEventListener('click', onGoCart); });
     viewEl.querySelectorAll('[data-go="home"]').forEach(function (b) {
       b.addEventListener('click', function () { location.hash = '#/'; });
     });
     viewEl.querySelectorAll('[data-back]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        if (window.history.length > 1) window.history.back();
-        else location.hash = '#/';
-      });
+      b.addEventListener('click', onBack);
     });
-    viewEl.querySelectorAll('[data-open]').forEach(function (b) {
-      b.addEventListener('click', function (ev) {
-        ev.stopPropagation();
-        openDetail(b.dataset.open);
-      });
-    });
-    viewEl.querySelectorAll('[data-add]').forEach(function (b) {
-      b.addEventListener('click', function (ev) {
-        ev.stopPropagation();
-        var code = b.dataset.add;
-        if (sold[code]) return;
-        if (cart.indexOf(code) >= 0) { location.hash = '#/cart'; return; }
-        addToCart(code);
-        showToast(L().toastAdded);
-        if (currentView.name === 'detail') renderDetail(code);
-        else updateHomeGrid();
-      });
-    });
+    viewEl.querySelectorAll('[data-open]').forEach(function (b) { b.addEventListener('click', onOpenClick); });
+    viewEl.querySelectorAll('[data-add]').forEach(function (b) { b.addEventListener('click', onAddClick); });
+  }
+  function onGoCart() { location.hash = '#/cart'; }
+  function onBack() {
+    if (window.history.length > 1) window.history.back();
+    else location.hash = '#/';
+  }
+  function onOpenClick(ev) {
+    ev.stopPropagation();
+    openDetail(this.dataset.open);
+  }
+  function onAddClick(ev) {
+    ev.stopPropagation();
+    var b = this;
+    var code = b.dataset.add;
+    if (sold[code]) return;
+    if (cart.indexOf(code) >= 0) { location.hash = '#/cart'; return; }
+    addToCart(code);
+    showToast(L().toastAdded);
+    if (currentView.name === 'detail') renderDetail(code);
+    else updateHomeGrid();
   }
   function openDetail(code) {
     if (currentView.name === 'home') homeScroll = window.scrollY;
