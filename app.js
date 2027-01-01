@@ -104,7 +104,7 @@
 
   var PAY = [
     {
-      key: 'kakao', num: '3333287949518',
+      key: 'kakao', num: '3333287949518', holder: '박지원(드림DREAM STUDIO VINTAGE)',
       label: {
         th: 'โอนเงินวอน · KakaoBank (카카오뱅크)',
         ko: '원화 입금 · 카카오뱅크',
