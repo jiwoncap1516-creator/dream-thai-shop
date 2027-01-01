@@ -314,7 +314,9 @@
   }
   function qlabel(q) { return q[lang] || q.th; }
   function quickHtml() {
-    return QUICK.map(function (q) {
+    /* 착용 사진이 4벌 모이기 전에는 그 단추를 숨긴다 */
+    var worn = PRODUCTS.filter(function (p) { return p.hasFit; }).length;
+    return QUICK.filter(function (q) { return q.key !== 'fit' || worn >= 4; }).map(function (q) {
       return '<button type="button" class="qchip' + (activeQuick === q.key ? ' on' : '') + '" data-quick="' + q.key + '">' + esc(qlabel(q)) + '</button>';
     }).join('');
   }
@@ -365,7 +367,7 @@
     var looks = items.filter(function (p) { return /\/model\//.test(womenFits(p)[0].src); });
     var book = looks.length >= 4;
     items = (book ? looks : looks.concat(items.filter(function (p) { return looks.indexOf(p) < 0; }))).slice(0, 12);
-    if (!items.length) return '';
+    if (!items.length || (KR && !book)) return '';
     var title = book ? '입은 모습' : L().pickTitle;
     return '<section class="picks' + (book ? ' book' : '') + '" aria-label="' + esc(title) + '"><h2>' + esc(title) + '</h2>' +
       '<div class="picks-scroll"><div class="picks-track">' +
@@ -1335,6 +1337,11 @@
           p.gallery = p.gallery.filter(function (g) { return g.kind !== 'fit'; });
           p.gallery.splice(at || 1, 0, { src: MODEL_DIR + p.code + '.jpg', kind: 'fit' });
           p.hasFit = true;
+        }
+        if (KR) {
+          /* 한국샵은 거울 사진을 쓰지 않는다. 메인 모델(C069)과 새 화보(img/model/)만 남긴다 */
+          p.gallery = p.gallery.filter(function (g) { return g.kind !== 'fit' || /\/model\/|fit\/C069/.test(g.src); });
+          p.hasFit = p.gallery.some(function (g) { return g.kind === 'fit'; });
         }
         p.descKo = p.descKo.replace(/거울솜털|거깃솜털/g, '거위솜털').replace(/거울깃털|거깃깃털/g, '거위깃털');   /* 표기 오류 바로잡기 */
         p.down = downOf(p);
