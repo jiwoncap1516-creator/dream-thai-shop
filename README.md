@@ -7,9 +7,16 @@
 | `/kr/` | 한국샵으로 바로 이동. 카톡 공유용 한국어 미리보기 | `kr/` |
 | `/classic.html` | 예전 디자인 보관본 | `app.js`, `style.css` |
 
+## 역할
+
+- **피클: 상품관리.** 상품 추가·가격·품절·사진 (`data/`, `img/`), 한국샵 화보 (`shop-kr/img/model/품번.jpg` 와 `list.json`, 지원님 확인 뒤). 바로 실제 샵에 나온다.
+- **클로드: 만들기.** 화면 디자인과 기능 (`index.html`, `shop-kr/`·`shop-th/` 의 `app.js`·`style.css`, `renewal/`, `renewal-th/`, `kr/`).
+- 서로 맡은 파일이 아닌 것을 바꿔야 하면 지원님에게 먼저 말한다. 올리기 전에는 항상 최신본을 받는다.
+
+## 만들 때
+
 - `index.html` 이 주소를 보고 알맞은 폴더를 부른다. 상품·품절·사진은 예전처럼 `data/`, `img/` 를 같이 쓴다.
 - **고칠 때는 시안 폴더(`renewal/` 한국, `renewal-th/` 태국)에서 먼저 고치고**, 확인받은 뒤 `shop-kr/`, `shop-th/` 로 옮긴다. 옮기면 `index.html` 의 `SHOP_V` 숫자를 올린다.
-- 한국샵 화보도 `renewal/img/model/` 에 먼저 넣고, 확인 뒤 `shop-kr/img/model/` 로 옮긴다.
 - 되돌리기: `classic.html` 내용을 `index.html` 로 바꾼다. 전체 보관본은 `backup-before-renewal-20270101` 가지에 있다.
 
 ---
