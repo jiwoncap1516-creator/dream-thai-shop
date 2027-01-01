@@ -32,7 +32,11 @@
       emptyCartTitle: 'ตะกร้าว่าง', emptyCartSub: 'เลือกสินค้าที่ชอบแล้วเพิ่มลงตะกร้าได้เลย',
       goShop: 'เลือกสินค้า', removedToast: 'สินค้าที่ขายแล้วถูกนำออกจากตะกร้า',
       orderHeader: 'สั่งซื้อจากเว็บ ดรีมห้องเสื้อ',
-      orderTotalPrefix: function (n) { return 'รวม ' + n + ' ชิ้น · '; }
+      orderTotalPrefix: function (n) { return 'รวม ' + n + ' ชิ้น · '; },
+      payTitle: 'ช่องทางโอนเงิน', acctHolder: 'ชื่อบัญชี', copy: 'คัดลอก',
+      qrAlt: 'QR โอนเงิน ธนาคารกสิกรไทย', closeLabel: 'ปิด',
+      toastAcctCopied: 'คัดลอกเลขที่บัญชีแล้ว',
+      toastAcctCopyFail: 'คัดลอกไม่สำเร็จ กรุณาคัดลอกเลขที่บัญชีเอง'
     },
     ko: {
       searchPh: '브랜드·상품명·품번 검색',
@@ -59,7 +63,11 @@
       emptyCartTitle: '장바구니가 비어 있어요', emptyCartSub: '마음에 드는 상품을 담아 보세요',
       goShop: '상품 보기', removedToast: '판매완료된 상품은 장바구니에서 제외했습니다',
       orderHeader: 'ดรีมห้องเสื้อ 웹샵 주문',
-      orderTotalPrefix: function (n) { return '합계 ' + n + '개 · '; }
+      orderTotalPrefix: function (n) { return '합계 ' + n + '개 · '; },
+      payTitle: '입금 계좌 안내', acctHolder: '예금주', copy: '복사',
+      qrAlt: '카시콘은행 송금 QR', closeLabel: '닫기',
+      toastAcctCopied: '계좌번호를 복사했습니다',
+      toastAcctCopyFail: '복사에 실패했어요. 계좌번호를 직접 복사해 주세요'
     },
     en: {
       searchPh: 'Search brand or product code',
@@ -86,9 +94,33 @@
       emptyCartTitle: 'Your cart is empty', emptyCartSub: 'Add items you like and order them via Messenger',
       goShop: 'Browse items', removedToast: 'Sold items were removed from your cart',
       orderHeader: 'Order from ดรีมห้องเสื้อ web shop',
-      orderTotalPrefix: function (n) { return 'Total ' + n + ' item' + (n === 1 ? '' : 's') + ' · '; }
+      orderTotalPrefix: function (n) { return 'Total ' + n + ' item' + (n === 1 ? '' : 's') + ' · '; },
+      payTitle: 'Payment Info', acctHolder: 'Account holder', copy: 'Copy',
+      qrAlt: 'Kasikornbank transfer QR', closeLabel: 'Close',
+      toastAcctCopied: 'Account number copied',
+      toastAcctCopyFail: 'Copy failed. Please copy the account number manually.'
     }
   };
+
+  var PAY = [
+    {
+      key: 'kakao', num: '3333287949518',
+      label: {
+        th: 'โอนเงินวอน · KakaoBank (카카오뱅크)',
+        ko: '원화 입금 · 카카오뱅크',
+        en: 'KRW Transfer · KakaoBank'
+      }
+    },
+    {
+      key: 'kbank', num: '2258031582', holder: 'ธนพร สุนรกุมภ์',
+      label: {
+        th: 'โอนเงินบาท · ธนาคารกสิกรไทย (KBank)',
+        ko: '바트 입금 · 카시콘은행 (KBank)',
+        en: 'THB Transfer · Kasikornbank (KBank)'
+      },
+      qr: 'img/kbank_qr.jpg'
+    }
+  ];
 
   var SVG = {
     bag: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 8.5h14.4l-1.2 11.5H6L4.8 8.5z"/><path d="M8.8 8.5V6.6a3.2 3.2 0 0 1 6.4 0v1.9"/></svg>',
@@ -100,6 +132,7 @@
     plus: '<svg viewBox="0 0 24 24" fill="none" stroke="#052218" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="#075E43" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
     close: '<svg viewBox="0 0 24 24" fill="none" stroke="#5E6763" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    copy: '<svg viewBox="0 0 24 24" fill="none" stroke="#052218" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.6"/><path d="M5.6 15H5a1.6 1.6 0 0 1-1.6-1.6V5A1.6 1.6 0 0 1 5 3.4h8.4A1.6 1.6 0 0 1 15 5v.6"/></svg>',
     messenger: '<svg viewBox="0 0 24 24" fill="none"><path d="M12 2.6C6.6 2.6 2.2 6.6 2.2 11.6c0 2.8 1.4 5.3 3.6 6.9v3.2l3.2-1.8c1 .3 2 .4 3 .4 5.4 0 9.8-4 9.8-8.9S17.4 2.6 12 2.6z" fill="#052218"/><path d="M6.6 14.6l4.6-4.9 2.6 2.4 3.9-2.6-4.6 4.9-2.6-2.4-3.9 2.6z" fill="#2EE6A4"/></svg>'
   };
 
@@ -466,6 +499,34 @@
     return { html: blocks.join(''), text: textLines.join('\n'), krw: t.krw, thb: t.thb };
   }
 
+  function paySectionHtml() {
+    var l = L();
+    var cards = PAY.map(function (a) {
+      var label = a.label[lang] || a.label.th;
+      var qrAlt = l.qrAlt;
+      return '<div class="paycard" data-pay="' + a.key + '">' +
+        '<div class="pc-label">' + esc(label) + '</div>' +
+        (a.holder ? '<div class="pc-holder"><span>' + esc(l.acctHolder) + '</span><b>' + esc(a.holder) + '</b></div>' : '') +
+        '<div class="pc-row">' +
+          '<div class="pc-num">' + esc(a.num) + '</div>' +
+          '<button type="button" class="pc-copy" data-copy="' + esc(a.num) + '" aria-label="' + esc(l.copy + ' ' + a.num) + '">' + SVG.copy + '<span>' + esc(l.copy) + '</span></button>' +
+        '</div>' +
+        (a.qr ? '<button type="button" class="pc-qr" data-qr aria-label="' + esc(qrAlt) + '"><img src="' + a.qr + '" width="1200" height="800" alt="' + esc(qrAlt) + '" decoding="async"></button>' : '') +
+      '</div>';
+    }).join('');
+    return '<div class="paysection" id="paysection">' +
+      '<div class="payhead"><span class="pi" aria-hidden="true">💳</span><span class="pt">' + esc(l.payTitle) + '</span></div>' +
+      '<div class="paycards">' + cards + '</div>' +
+    '</div>';
+  }
+  function qrModalHtml() {
+    var l = L();
+    return '<div class="qr-modal" id="qrModal" hidden role="dialog" aria-modal="true" aria-label="' + esc(l.qrAlt) + '">' +
+      '<button type="button" class="qm-close" data-qr-close aria-label="' + esc(l.closeLabel) + '">' + SVG.close + '</button>' +
+      '<img src="img/kbank_qr.jpg" width="1200" height="800" alt="' + esc(l.qrAlt) + '">' +
+    '</div>';
+  }
+
   function renderCart() {
     bindImgFallback();
     var l = L();
@@ -533,11 +594,13 @@
           '<div class="step"><b>3</b><span>' + esc(l.steps[2]) + '</span></div>' +
         '</div>' +
         '<div class="chatnote"><i></i>' + esc(l.chatnote) + '</div>' +
+        paySectionHtml() +
         '<div class="cartfoot">' +
           noticeHtml('incart') +
           '<button type="button" class="cta" id="cta">' + SVG.messenger + esc(l.cta) + '</button>' +
           '<div class="cta-help">' + esc(l.ctaHelp) + '</div>' +
         '</div>' +
+        qrModalHtml() +
       '</section>';
 
     viewEl.querySelectorAll('[data-rm]').forEach(function (b) {
@@ -554,6 +617,19 @@
       var msg = orderParts().text;
       copyAndOpen(msg);
     });
+    viewEl.querySelectorAll('[data-copy]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        copyText(b.dataset.copy).then(function (ok) {
+          showToast(ok ? L().toastAcctCopied : L().toastAcctCopyFail);
+        });
+      });
+    });
+    var qrBtn = viewEl.querySelector('[data-qr]');
+    var qrModal = $('qrModal');
+    if (qrBtn && qrModal) {
+      qrBtn.addEventListener('click', function () { qrModal.hidden = false; });
+      qrModal.addEventListener('click', function () { qrModal.hidden = true; });
+    }
     bindCommon();
   }
 
