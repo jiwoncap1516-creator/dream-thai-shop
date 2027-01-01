@@ -338,7 +338,8 @@
   function availCount() { return PRODUCTS.filter(function (p) { return !sold[p.code]; }).length; }
   /* 거울 사진은 사람이 크게 보이도록 아치 안에서 확대한다 (C069 는 다른 구도) */
   function mirrorHtml(src, p) {
-    return '<span class="mir' + (/C069|\/model\//.test(src) ? ' near' : /fit_m\//.test(src) ? ' m' : '') + '"><img src="' + src + '" alt="' + esc(p.code + ' ' + p.brand + ' ' + pname(p)) + '" loading="lazy" width="823" height="1000"></span>';
+    if (/\/model\//.test(src)) return '<span class="look"><img src="' + src + '" alt="' + esc(p.code + ' ' + p.brand + ' ' + pname(p)) + '" loading="lazy" width="1080" height="1350"></span>';
+    return '<span class="mir' + (/C069/.test(src) ? ' near' : /fit_m\//.test(src) ? ' m' : '') + '"><img src="' + src + '" alt="' + esc(p.code + ' ' + p.brand + ' ' + pname(p)) + '" loading="lazy" width="823" height="1000"></span>';
   }
   function matchQuick(p, key) {
     if (key === 'all') return true;
@@ -359,9 +360,14 @@
   function womenFits(p) { return p.gallery.filter(function (g) { return g.kind === 'fit' && !/fit_m\//.test(g.src); }); }
   function pickHtml() {
     var first = PICK_CODES.map(function (c) { return BY_CODE[c]; });
-    var items = first.concat(PRODUCTS).filter(function (p, i, a) { return p && p.code !== HERO_CODE && womenFits(p).length && !sold[p.code] && a.indexOf(p) === i; }).slice(0, 12);
+    var items = first.concat(PRODUCTS).filter(function (p, i, a) { return p && p.code !== HERO_CODE && womenFits(p).length && !sold[p.code] && a.indexOf(p) === i; });
+    /* 새 화보가 4장 이상 모이면 거울 사진은 빼고 화보만 보여 준다 */
+    var looks = items.filter(function (p) { return /\/model\//.test(womenFits(p)[0].src); });
+    var book = looks.length >= 4;
+    items = (book ? looks : looks.concat(items.filter(function (p) { return looks.indexOf(p) < 0; }))).slice(0, 12);
     if (!items.length) return '';
-    return '<section class="picks" aria-label="' + esc(L().pickTitle) + '"><h2>' + esc(L().pickTitle) + '</h2>' +
+    var title = book ? '입은 모습' : L().pickTitle;
+    return '<section class="picks' + (book ? ' book' : '') + '" aria-label="' + esc(title) + '"><h2>' + esc(title) + '</h2>' +
       '<div class="picks-scroll"><div class="picks-track">' +
       items.map(function (p, i) {
         var fits = womenFits(p);

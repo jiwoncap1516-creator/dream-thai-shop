@@ -55,6 +55,9 @@ input { font: inherit; color: inherit; }
 .mir img { width: 178%; max-width: none; height: auto; margin: -76% 0 0 -41%; }
 .mir.m img { margin-left: -51%; margin-top: -73%; }
 .mir.near img { width: 100%; height: 100%; margin: 0; object-fit: cover; }
+.look { display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #E9E7E2; }
+.look img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.picks.book .pick { width: min(66vw, 300px); flex: 0 0 auto; }
 .pick-brand { margin-top: 10px; font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pick-price { font-size: 14px; font-variant-numeric: tabular-nums; }
 
