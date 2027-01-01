@@ -15,6 +15,8 @@
       detail: 'รายละเอียดสินค้า', used: 'มือสอง', tryOn: 'ลองสวม',
       size: 'ไซส์', real: 'ขนาดจริง',
       notice: 'สินค้ามือสองมีอย่างละ 1 ตัว · ให้สิทธิ์ตามลำดับการโอนเงินนะคะ',
+      pickTitle: 'คัดพิเศษวันนี้ · Today\'s Pick', pickHint: 'ปัดดู ›', fitBadge: 'ลองสวม',
+      toastSold: 'ขายแล้ว · อัปเดตหน้าเว็บแล้ว', toastRestore: 'เปิดขายอีกครั้งแล้ว', toastSaveFail: 'บันทึกไม่สำเร็จ · ตรวจสอบอินเทอร์เน็ต',
       measTop: ['อก (หน้าผ้า)', 'ยาว'], measPants: ['รอบเอว (วัดด้านเดียว)', 'ยาว'],
       cartTitle: 'ตะกร้าของคุณ', back: 'ย้อนกลับ', cart: 'ตะกร้า', qty: 'จำนวน',
       cartBar: function (n) { return 'ตะกร้า ' + n + ' ชิ้น'; },
@@ -48,6 +50,8 @@
       detail: '상품 상세', used: '중고', tryOn: '착샷',
       size: '사이즈', real: '실측',
       notice: '중고 단벌 상품 · 온라인몰 특성상 입금순 판매됩니다',
+      pickTitle: '오늘의 픽 · Today\'s Pick', pickHint: '옆으로 ›', fitBadge: '착샷',
+      toastSold: '품절 처리 완료 · ขายแล้ว', toastRestore: '판매중 복구 완료', toastSaveFail: '저장 실패 · 인터넷 연결을 확인해 주세요',
       measTop: ['가단(가슴단면)', '총장'], measPants: ['허리단면', '총장'],
       cartTitle: '장바구니', back: '뒤로', cart: '장바구니', qty: '수량',
       cartBar: function (n) { return '장바구니 ' + n + '개'; },
@@ -81,6 +85,8 @@
       detail: 'Product Details', used: 'Pre-owned', tryOn: 'Fit',
       size: 'Size', real: 'Measure',
       notice: 'Pre-owned single piece · Sold strictly on a first-paid basis',
+      pickTitle: 'Today\'s Pick', pickHint: 'Swipe ›', fitBadge: 'Fit',
+      toastSold: 'Marked as sold · ขายแล้ว', toastRestore: 'Back on sale', toastSaveFail: 'Could not save · check your connection',
       measTop: ['Chest (flat)', 'Length'], measPants: ['Waist (flat)', 'Length'],
       cartTitle: 'Your Cart', back: 'Back', cart: 'Cart', qty: 'Qty',
       cartBar: function (n) { return 'Cart · ' + n + ' item' + (n === 1 ? '' : 's'); },
@@ -144,15 +150,28 @@
     copy: '<svg viewBox="0 0 24 24" fill="none" stroke="#052218" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.6"/><path d="M5.6 15H5a1.6 1.6 0 0 1-1.6-1.6V5A1.6 1.6 0 0 1 5 3.4h8.4A1.6 1.6 0 0 1 15 5v.6"/></svg>',
     messenger: '<svg viewBox="0 0 24 24" fill="none"><path d="M12 2.6C6.6 2.6 2.2 6.6 2.2 11.6c0 2.8 1.4 5.3 3.6 6.9v3.2l3.2-1.8c1 .3 2 .4 3 .4 5.4 0 9.8-4 9.8-8.9S17.4 2.6 12 2.6z" fill="#052218"/><path d="M6.6 14.6l4.6-4.9 2.6 2.4 3.9-2.6-4.6 4.9-2.6-2.4-3.9 2.6z" fill="#2EE6A4"/></svg>',
     messengerBlue: '<svg viewBox="0 0 24 24" fill="none"><path d="M12 2.6C6.6 2.6 2.2 6.6 2.2 11.6c0 2.8 1.4 5.3 3.6 6.9v3.2l3.2-1.8c1 .3 2 .4 3 .4 5.4 0 9.8-4 9.8-8.9S17.4 2.6 12 2.6z" fill="#0084FF"/><path d="M6.6 14.6l4.6-4.9 2.6 2.4 3.9-2.6-4.6 4.9-2.6-2.4-3.9 2.6z" fill="#FFFFFF"/></svg>',
-    facebook: '<svg viewBox="0 0 24 24" fill="none"><path d="M12 2C6.5 2 2 6.5 2 12c0 5 3.7 9.1 8.4 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7C18.3 21.1 22 17 22 12c0-5.5-4.5-10-10-10z" fill="#052218"/></svg>'
+    facebook: '<svg viewBox="0 0 24 24" fill="none"><path d="M12 2C6.5 2 2 6.5 2 12c0 5 3.7 9.1 8.4 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7C18.3 21.1 22 17 22 12c0-5.5-4.5-10-10-10z" fill="#052218"/></svg>',
+    /* v2: 단색으로 깨지던 ✨ 이모지 대신 쓰는 선명한 민트 별(스파클) 인라인 SVG — 색은 currentColor 로 따라간다 */
+    spark: '<svg class="spk-svg" viewBox="0 0 24 24" width="11" height="11" aria-hidden="true" focusable="false"><path d="M12 1.4c.6 6 4.6 10 10.6 10.6-6 .6-10 4.6-10.6 10.6C11.4 16.6 7.4 12.6 1.4 12 7.4 11.4 11.4 7.4 12 1.4Z" fill="currentColor"/></svg>'
   };
 
-  var viewEl, toastEl, toastTimer;
+  var viewEl, toastEl, toastTimer, adminRoot;
   var data = null, PRODUCTS = [], BY_CODE = {}, CHIPS = [];
-  var sold = {};
+  /* 품절 = data/sold.json(배포 시드) ∪ Firestore sold − removed  (관리자 보드가 실시간으로 더하고 뺀다) */
+  var fileSold = {}, remoteSold = {}, remoteRemoved = {}, sold = {};
   var lang = 'th';
   var cart = [];
   var activeChip = 'all', query = '';
+  var activeQuick = 'all';
+  var QUICK = [
+    { key: 'all', th: 'ทั้งหมด', ko: '전체', en: 'All', count: 96 },
+    { key: 'fit', th: '🔥 มีรูปสวมใส่', ko: '🔥 착샷 있음', en: '🔥 With fit', count: 24 },
+    { key: 'padding', th: '🧥 แพดดิ้ง', ko: '🧥 패딩·다운', en: '🧥 Padding·Down' },
+    { key: 'crop', th: '💕 ครอป/สั้น', ko: '💕 크롭·숏', en: '💕 Crop·Short' },
+    { key: 'brown', th: '🤎 น้ำตาล·ครีม', ko: '🤎 브라운·아이보리', en: '🤎 Brown·Ivory' },
+    { key: 'bw', th: '🖤 ดำ·ขาว', ko: '🖤 블랙·화이트', en: '🖤 Black·White' }
+  ];
+  var PICK_CODES = ['B116', 'B124', 'B120', 'B088', 'C017'];
   var galleryIdx = 0, currentCode = null;
   var currentView = { name: 'home', code: null };
   var homeScroll = 0, removedNotice = false;
@@ -219,10 +238,51 @@
     return '<button type="button" class="cartbtn" data-go="cart" aria-label="' + esc(L().cart) + '">' + SVG.bag + '<b>' + cart.length + '</b></button>';
   }
   function chipsHtml() {
-    return CHIPS.map(function (c) {
+    // v2 시안: 상단 퀵 필터 줄이 '전체' 선택을 담당하므로 브랜드 줄의 맨 앞 '전체' 칩은 중복이라 생략
+    return CHIPS.filter(function (c) { return c.key !== 'all'; }).map(function (c) {
       return '<button type="button" class="chip' + (activeChip === c.key ? ' on' : '') + '" data-chip="' + esc(c.key) + '">' +
         esc(chipLabel(c)) + ' <i>(' + c.count + ')</i></button>';
     }).join('');
+  }
+  function qlabel(q) { return q[lang] || q.th; }
+  function quickHtml() {
+    return QUICK.map(function (q) {
+      return '<button type="button" class="qchip' + (activeQuick === q.key ? ' on' : '') + '" data-quick="' + q.key + '">' +
+        esc(qlabel(q)) + (q.count != null ? ' <i>(' + q.count + ')</i>' : '') + '</button>';
+    }).join('');
+  }
+  function matchQuick(p, key) {
+    if (key === 'all') return true;
+    if (key === 'fit') return !!p.hasFit;
+    if (key === 'padding') return /패딩|다운|푸퍼|파카|puffer|down|padding|ดาวน์/.test(p.nameKo + ' ' + p.nameTh + ' ' + p.nameEn);
+    /* 크롭·숏: 상의 총장 65cm 이하 (지원님 기준 '크롭(≤65cm)') 또는 이름에 크롭/숏 */
+    if (key === 'crop') return (p.mKind === 'top' && p.mLenCm > 0 && p.mLenCm <= 65) || /크롭|숏/.test(p.nameKo + ' ' + p.nameEn);
+    if (key === 'brown') return /브라운|아이보리|베이지|크림/.test(p.colorKo);
+    if (key === 'bw') return /블랙|화이트/.test(p.colorKo);
+    return true;
+  }
+  function pickFitSrc(p) {
+    for (var i = 0; i < p.gallery.length; i++) if (p.gallery[i].kind === 'fit') return p.gallery[i].src;
+    return '';
+  }
+  function pickHtml() {
+    var items = PICK_CODES.map(function (c) { return BY_CODE[c]; }).filter(function (p) { return p && p.hasFit; });
+    if (!items.length) return '';
+    return '<section class="picks" aria-label="' + esc(L().pickTitle) + '">' +
+      '<div class="picks-hd"><div class="picks-t"><span class="spk">' + SVG.spark + '</span>' + esc(L().pickTitle) + '</div><span class="picks-hint">' + esc(L().pickHint) + '</span></div>' +
+      '<div class="picks-scroll"><div class="picks-track">' +
+      items.map(function (p) {
+        var src = pickFitSrc(p) || p.img;
+        var isSold = !!sold[p.code];
+        return '<article class="pick' + (isSold ? ' sold' : '') + '" role="button" tabindex="0" data-open="' + p.code + '" aria-label="' + esc(p.code + ' ' + p.brand + ' ' + pname(p)) + '">' +
+          '<div class="pick-img"><img src="' + src + '" alt="' + esc(p.code + ' ' + p.brand + ' ' + pname(p)) + '" loading="eager" width="108" height="134">' +
+            '<span class="pick-code">' + esc(p.code) + '</span>' +
+            (isSold ? '<span class="pick-sold">' + esc(L().sold) + '</span>' : '') + '</div>' +
+          '<div class="pick-brand">' + esc(p.brand) + '</div>' +
+          '<div class="pick-price">₩' + fmt(p.price) + '<i>/</i><span class="thb">฿' + fmt(p.thb) + '</span></div>' +
+        '</article>';
+      }).join('') +
+      '</div></div></section>';
   }
   function matchQuery(p, q) {
     if (!q) return true;
@@ -235,6 +295,7 @@
   function filteredProducts() {
     return PRODUCTS.filter(function (p) {
       if (activeChip !== 'all' && p.group !== activeChip) return false;
+      if (!matchQuick(p, activeQuick)) return false;
       return matchQuery(p, query.trim());
     });
   }
@@ -253,6 +314,7 @@
       return '<article class="card' + (isSold ? ' sold' : '') + '" data-code="' + p.code + '">' +
         '<div class="pimg" data-open="' + p.code + '" role="button" tabindex="0" aria-label="' + esc(p.code + ' ' + p.brand + ' ' + pname(p)) + '">' +
           '<img src="' + p.img + '" data-fb="' + esc(p.imageUrl) + '" alt="' + esc(p.code + ' ' + p.brand + ' ' + pname(p)) + '" loading="lazy" width="176" height="220">' +
+          (p.hasFit ? '<span class="pfit">' + SVG.spark + esc(L().fitBadge) + '</span>' : '') +
           '<span class="pcode">' + esc(p.code) + '</span>' +
           '<span class="psize">' + esc(p.size) + '</span>' +
           (isSold ? '<span class="psold">' + esc(L().sold) + '</span>' : '') +
@@ -283,6 +345,13 @@
     var grid = $('grid');
     if (!grid) return;
     grid.innerHTML = cardsHtml(filteredProducts());
+    /* 오늘의 픽도 품절 상태를 같이 그린다 (스크롤 위치는 유지) */
+    var ps = viewEl.querySelector('.picks-scroll');
+    var psx = ps ? ps.scrollLeft : 0;
+    var picks = viewEl.querySelector('.picks');
+    if (picks) { picks.outerHTML = pickHtml(); bindHomePicks(); }
+    var ns = viewEl.querySelector('.picks-scroll');
+    if (ns && psx) ns.scrollLeft = psx;
     var scr = $('scr-home');
     if (scr) scr.classList.toggle('has-cart', cart.length > 0);
     var cw = $('cartwrap');
@@ -290,6 +359,9 @@
     var hc = viewEl.querySelector('.cartbtn b');
     if (hc) hc.textContent = cart.length;
     bindGrid();
+  }
+  function bindHomePicks() {
+    viewEl.querySelectorAll('.pick[data-open]').forEach(function (b) { b.addEventListener('click', onOpenClick); });
   }
   function bindGrid() {
     var grid = $('grid');
@@ -324,9 +396,11 @@
         '</header>' +
         coverHtml() +
         noticeHtml('') +
+        pickHtml() +
         '<div class="search">' + SVG.search +
           '<input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="' + esc(L().searchPh) + '" aria-label="' + esc(L().searchPh) + '" value="' + esc(query) + '">' +
         '</div>' +
+        '<div class="qwrap"><div class="qchips" id="qchips">' + quickHtml() + '</div></div>' +
         '<div class="chipwrap"><div class="chips" id="chips">' + chipsHtml() + '</div></div>' +
         '<div class="gridwrap"><div class="grid" id="grid">' + cardsHtml(filteredProducts()) + '</div></div>' +
         '<div id="cartwrap">' + cartBarHtml() + '</div>' +
@@ -344,6 +418,18 @@
         updateHomeGrid();
       });
     });
+    viewEl.querySelectorAll('[data-quick]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        activeQuick = b.dataset.quick;
+        viewEl.querySelectorAll('[data-quick]').forEach(function (x) { x.classList.toggle('on', x.dataset.quick === activeQuick); });
+        var qwrap = viewEl.querySelector('.qwrap');
+        if (qwrap) b.scrollIntoView({ inline: 'center', block: 'nearest' });
+        updateHomeGrid();
+      });
+    });
+    bindHomePicks();
+    var br = viewEl.querySelector('.brand');
+    if (br) br.addEventListener('click', onBrandTap);
     bindCommon();
   }
 
@@ -358,6 +444,7 @@
     var g = gal[galleryIdx];
     var inCart = cart.indexOf(code) >= 0;
     var isSold = !!sold[code];
+    detailSoldSnap = isSold;
     var fitIdx = -1;
     for (var i = 0; i < gal.length; i++) if (gal[i].kind === 'fit') { fitIdx = i; break; }
     var showLook = fitIdx >= 0 && galleryIdx !== fitIdx;
@@ -741,6 +828,286 @@
     else renderHome();
   }
 
+  /* ── 품절 상태 (파일 시드 ∪ Firestore) ─────── */
+  var detailSoldSnap = false;
+  function cloneMap(o) { var n = {}; Object.keys(o).forEach(function (k) { n[k] = o[k]; }); return n; }
+  function sameMap(a, b) {
+    var ka = Object.keys(a), kb = Object.keys(b);
+    if (ka.length !== kb.length) return false;
+    for (var i = 0; i < ka.length; i++) { if (!b[ka[i]]) return false; }
+    return true;
+  }
+  function recomputeSold() {
+    var o = {};
+    Object.keys(fileSold).forEach(function (c) { o[c] = 1; });
+    Object.keys(remoteSold).forEach(function (c) { o[c] = 1; });
+    Object.keys(remoteRemoved).forEach(function (c) { delete o[c]; });
+    sold = o;
+  }
+  function pruneCart() {
+    var before = cart.length;
+    cart = cart.filter(function (c) { return BY_CODE[c] && !sold[c]; });
+    if (cart.length !== before) { saveCart(); return true; }
+    return false;
+  }
+  function applySoldChange() {
+    recomputeSold();
+    var pruned = pruneCart();
+    if (pruned) showToast(L().removedToast);
+    if (adm.open) renderAdmList();
+    if (currentView.name === 'home') updateHomeGrid();
+    else if (currentView.name === 'detail') {
+      if (!!sold[currentView.code] !== detailSoldSnap) renderDetail(currentView.code);
+    } else if (currentView.name === 'cart' && pruned) renderCart();
+  }
+
+  /* ── Firebase 실시간 품절 (dream-karrot-shop · shops/dream-thai-shop 전용) ──
+     · config/sold       { sold: [품번...], removed: [품번...], updatedAt }
+     · sold_queue/{품번}  { code, seq, name, brand, nameTh, price, status:'pending', source:'webshop_admin', requestedAt }
+       → 5분 감시가 이 큐를 읽어 구제핏·네이버·번장을 자동 정리한다.
+     · 기존 dream-sales · dream-delivery 컬렉션은 절대 건드리지 않는다. */
+  var FB = {
+    conf: {
+      apiKey: 'AIzaSyBCHp7YWGhFD3lV7tHjDM5MMXDvDSv_nP4',
+      authDomain: 'dream-karrot-shop.firebaseapp.com',
+      projectId: 'dream-karrot-shop',
+      storageBucket: 'dream-karrot-shop.firebasestorage.app',
+      messagingSenderId: '388518468471',
+      appId: '1:388518468471:web:f8d5f901ca38d6f3369f72'
+    },
+    shop: ['shops', 'dream-thai-shop'],
+    started: false, state: 'idle', fs: null, db: null, ref: null,
+    snapSold: {}, snapRemoved: {}, unsub: null
+  };
+  (function () {
+    try {
+      var s = new URLSearchParams(location.search).get('shop') || '';
+      if (/^dream-thai-shop-test[0-9a-z-]*$/.test(s)) FB.shop = ['shops', s]; /* 테스트 구역 전용 */
+    } catch (e) {}
+  })();
+  function fbDoc(parts) { return FB.fs.doc.apply(null, [FB.db].concat(FB.shop, parts)); }
+  function cloudState(st) { FB.state = st; paintAdmState(); }
+
+  function cloudStart() {
+    if (FB.started) return;
+    FB.started = true;
+    cloudState('connecting');
+    Promise.all([
+      import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),
+      import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js'),
+      import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js')
+    ]).then(function (m) {
+      var appMod = m[0], authMod = m[1], fsMod = m[2];
+      var app = (appMod.getApps && appMod.getApps().length) ? appMod.getApp() : appMod.initializeApp(FB.conf);
+      FB.fs = fsMod;
+      FB.db = fsMod.getFirestore(app);
+      var auth = authMod.getAuth(app);
+      var signed = auth.currentUser ? Promise.resolve(auth.currentUser)
+        : authMod.signInAnonymously(auth).then(function (c) { return c.user; });
+      return signed.then(function () {
+        FB.ref = fbDoc(['config', 'sold']);
+        FB.unsub = fsMod.onSnapshot(FB.ref, function (snap) {
+          var d = (snap.exists() && snap.data()) || {};
+          var s = {}, r = {};
+          (Array.isArray(d.sold) ? d.sold : []).forEach(function (c) { if (c) s[c] = 1; });
+          (Array.isArray(d.removed) ? d.removed : []).forEach(function (c) { if (c) r[c] = 1; });
+          var unchanged = sameMap(s, remoteSold) && sameMap(r, remoteRemoved);
+          FB.snapSold = s; FB.snapRemoved = r;
+          remoteSold = cloneMap(s); remoteRemoved = cloneMap(r);
+          cloudState('live');
+          if (!unchanged) applySoldChange();
+        }, function (err) {
+          console.warn('[dts] firestore listen failed', err && err.message);
+          cloudState('error');
+        });
+      });
+    }).catch(function (e) {
+      console.warn('[dts] firebase load failed', e && e.message);
+      cloudState('error');
+    });
+  }
+
+  /* 품절 처리 → sold 에 추가 + sold_queue/{품번} pending (한 트랜잭션) */
+  function fbSetSold(code) {
+    if (!FB.db || !FB.ref) return Promise.reject(new Error('not connected'));
+    var fs = FB.fs, ref = FB.ref, now = Date.now(), p = BY_CODE[code] || {};
+    return fs.runTransaction(FB.db, function (tx) {
+      return tx.get(ref).then(function (snap) {
+        var d = (snap.exists() && snap.data()) || {};
+        var arr = (Array.isArray(d.sold) ? d.sold : []).slice();
+        if (arr.indexOf(code) < 0) arr.push(code);
+        var rem = (Array.isArray(d.removed) ? d.removed : []).filter(function (c) { return c !== code; });
+        tx.set(ref, { sold: arr, removed: rem, updatedAt: now }, { merge: true });
+        tx.set(fbDoc(['sold_queue', code]), {
+          code: code, seq: p.seq != null ? p.seq : null,
+          name: p.nameKo || p.nameEn || p.nameTh || '',
+          brand: p.brand || '', nameTh: p.nameTh || '', price: p.price != null ? p.price : null,
+          status: 'pending', source: 'webshop_admin', requestedAt: now
+        });
+        return true;
+      });
+    });
+  }
+  /* 판매중 복구 → sold 에서 제거 + 아직 pending 인 큐 문서 삭제 (감시가 처리하지 않게) */
+  function fbRestore(code) {
+    if (!FB.db || !FB.ref) return Promise.reject(new Error('not connected'));
+    var fs = FB.fs, ref = FB.ref, now = Date.now();
+    return fs.runTransaction(FB.db, function (tx) {
+      return tx.get(ref).then(function (snap) {
+        var d = (snap.exists() && snap.data()) || {};
+        var arr = (Array.isArray(d.sold) ? d.sold : []).filter(function (c) { return c !== code; });
+        var rem = (Array.isArray(d.removed) ? d.removed : []).slice();
+        if (fileSold[code] && rem.indexOf(code) < 0) rem.push(code);
+        tx.set(ref, { sold: arr, removed: rem, updatedAt: now }, { merge: true });
+        tx.delete(fbDoc(['sold_queue', code]));
+        return true;
+      });
+    });
+  }
+
+  /* ── 숨은 관리자: 로고 5번 탭(3초 내) → PIN 3535 → 품절 보드 ── */
+  var ADMIN_PIN = '3535';
+  var tapTimes = [];
+  var adm = { open: false, q: '', busy: {}, pin: '' };
+
+  function onBrandTap() {
+    var now = Date.now();
+    tapTimes = tapTimes.filter(function (t) { return now - t <= 3000; });
+    tapTimes.push(now);
+    if (tapTimes.length >= 5) { tapTimes = []; openPinModal(); }
+  }
+  function admRoot() { return adminRoot || (adminRoot = $('adminRoot')); }
+  function closeAdminRoot() {
+    adm.open = false; adm.pin = '';
+    var r = admRoot(); if (r) r.innerHTML = '';
+  }
+  function paintPin() {
+    var d = $('pinDots'); if (!d) return;
+    d.querySelectorAll('i').forEach(function (el, i) { el.classList.toggle('on', i < adm.pin.length); });
+    if (adm.pin.length < 4) { var e = $('pinErr'); if (e) e.textContent = ''; }
+  }
+  function onPinKey(k) {
+    if (k === 'cancel') { closeAdminRoot(); return; }
+    if (k === 'del') { adm.pin = adm.pin.slice(0, -1); paintPin(); return; }
+    if (adm.pin.length >= 4) return;
+    adm.pin += k;
+    paintPin();
+    if (adm.pin.length === 4) {
+      if (adm.pin === ADMIN_PIN) { adm.pin = ''; openAdminBoard(); }
+      else {
+        var err = $('pinErr'); if (err) err.textContent = 'PIN ไม่ถูกต้อง · PIN이 맞지 않아요';
+        var box = admRoot().querySelector('.pinbox');
+        if (box) { box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake'); }
+        adm.pin = '';
+        setTimeout(paintPin, 360);
+      }
+    }
+  }
+  function openPinModal() {
+    if (adm.open) return;
+    adm.pin = '';
+    var r = admRoot();
+    var keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'del', '0', 'cancel'].map(function (k) {
+      if (k === 'del') return '<button type="button" class="pin-k pin-alt" data-pin="del" aria-label="backspace">⌫</button>';
+      if (k === 'cancel') return '<button type="button" class="pin-k pin-alt pin-x" data-pin="cancel">닫기</button>';
+      return '<button type="button" class="pin-k" data-pin="' + k + '">' + k + '</button>';
+    }).join('');
+    r.innerHTML =
+      '<div class="ovl" id="pinOvl">' +
+        '<div class="pinbox" role="dialog" aria-modal="true" aria-label="관리자 PIN">' +
+          '<div class="pin-t">관리자 PIN <span>รหัสผู้ดูแล</span></div>' +
+          '<div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i></div>' +
+          '<div class="pin-err" id="pinErr"></div>' +
+          '<div class="pin-pad">' + keys + '</div>' +
+        '</div>' +
+      '</div>';
+    r.querySelector('#pinOvl').addEventListener('click', function (ev) { if (ev.target.id === 'pinOvl') closeAdminRoot(); });
+    r.querySelectorAll('[data-pin]').forEach(function (b) {
+      b.addEventListener('click', function () { onPinKey(b.dataset.pin); });
+    });
+  }
+
+  function paintAdmState() {
+    var el = $('admState'); if (!el) return;
+    var s = FB.state;
+    el.textContent = s === 'live' ? '실시간 연결됨 · เชื่อมต่อแล้ว' : (s === 'error' ? '오프라인 · บันทึกไม่ได้' : '연결 중… · กำลังเชื่อมต่อ');
+    el.className = 'adm-sub' + (s === 'live' ? ' ok' : (s === 'error' ? ' err' : ''));
+  }
+  function admSoldCount() {
+    var n = 0; PRODUCTS.forEach(function (p) { if (sold[p.code]) n++; }); return n;
+  }
+  function renderAdmList() {
+    var el = $('admList'); if (!el) return;
+    var q = (adm.q || '').trim();
+    var list = q ? PRODUCTS.filter(function (p) { return matchQuery(p, q); })
+                 : PRODUCTS.filter(function (p) { return !!sold[p.code]; });
+    var cnt = $('admCnt'); if (cnt) cnt.textContent = '품절 ' + admSoldCount() + '건';
+    if (!list.length) {
+      el.innerHTML = '<div class="adm-empty">' + (q ? '검색 결과 없음 · ไม่พบสินค้า' : '품절된 상품 없음 · ไม่มีสินค้าที่ขายแล้ว') + '</div>';
+      return;
+    }
+    el.innerHTML = list.map(function (p) {
+      var isSold = !!sold[p.code];
+      var busy = !!adm.busy[p.code];
+      return '<div class="adm-row' + (isSold ? ' sold' : '') + '" data-adm-row="' + p.code + '">' +
+        '<img class="adm-img" src="' + p.img + '" data-fb="' + esc(p.imageUrl) + '" alt="" loading="lazy">' +
+        '<div class="adm-info">' +
+          '<div class="adm-code">' + esc(p.code) + '<span class="seq">' + esc(p.seqLabel) + '</span>' +
+            (isSold ? '<span class="adm-tag sold">' + esc(L().sold) + '</span>' : '<span class="adm-tag on">판매중</span>') + '</div>' +
+          '<div class="adm-name">' + esc(p.brand) + ' · ' + esc(pname(p)) + '</div>' +
+          '<div class="adm-price">₩' + fmt(p.price) + ' / ฿' + fmt(p.thb) + ' · ' + esc(p.size) + '</div>' +
+        '</div>' +
+        (isSold
+          ? '<button type="button" class="adm-btn back" data-adm="' + p.code + '" data-act="back"' + (busy ? ' disabled' : '') + '><b>판매중 복구</b><small>เปิดขาย</small></button>'
+          : '<button type="button" class="adm-btn sell" data-adm="' + p.code + '" data-act="sell"' + (busy ? ' disabled' : '') + '><b>품절 처리</b><small>ขายแล้ว</small></button>') +
+      '</div>';
+    }).join('');
+  }
+  function onAdmClick(ev) {
+    var b = ev.target.closest('[data-adm]');
+    if (!b) return;
+    var code = b.dataset.adm, act = b.dataset.act;
+    if (adm.busy[code]) return;
+    if (!FB.db || FB.state === 'error') { showToast(L().toastSaveFail); return; }
+    adm.busy[code] = true;
+    /* 즉시 화면에 반영(빨간 ขายแล้ว) — 저장 실패하면 마지막 스냅샷으로 되돌림 */
+    if (act === 'sell') { remoteSold[code] = 1; delete remoteRemoved[code]; }
+    else { delete remoteSold[code]; if (fileSold[code]) remoteRemoved[code] = 1; }
+    applySoldChange();
+    var pr = act === 'sell' ? fbSetSold(code) : fbRestore(code);
+    pr.then(function () {
+      delete adm.busy[code];
+      showToast(act === 'sell' ? L().toastSold : L().toastRestore);
+      if (adm.open) renderAdmList();
+    }).catch(function (e) {
+      console.warn('[dts] save failed', e && e.message);
+      delete adm.busy[code];
+      remoteSold = cloneMap(FB.snapSold); remoteRemoved = cloneMap(FB.snapRemoved);
+      applySoldChange();
+      showToast(L().toastSaveFail);
+    });
+  }
+  function openAdminBoard() {
+    adm.open = true; adm.q = ''; adm.busy = {};
+    var r = admRoot();
+    r.innerHTML =
+      '<div class="adm" id="admBoard" role="dialog" aria-modal="true" aria-label="품절 관리">' +
+        '<div class="adm-hd">' +
+          '<div class="adm-hl"><div class="adm-t">품절 관리 <span>ขายแล้ว</span></div><div class="adm-sub" id="admState"></div></div>' +
+          '<div class="adm-cnt" id="admCnt"></div>' +
+          '<button type="button" class="adm-close" id="admClose">닫기<span>ปิด</span></button>' +
+        '</div>' +
+        '<div class="adm-q">' + SVG.search + '<input id="admQ" type="search" autocomplete="off" enterkeyhint="search" placeholder="품번·브랜드 검색  พิมพ์รหัส / แบรนด์" aria-label="품번·브랜드 검색">' + '</div>' +
+        '<div class="adm-list" id="admList"></div>' +
+      '</div>';
+    var q = $('admQ');
+    q.addEventListener('input', function () { adm.q = q.value; renderAdmList(); });
+    $('admClose').addEventListener('click', closeAdminRoot);
+    $('admList').addEventListener('click', onAdmClick);
+    paintAdmState();
+    renderAdmList();
+  }
+
   /* ── 라우터 ───────────────────────────────── */
   function route() {
     if (!data) return;
@@ -776,7 +1143,7 @@
     loadState();
     document.documentElement.lang = lang;
     Promise.all([
-      fetch('data/products.json?v=4').then(function (r) { return r.json(); }),
+      fetch('data/products.json?v=5').then(function (r) { return r.json(); }),
       fetch('data/sold.json?t=' + Date.now(), { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : []; })
         .catch(function () { return []; })
@@ -788,12 +1155,14 @@
       var arr = Array.isArray(res[1]) ? res[1] : (res[1] && res[1].sold) || [];
       arr.forEach(function (x) {
         var c = typeof x === 'string' ? x : (x && x.code);
-        if (c) sold[c] = true;
+        if (c) fileSold[c] = true;
       });
+      recomputeSold();
       var before = cart.length;
-      cart = cart.filter(function (c) { return BY_CODE[c] && !sold[c]; });
-      if (cart.length !== before) { removedNotice = true; saveCart(); }
+      pruneCart();
+      if (cart.length !== before) removedNotice = true;
       route();
+      cloudStart();
     }).catch(function (e) {
       viewEl.innerHTML = '<div class="emptymsg"><div class="et">Loading error</div><div class="es">' + esc(String(e)) + '</div></div>';
     });
