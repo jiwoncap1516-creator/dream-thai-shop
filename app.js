@@ -4,6 +4,7 @@
 
   var MME = 'https://m.me/61558480571860';
   var FBPAGE = 'https://www.facebook.com/profile.php?id=61558480571860';
+  /* v15: 공용 4벌(B041·B120·B088·B119) 남자 모델 착샷(img/fit_m) 추가 */
   /* v14: 한국 전용 모드(?lang=ko&mode=kr) 주문 → 드림스튜디오빈티지 카카오톡 채널 1:1 채팅 */
   var KAKAO_CHAT = 'http://pf.kakao.com/_xjJxeCn/chat';
   var LANG_KEY = 'dts_lang_v1';
@@ -1255,7 +1256,7 @@
     loadState();
     document.documentElement.lang = lang;
     Promise.all([
-      fetch('data/products.json?v=6').then(function (r) { return r.json(); }),
+      fetch('data/products.json?v=7').then(function (r) { return r.json(); }),
       fetch('data/sold.json?t=' + Date.now(), { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : []; })
         .catch(function () { return []; })

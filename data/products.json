@@ -9,7 +9,7 @@
   "markup": 1.1,
   "rounding": 10
  },
- "builtAt": "2027-01-01 13:20 KST",
+ "builtAt": "2027-01-01 18:00 KST",
  "total": 96,
  "chips": [
   {
@@ -426,6 +426,10 @@
      "kind": "fit"
     },
     {
+     "src": "img/fit_m/B120.jpg",
+     "kind": "fit"
+    },
+    {
      "src": "img/d/680/02.jpg",
      "kind": "real"
     },
@@ -598,6 +602,10 @@
      "kind": "fit"
     },
     {
+     "src": "img/fit_m/B088.jpg",
+     "kind": "fit"
+    },
+    {
      "src": "img/d/627/02.jpg",
      "kind": "real"
     },
@@ -743,6 +751,10 @@
     },
     {
      "src": "img/fit/B119.jpg",
+     "kind": "fit"
+    },
+    {
+     "src": "img/fit_m/B119.jpg",
      "kind": "fit"
     },
     {
@@ -2950,6 +2962,14 @@
      "kind": "real"
     },
     {
+     "src": "img/fit/B041.jpg",
+     "kind": "fit"
+    },
+    {
+     "src": "img/fit_m/B041.jpg",
+     "kind": "fit"
+    },
+    {
      "src": "img/d/500/02.jpg",
      "kind": "real"
     },
@@ -2986,7 +3006,7 @@
      "kind": "real"
     }
    ],
-   "hasFit": false,
+   "hasFit": true,
    "descKo": "품번: B041 (#500) · 사이즈: L\n가단(가슴단면): 73 cm (28.7\")\n총장: 65 cm (25.6\")\n소재: 겉감: 나일론 100%, 안감: 나일론 100%, 충전재: 오리솜털 80% 오리깃털 20%\n컨디션: 사용감 적음\n\n트렌디한 무드가 돋보이는 널디의 브라운 컬러 패딩/푸퍼 제품입니다. 스트리트 캐주얼 룩에 잘 어울리며, 가볍고 포근한 착용감을 선사합니다.",
    "descTh": "รหัส: B041 (#500) · ไซส์: L\nอก (หน้าผ้า): 73 cm (28.7\")\nยาว: 65 cm (25.6\")\nวัสดุ: ผ้าด้านนอก: ไนลอน 100%, ผ้าซับใน: ไนลอน 100%, ไส้ใน: ขนอ่อนเป็ด 80% ขนนกเป็ด 20%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อกันหนาว NERDY สีน้ำตาล โทนเทรนดี้ สไตล์สตรีทแคชชวล น้ำหนักเบาและให้ความรู้สึกอบอุ่นนุ่มสบาย",
    "descEn": "Code: B041 (#500) · Size: L\nChest (flat): 73 cm (28.7\")\nLength: 65 cm (25.6\")\nMaterial: Shell: 100% nylon, Lining: 100% nylon, Filling: 80% duck down 20% duck feather\nCondition: Pre-owned, light wear\n\nA trendy brown NERDY puffer jacket. Made for street-casual looks, light and cozy to wear.",
