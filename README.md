@@ -1,3 +1,19 @@
+# 지금 구조 (2027-01-01 새 디자인 적용)
+
+| 주소 | 화면 | 파일 |
+|---|---|---|
+| `/` | 태국샵 | `shop-th/` |
+| `/?lang=ko&mode=kr` | 한국샵 | `shop-kr/` |
+| `/kr/` | 한국샵으로 바로 이동. 카톡 공유용 한국어 미리보기 | `kr/` |
+| `/classic.html` | 예전 디자인 보관본 | `app.js`, `style.css` |
+
+- `index.html` 이 주소를 보고 알맞은 폴더를 부른다. 상품·품절·사진은 예전처럼 `data/`, `img/` 를 같이 쓴다.
+- **고칠 때는 시안 폴더(`renewal/` 한국, `renewal-th/` 태국)에서 먼저 고치고**, 확인받은 뒤 `shop-kr/`, `shop-th/` 로 옮긴다. 옮기면 `index.html` 의 `SHOP_V` 숫자를 올린다.
+- 한국샵 화보도 `renewal/img/model/` 에 먼저 넣고, 확인 뒤 `shop-kr/img/model/` 로 옮긴다.
+- 되돌리기: `classic.html` 내용을 `index.html` 로 바꾼다. 전체 보관본은 `backup-before-renewal-20270101` 가지에 있다.
+
+---
+
 # ดรีมห้องเสื้อ · DREAM STUDIO VINTAGE — 간이 웹샵
 
 태국 고객용 간이 웹샵 (정적 사이트, GitHub Pages).

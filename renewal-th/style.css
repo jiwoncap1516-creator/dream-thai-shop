@@ -119,12 +119,13 @@ input { font: inherit; color: inherit; }
 /* 담은 옷 */
 #cartwrap { position: sticky; bottom: 0; z-index: 8; padding: 0 10px calc(10px + env(safe-area-inset-bottom, 0px)); pointer-events: none; }
 #cartwrap:empty { display: none; }
-.cartpill { pointer-events: auto; width: 100%; display: flex; align-items: center; min-height: 64px; padding: 8px 20px; border-radius: 32px; background: var(--ink); color: #fff; text-align: left; }
+.cartpill { pointer-events: auto; width: 100%; display: flex; align-items: center; min-height: 64px; padding: 8px 20px; border-radius: 32px; background: #1667D9; color: #fff; text-align: left; }
 .cartpill .cico { display: none; }
 .cartpill .ctxt { flex: 1; line-height: 1.35; }
 .cartpill .l1 { font-size: 14px; }
 .cartpill .l2 { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.cartpill .go svg { width: 26px; height: 26px; }
+.cartpill .go { display: flex; align-items: center; gap: 6px; font-size: 15.5px; font-weight: 700; }
+.cartpill .go svg { width: 24px; height: 24px; }
 
 /* 상세 */
 #scr-detail, #scr-cart { max-width: 600px; margin: 0 auto; }

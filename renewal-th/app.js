@@ -23,7 +23,7 @@
       add: 'ใส่ตะกร้า', inCart: 'อยู่ในตะกร้า', sold: 'ขายแล้ว',
       detail: 'รายละเอียดสินค้า', used: 'มือสอง', tryOn: 'ลองสวม',
       size: 'ไซส์', real: 'ขนาดจริง',
-      tryHead: 'แตะเสื้อตัวไหน ลองให้ดูตัวนั้น', sexW: 'ผู้หญิง', sexM: 'ผู้ชาย', sexLabel: 'เลือกนายแบบหรือนางแบบ', trySee: 'ดูรายละเอียด', shopBy: 'เลือกตามสไตล์', allHead: 'เสื้อทั้งหมด', tCrop: 'ตัวสั้น ไม่เกิน 65 ซม.',
+      orderGo: 'สั่งทางแชท', tryHead: 'แตะเสื้อตัวไหน ลองให้ดูตัวนั้น', sexW: 'ผู้หญิง', sexM: 'ผู้ชาย', sexLabel: 'เลือกนายแบบหรือนางแบบ', trySee: 'ดูรายละเอียด', shopBy: 'เลือกตามสไตล์', allHead: 'เสื้อทั้งหมด', tCrop: 'ตัวสั้น ไม่เกิน 65 ซม.',
       notice: 'สินค้ามือสองมีอย่างละ 1 ตัว · ให้สิทธิ์ตามลำดับการโอนเงินนะคะ',
       pickTitle: 'ลองสวม', pickHint: '', fitBadge: 'มีรูปสวม', heroA: 'เสื้อวินเทจ', heroB: 'มีแบบละตัวเดียว', left: function (n) { return 'พร้อมขาย ' + n + ' ตัว'; }, downBig: 'ไส้ขนเป็ด·ขนห่าน', downNote: 'ไส้ขนธรรมชาติ เบาและอุ่น', measTitle: 'ขนาดจริง', infoTitle: 'รายละเอียด', brandAll: 'ทุกแบรนด์',
       toastSold: 'ขายแล้ว · อัปเดตหน้าเว็บแล้ว', toastRestore: 'เปิดขายอีกครั้งแล้ว', toastSaveFail: 'บันทึกไม่สำเร็จ · ตรวจสอบอินเทอร์เน็ต',
@@ -54,7 +54,7 @@
       toastAcctCopyFail: 'คัดลอกไม่สำเร็จ กรุณาคัดลอกเลขที่บัญชีเอง'
     },
     ko: {
-      tryHead: '옷을 누르면 입어 봐 드려요', sexW: '여자', sexM: '남자', sexLabel: '모델 고르기', trySee: '자세히 보기', shopBy: '스타일로 찾기', allHead: '전체 상품', tCrop: '짧은 기장 65cm 이하',
+      orderGo: '채팅으로 주문', tryHead: '옷을 누르면 입어 봐 드려요', sexW: '여자', sexM: '남자', sexLabel: '모델 고르기', trySee: '자세히 보기', shopBy: '스타일로 찾기', allHead: '전체 상품', tCrop: '짧은 기장 65cm 이하',
       searchPh: '브랜드·상품명·품번 검색',
       chipAll: '전체',
       add: '장바구니 담기', inCart: '담았어요 · 보기', sold: '판매완료',
@@ -90,7 +90,7 @@
       toastAcctCopyFail: '복사에 실패했어요. 계좌번호를 직접 복사해 주세요'
     },
     en: {
-      tryHead: 'Tap a jacket to see it on', sexW: 'Women', sexM: 'Men', sexLabel: 'Choose a model', trySee: 'See details', shopBy: 'Shop by style', allHead: 'All items', tCrop: 'Short, 65 cm or less',
+      orderGo: 'Order by chat', tryHead: 'Tap a jacket to see it on', sexW: 'Women', sexM: 'Men', sexLabel: 'Choose a model', trySee: 'See details', shopBy: 'Shop by style', allHead: 'All items', tCrop: 'Short, 65 cm or less',
       searchPh: 'Search brand or product code',
       chipAll: 'All',
       add: 'Add to cart', inCart: 'In cart', sold: 'Sold',
@@ -514,7 +514,7 @@
       '<span class="cico">' + SVG.bagDark + '</span>' +
       '<div class="ctxt"><div class="l1">' + esc(L().cartBar(cart.length)) + '</div>' +
       '<div class="l2">' + (KR ? '₩' + fmt(t.krw) : '₩' + fmt(t.krw) + '<i>/</i><span class="thb">฿' + fmt(t.thb) + '</span>') + '</div></div>' +
-      '<span class="go">' + SVG.arrow + '</span></button></div>';
+      '<span class="go">' + esc(L().orderGo) + SVG.arrow + '</span></button></div>';
   }
   function updateHomeGrid() {
     var grid = $('grid');

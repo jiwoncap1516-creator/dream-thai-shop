@@ -365,7 +365,7 @@
     var items = first.concat(PRODUCTS).filter(function (p, i, a) { return p && p.code !== HERO_CODE && womenFits(p).length && !sold[p.code] && a.indexOf(p) === i; });
     /* 새 화보가 4장 이상 모이면 거울 사진은 빼고 화보만 보여 준다 */
     var looks = items.filter(function (p) { return /\/model\//.test(womenFits(p)[0].src); });
-    var book = looks.length >= 4;
+    var book = looks.length >= (KR ? 1 : 4);   /* 한국샵은 화보가 팔려 줄어도 남은 화보를 계속 보여 준다 */
     items = (book ? looks : looks.concat(items.filter(function (p) { return looks.indexOf(p) < 0; }))).slice(0, 12);
     if (!items.length || (KR && !book)) return '';
     var title = book ? '입은 모습' : L().pickTitle;
@@ -451,7 +451,7 @@
       '<span class="cico">' + SVG.bagDark + '</span>' +
       '<div class="ctxt"><div class="l1">' + esc(L().cartBar(cart.length)) + '</div>' +
       '<div class="l2">' + (KR ? '₩' + fmt(t.krw) : '₩' + fmt(t.krw) + '<i>/</i><span class="thb">฿' + fmt(t.thb) + '</span>') + '</div></div>' +
-      '<span class="go">' + SVG.arrow + '</span></button></div>';
+      '<span class="go">' + (KR ? '카톡 주문' : '') + SVG.arrow + '</span></button></div>';
   }
   function updateHomeGrid() {
     var grid = $('grid');

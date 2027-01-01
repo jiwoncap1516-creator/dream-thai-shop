@@ -3,14 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
-<meta name="description" content="ดรีมห้องเสื้อ · DREAM STUDIO VINTAGE — เสื้อวินเทจคัดสรร สั่งซื้อทาง Messenger">
-<title>ดรีมห้องเสื้อ · DREAM STUDIO VINTAGE</title>
+<meta name="theme-color" content="#C0105A">
+<meta name="description" content="ดรีมห้องเสื้อ · DREAM STUDIO VINTAGE — เสื้อมือสองจากเกาหลี มีอย่างละ 1 ตัว">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ดรีมห้องเสื้อ">
 <meta property="og:title" content="ดรีมห้องเสื้อ · Korean Vintage">
 <meta property="og:description" content="เสื้อผ้ามือสองจากเกาหลี คัดมาอย่างละ 1 ตัว · ดูสินค้าและเช็กไซซ์ได้ที่มินิช็อป">
-<meta property="og:url" content="https://jiwoncap1516-creator.github.io/dream-thai-shop/">
 <meta property="og:image" content="https://jiwoncap1516-creator.github.io/dream-thai-shop/img/og_preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -18,14 +16,24 @@
 <meta name="twitter:title" content="ดรีมห้องเสื้อ · Korean Vintage">
 <meta name="twitter:description" content="เสื้อผ้ามือสองจากเกาหลี คัดมาอย่างละ 1 ตัว · ดูสินค้าและเช็กไซซ์ได้ที่มินิช็อป">
 <meta name="twitter:image" content="https://jiwoncap1516-creator.github.io/dream-thai-shop/img/og_preview.jpg">
-<link rel="apple-touch-icon" sizes="180x180" href="img/icon-180.png">
-<link rel="icon" type="image/png" href="img/icon-180.png">
-<link rel="manifest" href="manifest.json">
+<title>ดรีมห้องเสื้อ · DREAM STUDIO VINTAGE</title>
 <meta name="apple-mobile-web-app-title" content="ดรีมห้องเสื้อ">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="preload" href="fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=15">
+<script>
+/* 주소에 mode=kr 이 있으면 한국샵(shop-kr), 없으면 태국샵(shop-th). 예전 화면은 classic.html */
+var SHOP = /[?&]mode=kr(&|$)/.test(location.search) ? 'shop-kr' : 'shop-th', SHOP_V = '1';
+if (SHOP === 'shop-kr') {
+  document.documentElement.lang = 'ko';
+  document.title = '드림스튜디오빈티지 · DREAM STUDIO VINTAGE';
+  document.querySelector('meta[name="theme-color"]').content = '#ffffff';
+  document.querySelector('meta[name="apple-mobile-web-app-title"]').content = '드림스튜디오빈티지';
+}
+document.write('<link rel="apple-touch-icon" sizes="180x180" href="' + SHOP + '/img/icon-180.png">' +
+  '<link rel="icon" type="image/png" href="' + SHOP + '/img/icon-180.png">' +
+  '<link rel="manifest" href="' + SHOP + '/manifest.json">' +
+  '<link rel="stylesheet" href="' + SHOP + '/style.css?v=' + SHOP_V + '">');
+</script>
 </head>
 <body>
 <div id="app">
@@ -33,6 +41,6 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <div id="adminRoot"></div>
 </div>
-<script src="app.js?v=16"></script>
+<script>document.write('<script src="' + SHOP + '/app.js?v=' + SHOP_V + '"><\/script>');</script>
 </body>
 </html>
