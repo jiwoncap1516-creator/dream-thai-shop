@@ -1,9 +1,10 @@
 {
+  "id": "/dream-thai-shop/",
   "name": "ดรีมห้องเสื้อ",
   "short_name": "ดรีมห้องเสื้อ",
   "lang": "th",
-  "start_url": "../",
-  "scope": "../",
+  "start_url": "../index.html",
+  "scope": "../index.html",
   "display": "standalone",
   "theme_color": "#C0105A",
   "background_color": "#ffffff",
@@ -19,6 +20,12 @@
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

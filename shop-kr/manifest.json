@@ -3,8 +3,8 @@
   "name": "드림스튜디오빈티지",
   "short_name": "드림스튜디오",
   "lang": "ko",
-  "start_url": "../?lang=ko&mode=kr",
-  "scope": "../",
+  "start_url": "../kr.html?lang=ko&mode=kr",
+  "scope": "../kr.html",
   "display": "standalone",
   "theme_color": "#ffffff",
   "background_color": "#ffffff",
@@ -20,6 +20,12 @@
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
