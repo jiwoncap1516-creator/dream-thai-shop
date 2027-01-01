@@ -24,6 +24,7 @@
       detail: 'รายละเอียดสินค้า', used: 'มือสอง', tryOn: 'ลองสวม',
       size: 'ไซส์', real: 'ขนาดจริง',
       orderGo: 'สั่งทางแชท', tryHead: 'แตะเสื้อตัวไหน ลองให้ดูตัวนั้น', sexW: 'ผู้หญิง', sexM: 'ผู้ชาย', sexLabel: 'เลือกนายแบบหรือนางแบบ', trySee: 'ดูรายละเอียด', shopBy: 'เลือกตามสไตล์', allHead: 'เสื้อทั้งหมด', tCrop: 'ตัวสั้น ไม่เกิน 65 ซม.',
+      ntcT: 'แจ้งให้ทราบ', ntcX: 'ปิด', ntcEx: 'เช่น ค่าส่ง … วอน / ซื้อหลายตัวรวมกล่องเดียวกันได้',
       notice: 'สินค้ามือสองมีอย่างละ 1 ตัว · ให้สิทธิ์ตามลำดับการโอนเงินนะคะ',
       pickTitle: 'ลองสวม', pickHint: '', fitBadge: 'มีรูปสวม', heroA: 'เสื้อวินเทจ', heroB: 'มีแบบละตัวเดียว', left: function (n) { return 'พร้อมขาย ' + n + ' ตัว'; }, downBig: 'ไส้ขนเป็ด·ขนห่าน', downNote: 'ไส้ขนธรรมชาติ เบาและอุ่น', measTitle: 'ขนาดจริง', infoTitle: 'รายละเอียด', brandAll: 'ทุกแบรนด์',
       toastSold: 'ขายแล้ว · อัปเดตหน้าเว็บแล้ว', toastRestore: 'เปิดขายอีกครั้งแล้ว', toastSaveFail: 'บันทึกไม่สำเร็จ · ตรวจสอบอินเทอร์เน็ต',
@@ -60,6 +61,7 @@
       add: '장바구니 담기', inCart: '담았어요 · 보기', sold: '판매완료',
       detail: '상품 상세', used: '중고', tryOn: '착샷',
       size: '사이즈', real: '실측',
+      ntcT: '배송 안내', ntcX: '닫기', ntcEx: '예: 배송비 …원 / 여러 벌은 한 상자로 묶어 보내드려요',
       notice: '중고 단벌 상품 · 온라인몰 특성상 입금순 판매됩니다',
       pickTitle: '거울 앞에서', pickHint: '', fitBadge: '착용', heroA: '한 벌뿐인', heroB: '빈티지', left: function (n) { return '지금 ' + n + '벌'; }, downBig: '충전재', downNote: '가볍고 따뜻한 천연 다운이에요', measTitle: '실측', infoTitle: '상품 정보', brandAll: '모든 브랜드',
       toastSold: '품절 처리 완료 · ขายแล้ว', toastRestore: '판매중 복구 완료', toastSaveFail: '저장 실패 · 인터넷 연결을 확인해 주세요',
@@ -96,6 +98,7 @@
       add: 'Add to cart', inCart: 'In cart', sold: 'Sold',
       detail: 'Product Details', used: 'Pre-owned', tryOn: 'Fit',
       size: 'Size', real: 'Measure',
+      ntcT: 'Shipping info', ntcX: 'Close', ntcEx: 'e.g. Shipping … won',
       notice: 'Pre-owned single piece · Sold strictly on a first-paid basis',
       pickTitle: 'In the mirror', pickHint: '', fitBadge: 'Worn', heroA: 'Vintage,', heroB: 'one of each', left: function (n) { return n + ' pieces available'; }, downBig: 'Filling', downNote: 'Natural down, light and warm', measTitle: 'Measurements', infoTitle: 'Details', brandAll: 'All brands',
       toastSold: 'Marked as sold · ขายแล้ว', toastRestore: 'Back on sale', toastSaveFail: 'Could not save · check your connection',
@@ -302,6 +305,7 @@
     return '<div class="admbar" id="admbar" role="region" aria-label="사장모드">' +
       '<span class="admbar-t">사장모드' + (TRIAL ? '<small>연습 구역 · 실제 상품은 안 바뀌어요</small>' : '') + '</span>' +
       '<button type="button" class="admbar-chip' + (soldOnly ? ' on' : '') + '" id="admSoldChip" data-adm-only aria-pressed="' + (soldOnly ? 'true' : 'false') + '">품절만 (' + admSoldCount() + ')</button>' +
+      '<button type="button" class="admbar-chip" data-adm-notice>공지' + (ntc().on ? ' 켜짐' : '') + '</button>' +
       '<button type="button" class="admbar-x" id="admExit" data-adm-exit>종료</button>' +
     '</div>';
   }
@@ -496,7 +500,7 @@
           '<div class="pname" data-open="' + p.code + '"><b>' + esc(p.brand) + '</b><span>' + esc(pname(p)) + '</span></div>' +
           '<div class="pmeta"><span>' + esc(p.size) + '</span><span>' + esc(measLine(p)) + '</span></div>' +
           (p.down ? '<div class="pdown">' + esc(downLabel(p)) + '</div>' : '') +
-          '<div class="pprice">' + priceHtml(p) + '</div>' +
+          (adminMode ? '<button type="button" class="pprice pedit" data-adm-price="' + p.code + '">' + priceHtml(p) + '<em>수정</em></button>' : '<div class="pprice">' + priceHtml(p) + '</div>') +
           btn +
         '</div>' +
       '</article>';
@@ -538,6 +542,7 @@
     var sc = $('admSoldChip');
     if (sc) sc.textContent = '품절만 (' + admSoldCount() + ')';
     bindGrid();
+    paintNotice();
   }
   function bindHomePicks() {
     viewEl.querySelectorAll('[data-try]').forEach(function (b) { b.addEventListener('click', function () { wear(b.dataset.try); }); });
@@ -561,6 +566,7 @@
     if (grid) {
       grid.querySelectorAll('[data-open]').forEach(function (b) { b.addEventListener('click', onOpenClick); });
       grid.querySelectorAll('[data-add]').forEach(function (b) { b.addEventListener('click', onAddClick); });
+      grid.querySelectorAll('[data-adm-price]').forEach(function (b) { b.addEventListener('click', function (ev) { ev.stopPropagation(); openPriceBox(b.dataset.admPrice); }); });
       grid.querySelectorAll('[data-adm-toggle]').forEach(function (b) { b.addEventListener('click', onAdmToggleClick); });
     }
     var cw = $('cartwrap');
@@ -719,6 +725,7 @@
           '<div class="dbrand">' + esc(p.brand) + '</div>' +
           '<h1 class="dname">' + esc(pname(p)) + '</h1>' +
           '<div class="dprice"><b class="krw">₩' + fmt(p.price) + '</b>' + (KR ? '' : '<b class="thb">฿' + fmt(p.thb) + '</b>') + '</div>' +
+          (adminMode ? '<button type="button" class="pedit dedit" data-adm-price="' + p.code + '"><em>가격 수정</em></button>' : '') +
           (p.down ? '<div class="ddown"><span>' + esc(L().downBig) + '</span><b>' + esc(downLabel(p)) + '</b><em>' + esc(L().downNote) + '</em></div>' : '') +
           '<h2>' + esc(L().measTitle) + '</h2><div class="dspecs">' + measRows(p) + '</div>' +
           '<h2>' + esc(L().infoTitle) + '</h2>' + descHtml(p) +
@@ -1043,6 +1050,8 @@
     });
     viewEl.querySelectorAll('[data-open]').forEach(function (b) { b.addEventListener('click', onOpenClick); });
     viewEl.querySelectorAll('[data-add]').forEach(function (b) { b.addEventListener('click', onAddClick); });
+    viewEl.querySelectorAll('[data-adm-price]').forEach(function (b) { b.addEventListener('click', function (ev) { ev.stopPropagation(); openPriceBox(b.dataset.admPrice); }); });
+    viewEl.querySelectorAll('[data-adm-notice]').forEach(function (b) { b.addEventListener('click', openNoticeBox); });
     viewEl.querySelectorAll('[data-adm-toggle]').forEach(function (b) { b.addEventListener('click', onAdmToggleClick); });
   }
   function onGoCart() { location.hash = '#/cart'; }
@@ -1175,6 +1184,9 @@
         : authMod.signInAnonymously(auth).then(function (c) { return c.user; });
       return signed.then(function () {
         readLiveSold();
+        FB.live = fbDoc(['config', 'live']);
+        if (TRIAL) fsMod.getDoc(fsMod.doc(FB.db, 'shops', 'dream-thai-shop', 'config', 'live')).then(function (s) { baseLive = (s.exists() && s.data()) || {}; applyLive(); }).catch(function () {});
+        fsMod.onSnapshot(FB.live, function (s) { liveDoc = (s.exists() && s.data()) || {}; liveOn = true; applyLive(); }, function (e) { console.warn('[dts] live listen failed', e && e.message); });
         FB.ref = fbDoc(['config', 'sold']);
         FB.unsub = fsMod.onSnapshot(FB.ref, function (snap) {
           var d = (snap.exists() && snap.data()) || {};
@@ -1255,7 +1267,7 @@
   /* PIN 통과 → 별도 모달 대신 메인 페이지 그대로 사장모드(adminMode) 활성화 */
   function enterAdminMode() {
     closeAdminRoot();
-    adminMode = true; soldOnly = false; adm.busy = {};
+    adminMode = true; soldOnly = false; adm.busy = {}; paintNotice();
     var y = window.scrollY;
     renderCurrent();
     window.scrollTo(0, y);
@@ -1263,7 +1275,7 @@
   }
   function exitAdminMode() {
     if (!adminMode) return;
-    adminMode = false; soldOnly = false; adm.busy = {};
+    adminMode = false; soldOnly = false; adm.busy = {}; paintNotice();
     var y = window.scrollY;
     renderCurrent();
     window.scrollTo(0, y);
@@ -1349,6 +1361,80 @@
     else if (currentView.name === 'detail') renderDetail(currentView.code);
   }
 
+  /* ── 가격 수정 · 공지 (config/live 한 문서) ─────────
+     prices.{품번} = { krw, thb, base, at }   base = 고칠 때의 상품 파일 가격. 파일 가격이 그 뒤에 바뀌면 파일이 이긴다
+     notice.{kr|th} = { on, title, body, at }
+     두 샵이 같은 옷을 팔기 때문에 가격은 함께 바뀌고, 공지는 샵마다 따로다 */
+  var liveDoc = {}, baseLive = {}, liveOn = false, SHOPKEY = KR ? 'kr' : 'th', ntcShut = '';
+  function thbOf(krw) { return Math.floor(krw * 0.0282 / 10 + 0.5) * 10; }
+  function ntc() { var a = (liveDoc.notice || {})[SHOPKEY] || (baseLive.notice || {})[SHOPKEY]; return a && typeof a === 'object' ? a : {}; }
+  function applyLive() {
+    var pr = Object.assign({}, baseLive.prices || {}, liveDoc.prices || {}), ch = false;
+    PRODUCTS.forEach(function (p) {
+      var o = pr[p.code], ok = o && Number(o.krw) >= 1000 && Number(o.base) === p.krw0, k = ok ? Number(o.krw) : p.krw0, t = ok ? (Number(o.thb) || thbOf(k)) : p.thb0;
+      if (p.price !== k || p.thb !== t) { p.price = k; p.thb = t; ch = true; }
+    });
+    if (ch) { var y = window.scrollY, f = document.activeElement && document.activeElement.id === 'q'; if (f) updateHomeGrid(); else { renderCurrent(); window.scrollTo(0, y); } }
+    else if (adminMode && currentView.name === 'home') { var b = viewEl.querySelector('[data-adm-notice]'); if (b) b.textContent = '공지' + (ntc().on ? ' 켜짐' : ''); }
+    paintNotice();
+  }
+  /* 손님에게 보이는 작은 공지창 : 닫으면 그날은 다시 안 뜬다. 내용을 바꾸면 다시 뜬다 */
+  function paintNotice() {
+    var el = $('ntc'), n = ntc(), day = new Date().toDateString(), key = SHOPKEY + '|' + (n.at || 0) + '|' + day, seen = ntcShut;
+    try { seen = localStorage.getItem('dts_ntc_' + SHOPKEY) || ntcShut; } catch (e) {}
+    var show = n.on && String(n.body || '').trim() && !adminMode && currentView.name === 'home' && seen !== key;
+    if (!show) { if (el) el.remove(); return; }
+    if (!el) { el = document.createElement('aside'); el.id = 'ntc'; el.className = 'ntc'; $('app').appendChild(el); }
+    el.setAttribute('aria-label', n.title || L().ntcT); el.classList.toggle('up', cart.length > 0);
+    el.innerHTML = '<div><b>' + esc(n.title || L().ntcT) + '</b><p>' + esc(n.body) + '</p></div><button type="button" aria-label="' + esc(L().ntcX) + '">×</button>';
+    el.querySelector('button').onclick = function () { ntcShut = key; try { localStorage.setItem('dts_ntc_' + SHOPKEY, key); } catch (e) {} el.remove(); };
+  }
+  function admBox(html) {
+    var r = admRoot();
+    r.innerHTML = '<div class="ovl" id="admOvl"><div class="pinbox edbox" role="dialog" aria-modal="true">' + html + '</div></div>';
+    r.querySelector('#admOvl').addEventListener('click', function (ev) { if (ev.target.id === 'admOvl') closeAdminRoot(); });
+    r.querySelector('[data-x]').addEventListener('click', closeAdminRoot);
+  }
+  function saveLive(d, btn, done) {
+    if (!FB.db || !FB.live || !liveOn) { $('edErr').textContent = '아직 연결 중이에요. 잠시 뒤 다시 눌러 주세요 · รอสักครู่'; return; }
+    btn.disabled = true;
+    FB.fs.setDoc(FB.live, Object.assign({ updatedAt: Date.now() }, d), { merge: true }).then(function () { closeAdminRoot(); showToast(done); }).catch(function (e) {
+      console.warn('[dts] live save failed', e && e.message); btn.disabled = false; var x = $('edErr'); if (x) x.textContent = '저장이 안 됐어요. 다시 눌러 주세요 · บันทึกไม่สำเร็จ';
+    });
+  }
+  function openPriceBox(code) {
+    var p = BY_CODE[code]; if (!p || !adminMode) return;
+    var chg = p.price !== p.krw0, warn = false;
+    admBox('<div class="pin-t">가격 수정 <span>แก้ราคา</span></div><div class="ed-n">' + esc(p.code + ' · ' + p.brand) + '<br>' + esc(p.nameKo || '') + '</div>' +
+      '<label class="ed-l" for="edKrw">원 (₩)</label><input class="ed-i" id="edKrw" inputmode="numeric" autocomplete="off" value="' + fmt(p.price) + '"><div class="ed-b" id="edThb"></div>' +
+      '<div class="pin-err" id="edErr" role="alert"></div><button type="button" class="ed-ok" id="edSave">저장 · บันทึก</button>' +
+      (chg ? '<button type="button" class="ed-re" id="edBack">원래 가격 ₩' + fmt(p.krw0) + '</button>' : '') + '<button type="button" class="ed-re" data-x>닫기 · ปิด</button>');
+    var i = $('edKrw'), val = function () { return parseInt(i.value.replace(/[^0-9]/g, '') || '0', 10); };
+    var show = function () { var v = val(); i.value = v ? fmt(v) : ''; $('edThb').textContent = v ? '฿' + fmt(v === p.krw0 ? p.thb0 : thbOf(v)) + ' (바트는 저절로 계산돼요)' : ''; };
+    show(); i.addEventListener('input', function () { warn = false; $('edErr').textContent = ''; show(); });
+    i.focus(); i.select();
+    var put = function (v, btn) { var o = {}; o[code] = v === p.krw0 ? FB.fs.deleteField() : { krw: v, thb: thbOf(v), base: p.krw0, at: Date.now() }; saveLive({ prices: o }, btn, code + ' ₩' + fmt(v) + ' 저장했어요'); };
+    $('edSave').addEventListener('click', function () {
+      var v = val();
+      if (v < 1000 || v > 3000000 || v % 100) { $('edErr').textContent = '가격을 다시 확인해 주세요 (1,000원 이상, 100원 단위)'; return; }
+      if (!warn && (v < p.price / 2 || v > p.price * 2)) { warn = true; $('edErr').textContent = '지금 ₩' + fmt(p.price) + '과 많이 달라요. 맞으면 저장을 한 번 더 눌러 주세요'; return; }
+      if (v === p.price) { closeAdminRoot(); return; }
+      if (FB.fs) put(v, $('edSave')); else saveLive({}, $('edSave'), '');
+    });
+    if ($('edBack')) $('edBack').addEventListener('click', function () { put(p.krw0, $('edBack')); });
+  }
+  function openNoticeBox() {
+    var n = ntc();
+    admBox('<div class="pin-t">공지창 <span>ประกาศ</span></div><div class="ed-n">' + (KR ? '한국샵' : '태국샵') + ' 첫 화면 아래에 작게 떠요' + (KR ? '' : '<br>태국 손님이 보니 태국어로 적어 주세요') + '</div>' +
+      '<label class="ed-l" for="edT">제목</label><input class="ed-i sm" id="edT" maxlength="30" autocomplete="off" value="' + esc(n.title || L().ntcT) + '">' +
+      '<label class="ed-l" for="edB">내용</label><textarea class="ed-i sm" id="edB" rows="4" maxlength="200" placeholder="' + esc(L().ntcEx) + '">' + esc(n.body || '') + '</textarea>' +
+      '<div class="pin-err" id="edErr" role="alert"></div><button type="button" class="ed-ok" id="edOn">저장하고 손님에게 보이기</button>' +
+      (n.on ? '<button type="button" class="ed-re" id="edOff">공지 끄기</button>' : '') + '<button type="button" class="ed-re" data-x>닫기 · ปิด</button>');
+    var put = function (on, btn, msg) { var o = {}; o[SHOPKEY] = { on: on, title: $('edT').value.trim(), body: $('edB').value.trim(), at: Date.now() }; saveLive({ notice: o }, btn, msg); };
+    $('edOn').addEventListener('click', function () { if (!$('edB').value.trim()) { $('edErr').textContent = '내용을 적어 주세요'; return; } put(true, $('edOn'), '공지를 켰어요. 종료를 누르면 보여요'); });
+    if ($('edOff')) $('edOff').addEventListener('click', function () { put(false, $('edOff'), '공지를 껐어요'); });
+  }
+
   /* ── 라우터 ───────────────────────────────── */
   function route() {
     if (!data) return;
@@ -1363,6 +1449,7 @@
     }
     var prev = currentView.name;
     currentView = { name: name, code: code };
+    setTimeout(paintNotice, 0);
     if (name === 'home') {
       renderHome();
       if (prev === 'detail') window.scrollTo(0, homeScroll); else window.scrollTo(0, 0);
@@ -1414,6 +1501,7 @@
         }
         p.descKo = p.descKo.replace(/거울솜털|거깃솜털/g, '거위솜털').replace(/거울깃털|거깃깃털/g, '거위깃털');   /* 표기 오류 바로잡기 */
         p.down = downOf(p);
+        p.krw0 = p.price; p.thb0 = p.thb;
       });
       CHIPS = data.chips;
       var arr = Array.isArray(res[1]) ? res[1] : (res[1] && res[1].sold) || [];
