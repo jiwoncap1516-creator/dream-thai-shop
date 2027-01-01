@@ -195,7 +195,8 @@
   (function () {
     try {
       var s = new URLSearchParams(location.search);
-      if (s.get('mode') === 'kr') KR = true;
+      /* 리뉴얼은 한국 미니샵 전용이다. 태국 미니샵은 기존 루트 app.js 를 그대로 쓴다 */
+      KR = true;
       var l = s.get('lang');
       if (l === 'th' || l === 'ko' || l === 'en') urlLang = l;
     } catch (e) {}
