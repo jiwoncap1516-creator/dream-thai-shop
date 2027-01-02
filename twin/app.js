@@ -385,10 +385,10 @@
     var a = first.concat(PRODUCTS).filter(function (p, i, a) { return p && a.indexOf(p) === i && !sold[p.code] && ownerFit(p); });
     if (!window.ShopFun) return a;
     a = ShopFun.daily(a, PRODUCTS);
-    /* 한국샵 남자 : 같은 모델의 흰 배경 사진을 모아 앞에 둔다 */
-    if (KR && sex === 'm') { var wh = function (p) { return /\/fit\//.test(ownerFit(p)); }; a = a.filter(wh).concat(a.filter(function (p) { return !wh(p); })); }
-    /* 한국샵 첫 화면은 늘 메인 모델(C069 · C025 · B015)부터. 목록(list.json) 앞쪽 세 벌 */
-    if (KR && krFit[sex]) { var top = krFit[sex].slice(0, 3).map(function (c) { return BY_CODE[c]; }).filter(function (p) { return p && a.indexOf(p) >= 0; }); a = top.concat(a.filter(function (p) { return top.indexOf(p) < 0; })); }
+    /* 한국샵 남자 : · 여자 모두 같은 자리에서 찍은 사진을 모아 앞에 둔다 */
+    if (KR) { var wh = function (p) { return /\/fit\//.test(ownerFit(p)); }; a = a.filter(wh).concat(a.filter(function (p) { return !wh(p); })); }
+    /* 한국샵 첫 화면은 늘 메인 모델(C069)부터. 목록(list.json) 맨 앞 한 벌 */
+    if (KR && krFit[sex]) { var top = krFit[sex].slice(0, 1).map(function (c) { return BY_CODE[c]; }).filter(function (p) { return p && a.indexOf(p) >= 0; }); a = top.concat(a.filter(function (p) { return top.indexOf(p) < 0; })); }
     /* 입은 사진이 있는 옷이 먼저, 사진이 없는 옷은 종이인형이 입는다 → 모든 옷을 입어 볼 수 있다 */
     if (dollOn() && (sex === 'w' || Doll.man())) {
       var rest = ShopFun.daily(PRODUCTS.filter(function (p) { return !sold[p.code] && a.indexOf(p) < 0 && Doll.has(p) && Rack.has(p); }), PRODUCTS);
@@ -400,7 +400,7 @@
   /* 다른 데서 찍은 사진(C069 · C025 · B015)은 자리가 안 맞아 여기서만 뺀다. 상세에는 그대로 나온다 */
   function fitOf(p, x) {
     /* 한국샵 : 한국 모델이 입은 사진(img/fit_kr)만 쓴다. 목록은 img/fit_kr/list.json = {"w":[품번],"m":[품번]}. 오려 붙인 모델은 쓰지 않는다 */
-    if (KR) return (krFit[x] || []).indexOf(p.code) < 0 ? (x === 'm' && p.fitM || '') : ROOT + 'img/fit_kr/' + x + '/' + encodeURIComponent(p.code) + '.jpg';
+    if (KR) return (krFit[x] || []).indexOf(p.code) < 0 ? ((krFit.hold || []).indexOf(p.code) >= 0 ? '' : (x === 'm' ? p.fitM : p.fitW) || '') : ROOT + 'img/fit_kr/' + x + '/' + encodeURIComponent(p.code) + '.jpg';
     var f = /^(C069|C025|B015)$/.test(p.code) ? null : p.gallery.filter(function (g) { return g.kind === 'fit' && !g.who && /fit_m\//.test(g.src) === (x === 'm'); })[0] || (x === 'm' ? p.gallery.filter(function (g) { return g.who === 'm'; })[0] : null);
     return f ? f.src : '';
   }
@@ -1582,7 +1582,7 @@
     loadState();
     document.documentElement.lang = lang;
     Promise.all([
-      fetch(ROOT + 'data/products.json?v=10').then(function (r) { return r.json(); }),
+      fetch(ROOT + 'data/products.json?v=11').then(function (r) { return r.json(); }),
       fetch(ROOT + 'data/sold.json?t=' + Date.now(), { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : []; })
         .catch(function () { return []; }),
@@ -1600,6 +1600,7 @@
         BY_CODE[p.code] = p;
         p.img = ROOT + p.img;
         p.gallery.forEach(function (g) { g.src = ROOT + g.src; });
+        var fw = p.gallery.filter(function (g) { return g.who === 'w'; })[0]; p.fitW = fw ? fw.src : '';   /* 여자 : 메인 모델 거울 사진(img/fit, who w) */
         var fm = p.gallery.filter(function (g) { return g.who === 'm'; })[0] || p.gallery.filter(function (g) { return g.kind === 'fit' && /fit_m\//.test(g.src); })[0]; p.fitM = fm ? fm.src : '';   /* 남자 : 흰 배경 전신 사진이 먼저, 없으면 거울 사진 */
         if (KR && Array.isArray(res[2]) && res[2].indexOf(p.code) >= 0) {
           /* 새 모델 사진이 있으면 기존 착용 사진(여·남) 대신 쓴다 */
@@ -1612,8 +1613,8 @@
         if (KR) {
           /* 한국샵 상세에는 메인 모델(C069)과 화보(shop-kr/img/model)만 남긴다. */
           p.gallery = p.gallery.filter(function (g) { return g.kind !== 'fit' || /\/model\/|fit\/C069/.test(g.src); });
-          var ks = ['w', 'm'].map(function (x) { return fitOf(p, x); }).filter(Boolean);
-          if (ks.length) p.gallery = p.gallery.slice(0, 1).concat(ks.map(function (f) { return { src: f, kind: 'fit', who: /\/fit\//.test(f) ? 'm' : '' }; }), p.gallery.slice(1).filter(function (g) { return g.kind !== 'fit'; }));
+          var ks = ['w', 'm'].map(function (x) { var f = fitOf(p, x); return f ? { src: f, kind: 'fit', who: /\/fit\//.test(f) ? x : '' } : null; }).filter(Boolean);
+          if (ks.length) p.gallery = p.gallery.slice(0, 1).concat(ks, p.gallery.slice(1).filter(function (g) { return g.kind !== 'fit'; }));
           p.hasFit = p.gallery.some(function (g) { return g.kind === 'fit'; });
         }
         p.descKo = p.descKo.replace(/거울솜털|거깃솜털/g, '거위솜털').replace(/거울깃털|거깃깃털/g, '거위깃털');   /* 표기 오류 바로잡기 */

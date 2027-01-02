@@ -32,5 +32,7 @@
 @media(max-width:759px){.room.full{aspect-ratio:1/1}.room.full~.tag{margin-top:8px}}
 /* 한국 모델이 입은 사진(정사각형) : 화면에 꽉 차게 */
 .room img.room-i[src*="fit_kr/"]{width:100%;height:100%;margin:0;object-fit:cover;object-position:50% 0}
+/* 한국샵 여자 거울 사진(img/fit, who w) : 사람 쪽으로 당긴다. 모두 같은 자리라 옷만 바뀌는 것처럼 보인다 */
+.room.krp:not(.man) img.room-i[src*="/fit/"]{width:133%;height:auto;margin:-17% 0 0 -3.3%}
 /* 흰 배경 전신 남자 사진(img/fit 에 있는 남자) : 옷이 잘 보이게 조금 당긴다 */
 .room.man img.room-i[src*="/fit/"]{width:114%;height:auto;margin:-2% 0 0 -7%}.room.man:has(img.room-i[src*="/fit/"]){background:#f1f1f0}

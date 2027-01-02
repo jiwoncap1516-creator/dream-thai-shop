@@ -1515,7 +1515,7 @@
     loadState();
     document.documentElement.lang = lang;
     Promise.all([
-      fetch(ROOT + 'data/products.json?v=10').then(function (r) { return r.json(); }),
+      fetch(ROOT + 'data/products.json?v=11').then(function (r) { return r.json(); }),
       fetch(ROOT + 'data/sold.json?t=' + Date.now(), { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : []; })
         .catch(function () { return []; }),
