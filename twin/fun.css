@@ -36,3 +36,5 @@
 .room img.room-i.kd{width:100%!important;height:auto!important;margin:-4% 0 0!important}.room:has(img.kd){background:#f1f1f0}
 /* 사진 종류마다 당기는 정도(app.js fitKind) */
 .room img.room-i.wm{width:133%;height:auto;margin:-17% 0 0 -3.3%}.room img.room-i.ms{width:114%;height:auto;margin:-2% 0 0 -7%}.room img.room-i.mm{width:182.9%;height:auto;margin:-66.2% 0 0 -37.3%}.room:has(img.ms){background:#f1f1f0}
+/* ws 한국 여자 흰 배경 · 편집샵 전신 · pt 바지 */
+.room img.room-i.ws{width:118%;height:auto;margin:-7% 0 0 -9%}.room img.room-i.pt{width:100%;height:auto;margin:-29% 0 0}

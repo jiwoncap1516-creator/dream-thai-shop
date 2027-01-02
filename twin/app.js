@@ -388,11 +388,11 @@
     var a = first.concat(PRODUCTS).filter(function (p, i, a) { return p && a.indexOf(p) === i && !sold[p.code] && ownerFit(p); });
     if (!window.ShopFun) return a;
     a = ShopFun.daily(a, PRODUCTS);
-    /* 같은 자리에서 찍은 사진(img/fit)을 앞에, 첫 옷은 늘 메인 모델(한국 = list.json 맨 앞, 태국 = 채널 주인) */
+    /* 같은 자리에서 찍은 사진(img/fit)을 앞에, 첫 옷은 늘 메인 모델(한국 = list.json 의 first, 태국 = 채널 주인) */
     var kids = a.filter(isKid), up = function (f) { a = a.filter(f).concat(a.filter(function (p) { return !f(p); })); };
     a = a.filter(function (p) { return !isKid(p); });
-    if (KR) up(function (p) { return /\/?fit\//.test(ownerFit(p)); });
-    var head = a.filter(function (p) { return KR ? p.code === (krFit.w || [])[0] : !!fitOf(p, 'w'); })[0]; if (head) up(function (p) { return p === head; });
+    if (KR) { up(function (p) { return !mirror(p); }); up(function (p) { return /\/?fit\//.test(ownerFit(p)) && !mirror(p); }); }
+    var head = a.filter(function (p) { return KR ? p.code === krFit.first : !!fitOf(p, 'w'); })[0]; if (head) up(function (p) { return p === head; });
     /* 사진이 없는 옷은 사람 없이 걸어 둔다 */
     if (dollOn()) a = a.concat(ShopFun.daily(PRODUCTS.filter(function (p) { return !sold[p.code] && !isKid(p) && a.indexOf(p) < 0 && Doll.has(p) && Rack.has(p); }), PRODUCTS));
     /* 단추로 거르기 */
@@ -412,7 +412,9 @@
   /* 남 · 여를 고르지 않는다. 그 옷의 입은 사진 하나를 쓴다 : 아이 > 여자 > 남자 */
   function ownerFit(p) { return fitOf(p, 'w') || fitOf(p, 'm'); }
   /* 사진마다 찍은 자리가 달라 당기는 정도가 다르다 : kd 아이 · mm 남자 거울 · ms 남자 흰 배경 · wm 한국 여자 거울 */
-  function fitKind(p, f) { return f === p.fitK ? ' kd' : /\/?fit_m\//.test(f) ? ' mm' : /fit_kr\//.test(f) ? '' : f === p.fitM ? ' ms' : f === p.fitW ? ' wm' : ''; }
+  function fitKind(p, f) { return f === p.fitK ? ' kd' : /\/?fit_m\//.test(f) ? ' mm' : /fit_kr\//.test(f) ? '' : f === p.fitM ? ' ms' : f === p.fitW ? (/^P/.test(p.code) ? ' pt' : mirror(p) ? ' wm' : ' ws') : ''; }
+  /* 어두운 거울 사진(지원님 "사납다"). 새 사진이 오면 list.json 의 mirror 에서 품번을 뺀다 */
+  function mirror(p) { return p.code === 'C069' || (krFit.mirror || []).indexOf(p.code) >= 0; }
   function hasSex(x) { if (KR) return x === 'w' || PRODUCTS.some(function (p) { return !sold[p.code] && fitOf(p, x); }); if (dollOn() && (x === 'w' || Doll.man())) return true; return PRODUCTS.some(function (p) { return !sold[p.code] && fitOf(p, x); }); }
   function sexHtml() {
     return '';   /* 2027-01-02 선택지를 없앴다. 다시 쓰려면 이 줄을 지운다 */
@@ -1591,7 +1593,7 @@
     loadState();
     document.documentElement.lang = lang;
     Promise.all([
-      fetch(ROOT + 'data/products.json?v=11').then(function (r) { return r.json(); }),
+      fetch(ROOT + 'data/products.json?v=12').then(function (r) { return r.json(); }),
       fetch(ROOT + 'data/sold.json?t=' + Date.now(), { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : []; })
         .catch(function () { return []; }),
