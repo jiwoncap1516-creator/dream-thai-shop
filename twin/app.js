@@ -376,16 +376,19 @@
   /* 태국샵 여자는 채널 주인이다. 사진을 그대로 쓰고 손대지 않으며, 다른 여자 모델도 섞지 않는다.
      입은 사진이 없는 옷은 사람 없이 매장에 크게 걸어 보여 준다 */
   function hungHtml(p) { return Rack.big(p, p.brand + ' ' + pname(p)); }
-  function dollHtml(p) { if (!KR && sex === 'w' && !Doll.kid(p)) return hungHtml(p); return Doll.svg(p, Doll.kid(p) ? 'k' : sex, p.brand + ' ' + pname(p), 1); }
+  function dollHtml(p) { if ((KR || sex === 'w') && !Doll.kid(p)) return hungHtml(p); return Doll.svg(p, Doll.kid(p) ? 'k' : sex, p.brand + ' ' + pname(p), 1); }
   function cash(p) { return KR ? '₩' + fmt(p.price) : '฿' + fmt(p.thb); }
   /* 입은 모습 한 겹 : 사진이 있으면 사진, 없으면 매장에 선 종이인형 */
   function layerHtml(p) { var f = ownerFit(p); return f ? '<img class="room-i on" src="' + f + '" alt="' + esc(p.code + ' ' + p.brand + ' ' + pname(p)) + '" width="823" height="1000">' : '<div class="room-i dl on">' + dollHtml(p) + '</div>'; }
+  var krFit = {};
   var tryCode = '', sex = 'w';   /* w 채널 주인 · m 남자 모델 */
   function tryItems() {
     var first = PICK_CODES.map(function (c) { return BY_CODE[c]; });
     var a = first.concat(PRODUCTS).filter(function (p, i, a) { return p && a.indexOf(p) === i && !sold[p.code] && ownerFit(p); });
     if (!window.ShopFun) return a;
     a = ShopFun.daily(a, PRODUCTS);
+    /* 한국샵 첫 화면은 늘 메인 모델(C069 · C025 · B015)부터. 목록(list.json) 앞쪽 세 벌 */
+    if (KR && krFit[sex]) { var top = krFit[sex].slice(0, 3).map(function (c) { return BY_CODE[c]; }).filter(function (p) { return p && a.indexOf(p) >= 0; }); a = top.concat(a.filter(function (p) { return top.indexOf(p) < 0; })); }
     /* 입은 사진이 있는 옷이 먼저, 사진이 없는 옷은 종이인형이 입는다 → 모든 옷을 입어 볼 수 있다 */
     if (dollOn() && (sex === 'w' || Doll.man())) {
       var rest = ShopFun.daily(PRODUCTS.filter(function (p) { return !sold[p.code] && a.indexOf(p) < 0 && Doll.has(p) && Rack.has(p); }), PRODUCTS);
@@ -396,12 +399,13 @@
   }
   /* 다른 데서 찍은 사진(C069 · C025 · B015)은 자리가 안 맞아 여기서만 뺀다. 상세에는 그대로 나온다 */
   function fitOf(p, x) {
-    if (KR) return '';   /* 한국샵은 모든 옷을 한국 메인 모델(여 · 남)이 입는다 */
+    /* 한국샵 : 한국 모델이 입은 사진(img/fit_kr)만 쓴다. 목록은 img/fit_kr/list.json = {"w":[품번],"m":[품번]}. 오려 붙인 모델은 쓰지 않는다 */
+    if (KR) return (krFit[x] || []).indexOf(p.code) < 0 ? (x === 'm' && p.fitM || '') : ROOT + 'img/fit_kr/' + x + '/' + encodeURIComponent(p.code) + '.jpg';
     var f = /^(C069|C025|B015)$/.test(p.code) ? null : p.gallery.filter(function (g) { return g.kind === 'fit' && /fit_m\//.test(g.src) === (x === 'm'); })[0];
     return f ? f.src : '';
   }
   function ownerFit(p) { return fitOf(p, sex); }
-  function hasSex(x) { if (dollOn() && (x === 'w' || Doll.man())) return true; return PRODUCTS.some(function (p) { return !sold[p.code] && fitOf(p, x); }); }
+  function hasSex(x) { if (KR) return x === 'w' || PRODUCTS.some(function (p) { return !sold[p.code] && fitOf(p, x); }); if (dollOn() && (x === 'w' || Doll.man())) return true; return PRODUCTS.some(function (p) { return !sold[p.code] && fitOf(p, x); }); }
   function sexHtml() {
     if (!hasSex('w') || !hasSex('m')) return '';
     return '<div class="sex" role="group" aria-label="' + esc(L().sexLabel) + '">' + [['w', L().sexW], ['m', L().sexM]].map(function (x) {
@@ -412,6 +416,7 @@
   function setSex(x) {
     if (x === sex) return;
     sex = x;
+    if (KR && !ownerFit(BY_CODE[tryCode] || {})) tryCode = '';   /* 그 모델 사진이 없는 옷이면 사진이 있는 옷부터 */
     viewEl.querySelector('.picks').outerHTML = pickHtml();
     bindHomePicks();
     var sc = viewEl.querySelector('.picks-scroll'), on = viewEl.querySelector('.hang.on');
@@ -429,7 +434,7 @@
     var cur = items.filter(function (p) { return p.code === tryCode; })[0] || items[0];
     tryCode = cur.code;
     return '<section class="picks" aria-label="' + esc(L().tryHead) + '">' +
-      '<div class="room' + (KR || sex === 'm' ? ' full' : '') + (sex === 'm' ? ' man' : '') + '" id="room">' + layerHtml(cur) + '</div>' + sexHtml() + (window.ShopFun && items.length > 3 ? ShopFun.randHtml(lang) : '') +
+      '<div class="room' + (KR || sex === 'm' ? ' full' : '') + (KR ? ' krp' : '') + (sex === 'm' ? ' man' : '') + '" id="room">' + layerHtml(cur) + '</div>' + sexHtml() + (window.ShopFun && items.length > 3 ? ShopFun.randHtml(lang) : '') +
       '<div class="tag" id="tag" aria-live="polite">' + tagHtml(cur) + '</div>' +
       '<h1>' + esc(L().tryHead) + '</h1>' +
       kindsHtml() + (window.Rack && Rack.html(items, cur, { data: 'data-try', cls: 'picks-scroll', name: pname, price: cash }) || '<div class="picks-scroll"><div class="rail">' + items.map(function (p) {
@@ -1585,14 +1590,17 @@
         .then(function (r) { return r.ok ? r.json() : []; })
         .catch(function () { return []; }),
       window.ShopFun ? ShopFun.load(ROOT) : 0,
-      window.Pages ? Pages.load(ROOT) : 0
+      window.Pages ? Pages.load(ROOT) : 0,
+      KR ? fetch(ROOT + 'img/fit_kr/list.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }) : {}
     ]).then(function (res) {
+      krFit = res[5] || {};
       data = res[0];
       PRODUCTS = data.products.slice().sort(function (a, b) { return a.order - b.order; });
       PRODUCTS.forEach(function (p) {
         BY_CODE[p.code] = p;
         p.img = ROOT + p.img;
         p.gallery.forEach(function (g) { g.src = ROOT + g.src; });
+        var fm = p.gallery.filter(function (g) { return g.kind === 'fit' && /fit_m\//.test(g.src); })[0]; p.fitM = fm ? fm.src : '';   /* 남자 착용컷은 두 샵이 같이 쓴다 */
         if (KR && Array.isArray(res[2]) && res[2].indexOf(p.code) >= 0) {
           /* 새 모델 사진이 있으면 기존 착용 사진(여·남) 대신 쓴다 */
           var at = 0;
@@ -1604,6 +1612,8 @@
         if (KR) {
           /* 한국샵 상세에는 메인 모델(C069)과 화보(shop-kr/img/model)만 남긴다. */
           p.gallery = p.gallery.filter(function (g) { return g.kind !== 'fit' || /\/model\/|fit\/C069/.test(g.src); });
+          var ks = ['w', 'm'].map(function (x) { return fitOf(p, x); }).filter(Boolean);
+          if (ks.length) p.gallery = p.gallery.slice(0, 1).concat(ks.map(function (f) { return { src: f, kind: 'fit' }; }), p.gallery.slice(1).filter(function (g) { return g.kind !== 'fit'; }));
           p.hasFit = p.gallery.some(function (g) { return g.kind === 'fit'; });
         }
         p.descKo = p.descKo.replace(/거울솜털|거깃솜털/g, '거위솜털').replace(/거울깃털|거깃깃털/g, '거위깃털');   /* 표기 오류 바로잡기 */
