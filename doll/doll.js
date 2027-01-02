@@ -30,17 +30,28 @@
   var M = {
     /* 긴 옷을 입어도 치마가 보이게 옷 속 몸통을 10cm 늘려 두었다 */
     /* 한국 메인 모델. 지원님이 고른 정면 사진(female_model_kr_pleated_exact_0102) */
-    w: { f: 'kw', k: 6.69, o: [379, 397], h: [262, 168, 207, 349], l: [261, 344, 234, 986], b: 1, v: [229, 344, 297, 920] },
+    w: { f: 'kw', k: 6.69, o: [379, 397], h: [262, 168, 207, 349], l: [261, 344, 234, 986], b: 1, a: 4.5, ay: -3.2, d: 1, v: [229, 344, 297, 920] },
     /* 얼굴은 지원님이 정한 원본(MASTER_FEMALE_REAL_ORIG_FRAME) 그대로. 다른 얼굴로 바꾸지 않는다 */
     w0: { f: 'main', k: 5.7, o: [400, 262], hk: 8.57, ho: [596, 635], h: HB, l: [LB[0], LB[1] - 16, LB[2], LB[3]] },
     /* 남자 : 피클이 만든 정면 전신(2027-01-02). b = 흰 티 몸통까지 있어 속옷을 따로 안 그린다 · v = 팔까지(조끼용) */
-    m: { f: 'man', k: 5.78, o: [432, 288], h: [375, 70, 115, 187], l: [321, 239, 223, 860], b: 1, v: [271, 235, 323, 864] }
+    m: { f: 'man', k: 5.78, o: [432, 288], h: [375, 70, 115, 187], l: [321, 239, 223, 860], b: 1, a: 2, ax: 18.5, d: 3, v: [271, 235, 323, 864] }
   };
+  /* 소매 끝으로 나오는 손. fit.json 끝 칸 = [왼쪽, 오른쪽] 소매 끝 [x, y, 기울기] */
+  var HD = {"kwl": [74, 150, 27.5, 30], "kwr": [72, 150, 40.5, 30], "manl": [62, 134, 19.5, 26], "manr": [70, 134, 45.5, 26]};
+  function hands(p, m, top, g) {
+    var f = F[p.code], s = g / f[8]; if (!f[9] || !HD[m.f + 'l']) return '';
+    return ['l', 'r'].map(function (k, i) { var c = f[9][i], b = HD[m.f + k]; if (!c) return ''; var q = .94 / m.k; return '<image href="' + R + 'doll/' + m.f + '-hand-' + k + '.webp?v=3" width="' + b[0] * q + '" height="' + b[1] * q + '" transform="translate(' + (c[0] - f[2]) * s + ' ' + (top + (c[1] - f[3]) * s) + ') rotate(' + -c[2] * .7 + ') translate(' + -b[2] * q + ' ' + -b[3] * q + ')"/>'; }).join('');
+  }
   function photo(p, m, lb, room) {
-    function im(n, b, e, hd) { var k = hd && m.hk || m.k, o = hd && m.ho || m.o; return '<image href="' + R + 'doll/' + n + '.webp?v=3" x="' + (b[0] - e - o[0]) / k + '" y="' + (b[1] - e - o[1]) / k + '" width="' + (b[2] + 2 * e) / k + '" height="' + (b[3] + 2 * e) / k + '"/>'; }
-    var T = -9.5, G = 1.09;
-    /* 흰 테두리를 모두 먼저 깔고 사람 · 옷을 올린다 → 조각이 아니라 한 사람으로 보인다 */
-    if (room) return '<svg class="doll real" viewBox="-74 -55 148 151" preserveAspectRatio="xMidYMin slice" role="img" aria-label="' + esc(lb) + '">' + (m.b ? F[p.code][6] ? im(m.f + '-full', m.v, 0) : im(m.f + '-legs', m.l, 0) : under(p) + im(m.f + '-legs', m.l, 0)) + cloth(p, T, G) + im(m.f + '-head', m.h, 0, 1) + '</svg>';
+    function im(n, b, e, hd) { var k = hd && m.hk || m.k, o = hd && m.ho || m.o; return '<image href="' + R + 'doll/' + n + '.webp?v=6" x="' + (b[0] - e - o[0]) / k + '" y="' + (b[1] - e - o[1]) / k + '" width="' + (b[2] + 2 * e) / k + '" height="' + (b[3] + 2 * e) / k + '"/>'; }
+    /* 종이인형 비율 : 머리 HS 배(목을 중심으로) · 옷 G 배 · 몸과 다리 세로 LS 배. 신발까지 한 화면에 다 보인다 */
+    var X = window.DollP || {}, AY = m.ay || -20, AX = m.ax || 14, TW = AX + (m.a || 0), T = -9.5, G = room ? X.g || 1 : 1.09, HS = X.h || 1.25, LS = X.l || .83, VB = X.v || '-82 -49 164 167', V = F[p.code][6];
+    /* 조끼 : 팔만 사진에서 오려 조끼 밖으로 조금 벌린다 */
+    function arm(d) { return '<g transform="translate(' + d * (m.a || 0) + ' 0)"><svg x="' + (d < 0 ? -47 - AX : AX) + '" y="' + AY + '" width="47" height="110" viewBox="' + (d < 0 ? -47 - AX : AX) + ' ' + AY + ' 47 110">' + im(m.f + '-full', m.v, 0) + '</svg></g>'; }
+    var torso = V && m.b ? '<svg x="' + -TW + '" y="-20" width="' + 2 * TW + '" height="60" viewBox="' + -TW + ' -20 ' + 2 * TW + ' 60">' + im(m.f + '-full', m.v, 0) + '</svg>' : '';
+    if (room) return '<svg class="doll real" viewBox="' + VB + '" preserveAspectRatio="xMidYMin slice" role="img" aria-label="' + esc(lb) + '">'
+      + '<g transform="scale(1 ' + LS + ')">' + (m.b ? '' : under(p)) + im(m.f + '-legs', m.l, 0) + (m.b && V ? arm(-1) + arm(1) + torso : '') + '</g>' + hands(p, m, T, G) + (V ? '<g transform="scale(.88 1)">' + cloth(p, T, G) + '</g>' : cloth(p, T, G))
+      + '<g transform="translate(0 ' + (-7 + (m.d || 0)) + ') scale(' + HS + ') translate(0 7)">' + (m.b ? im(m.f + '-head-s', m.h, 20, 1) : '') + im(m.f + '-head', m.h, 0, 1) + '</g></svg>';
     return '<svg class="doll" viewBox="-56 -41 112 138" preserveAspectRatio="xMidYMin slice" role="img" aria-label="' + esc(lb) + '">' + im(m.f + '-legs-o', m.l, 11) + im(m.f + '-head-o', m.h, 11, 1) + edge(p, T, G) + under(p) + im(m.f + '-legs', m.l, 0) + cloth(p, T, G) + im(m.f + '-head', m.h, 0, 1) + '</svg>';
   }
   /* 속에 입은 검은 옷 : 짧은 옷 아래 · 조끼 팔 */
@@ -56,7 +67,7 @@
       + '<g stroke="#fff" stroke-width="5" stroke-linejoin="round"><path transform="translate(0 -5) scale(.8) translate(0 5)" d="' + BACK[who] + '" fill="#fff"/><path d="' + pathBody(q) + '" fill="#fff"/></g><path transform="translate(0 -5) scale(.8) translate(0 5)" d="' + BACK[who] + '" fill="' + HR + '"/><path d="' + pathBody(q) + '" fill="' + SK + '"/>' + base(q) + edge(p, -5, 1) + cloth(p, -5, 1) + '<g transform="translate(0 -5) scale(.8) translate(0 5)">' + face(who) + FRONT[who] + '</g></svg>';
   }
   window.Doll = {
-    load: function (root) { R = root; return fetch(root + 'doll/fit.json?v=3').then(function (r) { return r.json(); }).then(function (f) { F = f; }).catch(function () {}); },
+    load: function (root) { R = root; return fetch(root + 'doll/fit.json?v=4').then(function (r) { return r.json(); }).then(function (f) { F = f; }).catch(function () {}); },
     has: function (p) { return !!F[p.code]; }, kid: function (p) { return !!(F[p.code] || [])[7]; }, cm: function (p) { return (F[p.code] || [])[5]; }, man: function () { return !!M.m; }, svg: doll
   };
 })();

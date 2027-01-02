@@ -27,3 +27,6 @@
 .pgs::after{content:'';position:absolute;left:0;right:0;top:calc(100% - 1px);height:25px;pointer-events:none;background:radial-gradient(circle 12px at 12px 12px,var(--pink) 97%,transparent) 0 0/48px 25px repeat-x,radial-gradient(circle 12px at 36px 12px,#fff 97%,transparent) 0 0/48px 25px repeat-x,repeating-linear-gradient(90deg,var(--pink) 0 24px,#fff 24px 48px) 0 0/100% 13px no-repeat}
 .pgs button{min-height:44px;border-radius:22px;color:#fff;font-size:16px;font-weight:700;white-space:nowrap}.pgs button[aria-current]{background:var(--gold);color:var(--ink)}
 @media(max-width:350px){.pgs button{font-size:14.5px}}
+
+/* 종이인형이 전신으로 서는 화면 : 신발까지 다 보이게 상품 카드를 내린다 */
+@media(max-width:759px){.room.full{aspect-ratio:1/1}.room.full~.tag{margin-top:8px}}

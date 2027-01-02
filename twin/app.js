@@ -429,7 +429,7 @@
     var cur = items.filter(function (p) { return p.code === tryCode; })[0] || items[0];
     tryCode = cur.code;
     return '<section class="picks" aria-label="' + esc(L().tryHead) + '">' +
-      '<div class="room' + (sex === 'm' ? ' man' : '') + '" id="room">' + layerHtml(cur) + '</div>' + sexHtml() + (window.ShopFun && items.length > 3 ? ShopFun.randHtml(lang) : '') +
+      '<div class="room' + (KR || sex === 'm' ? ' full' : '') + (sex === 'm' ? ' man' : '') + '" id="room">' + layerHtml(cur) + '</div>' + sexHtml() + (window.ShopFun && items.length > 3 ? ShopFun.randHtml(lang) : '') +
       '<div class="tag" id="tag" aria-live="polite">' + tagHtml(cur) + '</div>' +
       '<h1>' + esc(L().tryHead) + '</h1>' +
       kindsHtml() + (window.Rack && Rack.html(items, cur, { data: 'data-try', cls: 'picks-scroll', name: pname, price: cash }) || '<div class="picks-scroll"><div class="rail">' + items.map(function (p) {
