@@ -1,0 +1,7 @@
+/* 태국샵 색 (지원님 2027-01-02 : 1번 에스프레소 브라운). 태국샵만 부른다. 예전 분홍으로 되돌리려면 index.html 의 twinCss 에서 이 파일을 빼면 된다 */
+:root { --pink: #4B2F23; --deep: #33201A; --gold: #EBD3AE; --ink: #2A1C16; --sub: #75614F; --line: #E8DCCD; --mist: #F7F0E6; --rk-bg: #F7F0E6; --rk-bar: #33201A; --rk-tag: #4B2F23;
+  --pc1: #4B2F23; --pc2: #2A1C16; --pc3: #9A5F38; --pc4: #EBD3AE; --pc5: #5F6148; }
+.cartpill { background: #33201A; }
+.bubble .tot { border-top-color: #E0CDB6; } .search input::placeholder { color: #75614F; }
+/* 전단 별 모양 안 가격 : 태국 글꼴은 숫자가 넓어서 조금 줄인다 */
+.pop.l-th .p-burst strong, .pop.l-en .p-burst strong { font-size: clamp(36px, 10.4vw, 60px); letter-spacing: -.02em; }
