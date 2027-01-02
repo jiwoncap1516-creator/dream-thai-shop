@@ -1281,6 +1281,7 @@
       var signed = auth.currentUser ? Promise.resolve(auth.currentUser)
         : authMod.signInAnonymously(auth).then(function (c) { return c.user; });
       return signed.then(function () {
+        if (window.Count && !TRIAL) Count.start(fsMod, FB.db, FB.shop[1]);
         readLiveSold();
         FB.live = fbDoc(['config', 'live']);
         if (TRIAL) fsMod.getDoc(fsMod.doc(FB.db, 'shops', 'dream-thai-shop', 'config', 'live')).then(function (s) { baseLive = (s.exists() && s.data()) || {}; applyLive(); }).catch(function () {});
@@ -1364,6 +1365,7 @@
   }
   /* PIN 통과 → 별도 모달 대신 메인 페이지 그대로 사장모드(adminMode) 활성화 */
   function enterAdminMode() {
+    if (window.Count) Count.staff();   /* 직원 폰은 방문수에서 뺀다 */
     closeAdminRoot();
     adminMode = true; soldOnly = false; adm.busy = {}; paintNotice();
     var y = window.scrollY;
@@ -1542,6 +1544,7 @@
       name = 'detail';
       code = decodeURIComponent(h.slice(2));
       if (!BY_CODE[code]) { name = 'home'; code = null; }
+      else if (window.Count && !TRIAL) Count.item(code);
     } else if (h === 'cart') {
       name = 'cart';
     }
@@ -1674,6 +1677,7 @@
       var before = cart.length;
       pruneCart();
       if (cart.length !== before) removedNotice = true;
+      if (window.Count && !TRIAL) Count.visit(KR ? 'kr' : 'th');
       route();
       cloudStart();
     }).catch(function (e) {

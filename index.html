@@ -29,7 +29,7 @@ if (/\.github\.io$/.test(location.hostname) && window.top === window && !navigat
 if (/[?&]mode=kr(&|$)/.test(location.search) && !matchMedia('(display-mode: standalone)').matches && !navigator.standalone) history.replaceState(null, '', location.pathname.replace(/[^\/]*$/, 'kr.html') + location.search + location.hash);
 var SHOP = /[?&]mode=kr(&|$)/.test(location.search) ? 'shop-kr' : 'shop-th';
 /* 한국샵 · 태국샵 모두 쌍둥이 샵(twin). 한국샵만 차분한 옷(calm.css)을 더 입는다. shop-th · shop-kr 의 app.js 는 예전 화면(되돌릴 때만) */
-var TV = '34';
+var TV = '35';
 /* 설치한 앱은 끄지 않고 다시 여는 일이 많다. 켤 때와 다시 볼 때 새 버전이 있으면 스스로 새로 연다. 글을 쓰는 중에는 안 한다 */
 (function () {
   var last = 0, k = 'dreamshop-tv';
@@ -50,7 +50,7 @@ PRE.sold = fetch('data/sold.json?t=' + Date.now(), { cache: 'no-store' }); PRE.f
 window.getj = function (u) { return PRE[u] ? PRE[u].then(function (r) { if (!r.ok) throw 0; return r.clone(); }).catch(function () { return fetch(u); }) : fetch(u); };
 function preFont() { return (SHOP === 'shop-kr' ? ['shop-kr/fonts/pre-1', 'shop-th/fonts/chonburi-latin-400-normal', 'shop-th/fonts/anuphan-latin-wght-normal'] : ['shop-th/fonts/chonburi-thai-400-normal', 'shop-th/fonts/chonburi-latin-400-normal', 'shop-th/fonts/anuphan-thai-wght-normal', 'shop-th/fonts/anuphan-latin-wght-normal']).map(function (f) { return '<link rel="preload" as="font" type="font/woff2" crossorigin href="' + f + '.woff2">'; }).join(''); }
 function twinCss() { return preFont() + ['twin/font.css', 'twin/style.css', 'doll/rack.css', 'twin/fun.css', 'twin/pages.css'].concat(SHOP === 'shop-kr' ? ['twin/calm.css'] : ['twin/rackup.css', 'twin/thai.css']).map(function (f) { return '<link rel="stylesheet" href="' + f + '?v=' + TV + '">'; }).join(''); }
-function twinJs() { return ['doll/doll.js', 'doll/rack.js', 'twin/fun.js', 'twin/pages.js', 'twin/app.js'].map(function (f) { return '<script src="' + f + '?v=' + TV + '"><\/script>'; }).join(''); }
+function twinJs() { return ['doll/doll.js', 'doll/rack.js', 'twin/fun.js', 'twin/pages.js', 'twin/count.js', 'twin/app.js'].map(function (f) { return '<script src="' + f + '?v=' + TV + '"><\/script>'; }).join(''); }
 if (SHOP === 'shop-kr') {
   document.documentElement.lang = 'ko';
   document.title = '드림스튜디오빈티지 · DREAM STUDIO VINTAGE';
