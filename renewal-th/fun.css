@@ -13,4 +13,4 @@
 .vs-go,.vs-re{display:block;width:100%;min-height:54px;border-radius:27px;font-weight:700;font-size:17px}.vs-go{background:var(--pink);color:#fff}.vs-re{margin-top:4px;color:var(--pink)}
 @media(min-width:760px){.vs-c img{height:300px}}
 @media(prefers-reduced-motion:reduce){.vs-win img,.room.flash:after{animation:none}.room.flash:after{opacity:0}}
-@media(min-width:760px){.rand{position:relative;right:auto;top:16px;margin-right:12px;grid-row:1;grid-column:1;justify-self:end;align-self:start}}
+@media(min-width:760px){.rand{position:relative;right:auto;top:44px;margin-right:12px;grid-row:1;grid-column:1;justify-self:end;align-self:start}}
