@@ -1,0 +1,9 @@
+/* 태국샵 색 시안(테스트만). 주소에 ?c=1 · 2 · 3 · 4 를 붙인다. 모양 · 기능은 그대로, 색만 바꾼다 */
+/* 1 에스프레소 브라운 + 크림 */
+.c1 { --pink: #4B2F23; --deep: #33201A; --gold: #EBD3AE; --ink: #2A1C16; --sub: #75614F; --line: #E8DCCD; --mist: #F7F0E6; --rk-bg: #F7F0E6; --rk-bar: #33201A; --rk-tag: #4B2F23; }
+/* 2 카라멜 브라운 + 연한 버터색 */
+.c2 { --pink: #96572F; --deep: #6F3E20; --gold: #FFE2B0; --ink: #37231A; --sub: #7C6350; --line: #EEDFCF; --mist: #FDF5EA; --rk-bg: #FDF5EA; --rk-bar: #6F3E20; --rk-tag: #96572F; }
+/* 3 와인 + 샴페인 */
+.c3 { --pink: #641C30; --deep: #461220; --gold: #EFCFAE; --ink: #2E141B; --sub: #78595F; --line: #EBDAD8; --mist: #FAF1EE; --rk-bg: #FAF1EE; --rk-bar: #461220; --rk-tag: #641C30; }
+/* 4 모카 베이지 + 진한 밤색 글자 (밝은 느낌) */
+.c4 { --pink: #7A5646; --deep: #5A3D31; --gold: #F3C9B5; --ink: #33231D; --sub: #7B665C; --line: #ECDFD7; --mist: #F9F2ED; --rk-bg: #F9F2ED; --rk-bar: #5A3D31; --rk-tag: #7A5646; }
