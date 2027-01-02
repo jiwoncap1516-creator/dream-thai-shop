@@ -385,6 +385,16 @@
   var tryCode = '', sex = 'w';   /* w 여자(태국샵은 채널 주인) · m 남자 · k 키즈 */
   /* 단추 셋 : 여자 · 남자 · 키즈(남녀를 안 나눈다). 그 모델이 입은 사진이 있는 옷이 앞, 아직 사진이 없는 옷은 여자 · 남자 뒤쪽에 걸어 둔다.
      다른 모델만 입은 옷은 그 모델 단추에서 나온다 */
+  /* 첫 화면 하루 로테이션(지원님 2027-01-02 "지금 상품 내에서 하루 정도씩 로테이션") : 한국 시각 자정마다 앞줄 6벌이 다음 옷으로 바뀐다.
+     첫날(frontFrom)은 list.json 의 front 부터, 그 뒤로는 파는 옷 전체를 골고루 섞은 순서로 돌고 끝나면 처음으로. 팔린 옷은 빠지고 새 옷은 저절로 끼어든다 */
+  function frontCodes(a) {
+    if (!krFit.frontFrom) return [];
+    var N = 6, want = krFit.front || [], h = function (c) { var n = 7; c.split('').forEach(function (x) { n = (Math.imul(n ^ x.charCodeAt(0), 16777619)) >>> 0; }); n = Math.imul(n ^ (n >>> 15), 2246822507); n = Math.imul(n ^ (n >>> 13), 3266489909); return (n ^ (n >>> 16)) >>> 0; };
+    var rank = function (p) { var i = want.indexOf(p.code); return i < 0 ? 100 + h(p.code) : i; };
+    var all = a.slice().sort(function (x, y) { return rank(x) - rank(y); });
+    var day = Math.max(0, Math.floor((Date.now() - Date.parse(krFit.frontFrom + 'T00:00:00+09:00')) / 864e5)), n = all.length ? day % Math.ceil(all.length / N) * N : 0;
+    return all.slice(n, n + N);
+  }
   function tryItems() {
     var live = PICK_CODES.map(function (c) { return BY_CODE[c]; }).concat(PRODUCTS).filter(function (p, i, a) { return p && a.indexOf(p) === i && !sold[p.code] && isKid(p) === (sex === 'k'); });
     var a = live.filter(ownerFit);
@@ -393,7 +403,7 @@
     var up = function (f) { a = a.filter(f).concat(a.filter(function (p) { return !f(p); })); };
     if (KR) up(function (p) { return /\/?fit\//.test(ownerFit(p)); });
     if (!KR && sex === 'w') up(function (p) { return ownerFit(p) !== shared(p); });   /* 태국샵은 채널 주인 사진이 먼저 */
-    if (KR && sex === 'w') up(function (p) { return p.code === krFit.first; });   /* 한국샵 첫 옷 */
+    if (sex === 'w') { var fr = frontCodes(a); if (fr.length) a = fr.concat(a.filter(function (p) { return fr.indexOf(p) < 0; })); else if (KR) up(function (p) { return p.code === krFit.first; }); }
     if (dollOn()) a = a.concat(ShopFun.daily(live.filter(function (p) { return a.indexOf(p) < 0 && (sex === 'k' || !fitOf(p, sex === 'w' ? 'm' : 'w')) && Doll.has(p) && Rack.has(p); }), PRODUCTS));
     if (kind !== 'all' && a.some(function (p) { return kindF(p) === kind; })) a = a.filter(function (p) { return kindF(p) === kind; }); else kind = 'all';
     return a;
