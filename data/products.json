@@ -6204,7 +6204,8 @@
         },
         {
           "src": "img/fit/C069.jpg",
-          "kind": "fit"
+          "kind": "fit",
+          "who": "w"
         },
         {
           "src": "img/d/597/02.jpg",
