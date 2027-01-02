@@ -62,9 +62,9 @@ img{display:block;max-width:100%;height:auto}:focus-visible{outline:3px solid #1
 .d3 section{padding:0 0 46px;background:var(--g);color:var(--i);position:relative;overflow:hidden}
 .d3 .pile{position:relative;margin-top:6px!important;height:min(122vw,640px);max-width:900px;margin:auto}
 .d3 .pile button{position:absolute;left:var(--x);top:var(--t);width:var(--w);transform:translate(-50%,-50%) rotate(var(--r));filter:drop-shadow(0 5px 4px rgba(0,0,30,.28));transition:transform .18s}
-.d3 h1{font:400 clamp(66px,23vw,200px)/.86 'Gasoek One',Pre;letter-spacing:-.045em;padding:22px 14px 0;max-width:1180px;margin:auto}
+.d3 h1{font:400 clamp(66px,23vw,200px)/1 'Gasoek One',Pre;letter-spacing:.01em;padding:22px 14px 0;max-width:1180px;margin:auto}
 .d3 .sub{max-width:1180px;margin:auto;padding:10px 18px 0;font-weight:700;font-size:17px}
-.d3 h2{font:400 clamp(58px,19vw,170px)/.9 'Gasoek One',Pre;letter-spacing:-.05em;padding:34px 12px 6px;max-width:1180px;margin:auto;white-space:nowrap}
+.d3 h2{font:400 clamp(58px,19vw,170px)/1 'Gasoek One',Pre;letter-spacing:0;padding:34px 12px 6px;max-width:1180px;margin:auto;white-space:nowrap}
 .d3 .stk{max-width:1180px;margin:auto;padding:4px 10px 0;display:grid;grid-template-columns:repeat(2,1fr);gap:20px 6px;align-items:end}
 .d3 .it{display:block;position:relative;text-align:center;transition:transform .18s;transform:rotate(var(--r))}
 .d3 .it img{margin:auto;height:200px;width:100%;object-fit:contain;filter:drop-shadow(0 4px 3px rgba(0,0,30,.26))}
