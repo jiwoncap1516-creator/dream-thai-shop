@@ -420,7 +420,7 @@
   function shared(p) { return (krFit.hold || []).indexOf(p.code) >= 0 || mirror(p) ? '' : (krFit.w || []).indexOf(p.code) >= 0 ? ROOT + 'img/fit_kr/w/' + encodeURIComponent(p.code) + '.jpg' : p.fitW || ''; }
   function ownerFit(p) { return fitOf(p, sex); }
   /* 사진마다 찍은 자리가 달라 당기는 정도가 다르다 : kd 아이 · mm 남자 거울 · ms 남자 흰 배경 · wm 한국 여자 거울 */
-  function fitKind(p, f) { return f === p.fitK ? ' kd' : /\/?fit_m\//.test(f) ? ' mm' : /fit_kr\//.test(f) ? '' : f === p.fitM ? ' ms' : f === p.fitW ? (/^P/.test(p.code) ? ' pt' : mirror(p) ? ' wm' : ' ws') : ''; }
+  function fitKind(p, f) { return f === p.fitK ? ' kd' : /\/?fit_m\//.test(f) && !(p.fitMs && f === p.fitM) ? ' mm' : /fit_kr\//.test(f) ? '' : f === p.fitM ? ' ms' : f === p.fitW ? (/^P/.test(p.code) ? ' pt' : mirror(p) ? ' wm' : ' ws') : ''; }
   /* 어두운 거울 사진(지원님 "사납다"). 새 사진이 오면 list.json 의 mirror 에서 품번을 뺀다 */
   function mirror(p) { return (krFit.mirror || []).indexOf(p.code) >= 0; }
   function hasSex(x) { return x === 'w' || PRODUCTS.some(function (p) { return !sold[p.code] && isKid(p) === (x === 'k') && fitOf(p, x); }); }
@@ -1637,7 +1637,7 @@
         if ((krFit.mirror || []).indexOf(p.code) >= 0) { p.gallery = p.gallery.filter(function (g) { return !(g.kind === 'fit' && /\/fit\//.test(g.src)); }); p.hasFit = p.gallery.some(function (g) { return g.kind === 'fit'; }); }
         var fk = p.gallery.filter(function (g) { return g.who === 'k'; })[0]; p.fitK = fk ? fk.src : '';
         var fw = p.gallery.filter(function (g) { return g.who === 'w'; })[0]; p.fitW = fw ? fw.src : '';   /* 여자 : 메인 모델 거울 사진(img/fit, who w) */
-        var fm = p.gallery.filter(function (g) { return g.who === 'm'; })[0] || p.gallery.filter(function (g) { return g.kind === 'fit' && /fit_m\//.test(g.src); })[0]; p.fitM = fm ? fm.src : '';   /* 남자 : 흰 배경 전신 사진이 먼저, 없으면 거울 사진 */
+        var fm = p.gallery.filter(function (g) { return g.who === 'm'; })[0] || p.gallery.filter(function (g) { return g.kind === 'fit' && /fit_m\//.test(g.src); })[0]; p.fitM = fm ? fm.src : ''; p.fitMs = !!(fm && fm.who === 'm');   /* 흰 배경 전신이면 fit_m 폴더에 있어도 거울 사진처럼 당기지 않는다 */   /* 남자 : 흰 배경 전신 사진이 먼저, 없으면 거울 사진 */
         if (KR && Array.isArray(res[2]) && res[2].indexOf(p.code) >= 0) {
           /* 새 모델 사진이 있으면 기존 착용 사진(여·남) 대신 쓴다 */
           var at = 0;
