@@ -36,3 +36,5 @@
 .room.krp:not(.man) img.room-i[src*="/fit/"]{width:133%;height:auto;margin:-17% 0 0 -3.3%}
 /* 흰 배경 전신 남자 사진(img/fit 에 있는 남자) : 옷이 잘 보이게 조금 당긴다 */
 .room.man img.room-i[src*="/fit/"]{width:114%;height:auto;margin:-2% 0 0 -7%}.room.man:has(img.room-i[src*="/fit/"]){background:#f1f1f0}
+/* 아이 모델 사진 : 흰 배경 전신. 긴 옷 밑단까지 보이게 */
+.room img.room-i.kd{width:100%!important;height:auto!important;margin:-4% 0 0!important}.room:has(img.kd){background:#f1f1f0}

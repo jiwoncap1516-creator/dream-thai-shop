@@ -377,7 +377,7 @@
   function dollHtml(p) { if (!Doll.kid(p)) return hungHtml(p);   /* 오려 붙인 모델은 어느 샵에서도 안 쓴다 */ return Doll.svg(p, Doll.kid(p) ? 'k' : sex, p.brand + ' ' + pname(p), 1); }
   function cash(p) { return '₩' + fmt(p.price); }
   /* 입은 모습 한 겹 : 사진이 있으면 사진, 없으면 매장에 선 종이인형 */
-  function layerHtml(p) { var f = ownerFit(p); return f ? '<img class="room-i on" src="' + f + '" alt="' + esc(p.code + ' ' + p.brand + ' ' + pname(p)) + '" width="823" height="1000">' : '<div class="room-i dl on">' + dollHtml(p) + '</div>'; }
+  function layerHtml(p) { var f = ownerFit(p); return f ? '<img class="room-i' + (f === p.fitK ? ' kd' : '') + ' on" src="' + f + '" alt="' + esc(p.code + ' ' + p.brand + ' ' + pname(p)) + '" width="823" height="1000">' : '<div class="room-i dl on">' + dollHtml(p) + '</div>'; }
   var krFit = {};
   var tryCode = '', sex = 'w';   /* w 채널 주인 · m 남자 모델 */
   function tryItems() {
@@ -394,11 +394,13 @@
       var rest = ShopFun.daily(PRODUCTS.filter(function (p) { return !sold[p.code] && a.indexOf(p) < 0 && Doll.has(p) && Rack.has(p); }), PRODUCTS);
       a = a.concat(rest.filter(function (p) { return !Doll.kid(p); }), rest.filter(Doll.kid));   /* 아이 옷은 뒤에 */
     }
+    var kd = function (p) { return kindOf(p) === 'kid'; }; a = a.filter(function (p) { return !kd(p); }).concat(a.filter(kd));
     if (kind !== 'all' && a.some(function (p) { return kindOf(p) === kind; })) a = a.filter(function (p) { return kindOf(p) === kind; }); else kind = 'all';
     return a;
   }
   /* 다른 데서 찍은 사진(C069 · C025 · B015)은 자리가 안 맞아 여기서만 뺀다. 상세에는 그대로 나온다 */
   function fitOf(p, x) {
+    if (p.fitK) return p.fitK;   /* 아이 옷 : 아이 모델 사진(who k). 여자 · 남자 어느 쪽을 골라도 같다 */
     /* 한국샵 : 한국 모델이 입은 사진(img/fit_kr)만 쓴다. 목록은 img/fit_kr/list.json = {"w":[품번],"m":[품번]}. 오려 붙인 모델은 쓰지 않는다 */
     if (KR) return (krFit[x] || []).indexOf(p.code) < 0 ? ((krFit.hold || []).indexOf(p.code) >= 0 ? '' : (x === 'm' ? p.fitM : p.fitW) || '') : ROOT + 'img/fit_kr/' + x + '/' + encodeURIComponent(p.code) + '.jpg';
     var f = /^(C069|C025|B015)$/.test(p.code) ? null : p.gallery.filter(function (g) { return g.kind === 'fit' && !g.who && /fit_m\//.test(g.src) === (x === 'm'); })[0] || (x === 'm' ? p.gallery.filter(function (g) { return g.who === 'm'; })[0] : null);
@@ -456,7 +458,7 @@
     tag.innerHTML = tagHtml(p);
     tag.querySelector('[data-open]').addEventListener('click', onOpenClick);
     var fs = ownerFit(p), im = fs ? new Image() : document.createElement('div');
-    im.className = fs ? 'room-i' : 'room-i dl'; if (fs) im.alt = p.code + ' ' + p.brand + ' ' + pname(p); else im.innerHTML = dollHtml(p);
+    im.className = fs ? 'room-i' + (fs === p.fitK ? ' kd' : '') : 'room-i dl'; if (fs) im.alt = p.code + ' ' + p.brand + ' ' + pname(p); else im.innerHTML = dollHtml(p);
     im.onload = function () {
       if (tryCode !== code) return;
       room.appendChild(im); void im.offsetWidth; im.classList.add('on');
@@ -1600,6 +1602,7 @@
         BY_CODE[p.code] = p;
         p.img = ROOT + p.img;
         p.gallery.forEach(function (g) { g.src = ROOT + g.src; });
+        var fk = p.gallery.filter(function (g) { return g.who === 'k'; })[0]; p.fitK = fk ? fk.src : '';
         var fw = p.gallery.filter(function (g) { return g.who === 'w'; })[0]; p.fitW = fw ? fw.src : '';   /* 여자 : 메인 모델 거울 사진(img/fit, who w) */
         var fm = p.gallery.filter(function (g) { return g.who === 'm'; })[0] || p.gallery.filter(function (g) { return g.kind === 'fit' && /fit_m\//.test(g.src); })[0]; p.fitM = fm ? fm.src : '';   /* 남자 : 흰 배경 전신 사진이 먼저, 없으면 거울 사진 */
         if (KR && Array.isArray(res[2]) && res[2].indexOf(p.code) >= 0) {
@@ -1613,7 +1616,7 @@
         if (KR) {
           /* 한국샵 상세에는 메인 모델(C069)과 화보(shop-kr/img/model)만 남긴다. */
           p.gallery = p.gallery.filter(function (g) { return g.kind !== 'fit' || /\/model\/|fit\/C069/.test(g.src); });
-          var ks = ['w', 'm'].map(function (x) { var f = fitOf(p, x); return f ? { src: f, kind: 'fit', who: /\/fit\//.test(f) ? x : '' } : null; }).filter(Boolean);
+          var ks = (p.fitK ? ['k'] : ['w', 'm']).map(function (x) { var f = fitOf(p, x); return f ? { src: f, kind: 'fit', who: /\/fit\//.test(f) ? x : '' } : null; }).filter(Boolean);
           if (ks.length) p.gallery = p.gallery.slice(0, 1).concat(ks, p.gallery.slice(1).filter(function (g) { return g.kind !== 'fit'; }));
           p.hasFit = p.gallery.some(function (g) { return g.kind === 'fit'; });
         }
