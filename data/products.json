@@ -9,15 +9,15 @@
     "markup": 1.1,
     "rounding": 10
   },
-  "builtAt": "2027-01-02 16:15 KST",
-  "total": 159,
+  "builtAt": "2027-01-02 19:30 KST",
+  "total": 195,
   "chips": [
     {
       "key": "all",
       "labelEn": "All",
       "labelKo": "전체",
       "labelTh": "ทั้งหมด",
-      "count": 159
+      "count": 195
     },
     {
       "key": "노스페이스",
@@ -31,14 +31,14 @@
       "labelEn": "Adidas",
       "labelKo": "아디다스",
       "labelTh": "Adidas",
-      "count": 17
+      "count": 19
     },
     {
       "key": "나이키·조던",
       "labelEn": "Nike·Jordan",
       "labelKo": "나이키·조던",
       "labelTh": "Nike·Jordan",
-      "count": 9
+      "count": 13
     },
     {
       "key": "코닥",
@@ -52,14 +52,14 @@
       "labelEn": "Polo",
       "labelKo": "폴로",
       "labelTh": "Polo",
-      "count": 4
+      "count": 10
     },
     {
       "key": "뉴발란스",
       "labelEn": "New Balance",
       "labelKo": "뉴발란스",
       "labelTh": "New Balance",
-      "count": 8
+      "count": 9
     },
     {
       "key": "아이더",
@@ -87,14 +87,14 @@
       "labelEn": "NERDY",
       "labelKo": "널디",
       "labelTh": "NERDY",
-      "count": 4
+      "count": 5
     },
     {
       "key": "NBA",
       "labelEn": "NBA",
       "labelKo": "NBA",
       "labelTh": "NBA",
-      "count": 5
+      "count": 6
     },
     {
       "key": "타미",
@@ -129,7 +129,7 @@
       "labelEn": "GUESS",
       "labelKo": "게스",
       "labelTh": "GUESS",
-      "count": 2
+      "count": 3
     },
     {
       "key": "K2",
@@ -192,14 +192,14 @@
       "labelEn": "Calvin Klein",
       "labelKo": "캘빈클라인",
       "labelTh": "Calvin Klein",
-      "count": 2
+      "count": 3
     },
     {
       "key": "팀버랜드",
       "labelEn": "Timberland",
       "labelKo": "팀버랜드",
       "labelTh": "Timberland",
-      "count": 1
+      "count": 2
     },
     {
       "key": "프레드페리",
@@ -227,7 +227,7 @@
       "labelEn": "Carhartt WIP",
       "labelKo": "칼하트",
       "labelTh": "Carhartt WIP",
-      "count": 2
+      "count": 6
     },
     {
       "key": "빈폴",
@@ -248,7 +248,7 @@
       "labelEn": "Other",
       "labelKo": "기타 브랜드",
       "labelTh": "Other",
-      "count": 39
+      "count": 53
     }
   ],
   "products": [
@@ -12864,6 +12864,2733 @@
       "mKind": "top",
       "mChestTxt": "62 cm (24.4\")",
       "mLenTxt": "70 cm (27.6\")"
+    },
+    {
+      "seq": 724,
+      "seqLabel": "#724",
+      "code": "D017",
+      "brand": "Nike",
+      "brandKo": "나이키·조던",
+      "group": "나이키·조던",
+      "nameKo": "스카이블루 스우시 맨투맨",
+      "nameTh": "เสื้อสเวตเตอร์คอกลม Nike สีฟ้า ปักสวูช",
+      "nameEn": "Swoosh Embroidered Sweatshirt, Sky Blue",
+      "colorKo": "스카이블루",
+      "colorTh": "สีฟ้า",
+      "colorEn": "Sky Blue",
+      "size": "XXL",
+      "sizeRaw": "XXL",
+      "sizeMsg": "XXL",
+      "realSize": "68×68cm",
+      "price": 15000,
+      "thb": 420,
+      "img": "img/p/724.jpg",
+      "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798871400197/orig_1_1798871400197_47ed4c35.jpg",
+      "gallery": [
+        {
+          "src": "img/p/724.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/fit_m/D017.jpg",
+          "kind": "fit",
+          "who": "m"
+        },
+        {
+          "src": "img/d/724/02.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/724/03.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/724/04.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/724/05.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/724/06.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/724/07.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/724/08.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/724/09.jpg",
+          "kind": "real"
+        }
+      ],
+      "hasFit": true,
+      "descKo": "품번: D017 (#724) · 사이즈: XXL\n가단(가슴단면): 68 cm (26.8\")\n총장: 68 cm (26.8\")\n소재: 면 84%, 폴리에스터 16%\n컨디션: 사용감 적음\n\n나이키의 스카이블루 컬러 크루넥 맨투맨입니다. 면 84%·폴리에스터 16% 소재로 가슴의 화이트 스우시 자수가 포인트이며, 시보리 마감이 깔끔합니다. XXL 사이즈(가슴단면 68cm·총장 68cm)입니다.",
+      "descTh": "รหัส: D017 (#724) · ไซส์: XXL\nอก (หน้าผ้า): 68 cm (26.8\")\nยาว: 68 cm (26.8\")\nวัสดุ: ฝ้าย 84%, โพลีเอสเตอร์ 16%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อสเวตเตอร์คอกลม Nike สีฟ้า ฝ้าย 84% โพลีเอสเตอร์ 16% ปักโลโก้สวูชสีขาวที่อก ขอบริบเรียบร้อย ไซส์ XXL (อก 68 ซม. / ยาว 68 ซม.)",
+      "descEn": "Code: D017 (#724) · Size: XXL\nChest (flat): 68 cm (26.8\")\nLength: 68 cm (26.8\")\nMaterial: 84% cotton, 16% polyester\nCondition: Pre-owned, light wear\n\nA Nike sky-blue crewneck sweatshirt in 84% cotton 16% polyester with a white swoosh embroidery on the chest and ribbed trim. Size XXL (chest 68 cm, length 68 cm).",
+      "order": 159,
+      "mChestCm": 68,
+      "mChestIn": "26.8",
+      "mLenCm": 68,
+      "mLenIn": "26.8",
+      "mKind": "top",
+      "mChestTxt": "68 cm (26.8\")",
+      "mLenTxt": "68 cm (26.8\")"
+    },
+    {
+      "seq": 725,
+      "seqLabel": "#725",
+      "code": "D018",
+      "brand": "IAB Studio",
+      "brandKo": "아이엠스튜디오",
+      "group": "기타",
+      "nameKo": "민트 피그먼트 스웨트셔츠",
+      "nameTh": "เสื้อสเวตเตอร์ IAB Studio สีมินต์",
+      "nameEn": "Pigment Sweatshirt, Mint",
+      "colorKo": "민트",
+      "colorTh": "สีมินต์",
+      "colorEn": "Mint",
+      "size": "M",
+      "sizeRaw": "M",
+      "sizeMsg": "M",
+      "realSize": "61×62cm",
+      "price": 30000,
+      "thb": 850,
+      "img": "img/p/725.jpg",
+      "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798871524227/orig_1_1798871524227_f6cf9bcc.jpg",
+      "gallery": [
+        {
+          "src": "img/p/725.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/fit/D018.jpg",
+          "kind": "fit",
+          "who": "w"
+        },
+        {
+          "src": "img/d/725/02.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/725/03.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/725/04.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/725/05.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/725/06.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/725/07.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/725/08.jpg",
+          "kind": "real"
+        }
+      ],
+      "hasFit": true,
+      "descKo": "품번: D018 (#725) · 사이즈: M\n가단(가슴단면): 61 cm (24.0\")\n총장: 62 cm (24.4\")\n소재: 면 혼방\n컨디션: 사용감 적음\n\n아이엠스튜디오(IAB Studio)의 민트 컬러 피그먼트 스웨트셔츠입니다. 가슴의 작은 IAB STUDIO 프린트와 내추럴한 피그먼트 워싱 톤이 포인트입니다. M 사이즈(가슴단면 61cm·총장 62cm)입니다.",
+      "descTh": "รหัส: D018 (#725) · ไซส์: M\nอก (หน้าผ้า): 61 cm (24.0\")\nยาว: 62 cm (24.4\")\nวัสดุ: ฝ้ายผสม\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อสเวตเตอร์ IAB Studio สีมินต์ เนื้อฝ้ายผสม ซักฟอกแบบพิกเมนต์ มีพิมพ์ IAB STUDIO เล็กที่อก ไซส์ M (อก 61 ซม. / ยาว 62 ซม.)",
+      "descEn": "Code: D018 (#725) · Size: M\nChest (flat): 61 cm (24.0\")\nLength: 62 cm (24.4\")\nMaterial: Cotton blend\nCondition: Pre-owned, light wear\n\nAn IAB Studio mint pigment-dyed sweatshirt in a cotton blend with a small IAB STUDIO print on the chest. Size M (chest 61 cm, length 62 cm).",
+      "order": 160,
+      "mChestCm": 61,
+      "mChestIn": "24.0",
+      "mLenCm": 62,
+      "mLenIn": "24.4",
+      "mKind": "top",
+      "mChestTxt": "61 cm (24.0\")",
+      "mLenTxt": "62 cm (24.4\")"
+    },
+    {
+      "seq": 726,
+      "seqLabel": "#726",
+      "code": "D019",
+      "brand": "Lee",
+      "brandKo": "리",
+      "group": "기타",
+      "nameKo": "그레이 빅로고 키즈 맨투맨",
+      "nameTh": "เสื้อสเวตเตอร์เด็ก Lee โลโก้ใหญ่ สีเทา",
+      "nameEn": "Kids Big Logo Sweatshirt, Gray",
+      "colorKo": "그레이",
+      "colorTh": "สีเทา",
+      "colorEn": "Gray",
+      "size": "165",
+      "sizeRaw": "165",
+      "sizeMsg": "165",
+      "realSize": "55×63cm",
+      "price": 12000,
+      "thb": 340,
+      "img": "img/p/726.jpg",
+      "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798871633130/orig_1_1798871633130_ef40133f.jpg",
+      "gallery": [
+        {
+          "src": "img/p/726.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/fit/D019.jpg",
+          "kind": "fit",
+          "who": "k"
+        },
+        {
+          "src": "img/d/726/02.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/726/03.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/726/04.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/726/05.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/726/06.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/726/07.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/726/08.jpg",
+          "kind": "real"
+        }
+      ],
+      "hasFit": true,
+      "descKo": "품번: D019 (#726) · 사이즈: 165\n가단(가슴단면): 55 cm (21.7\")\n총장: 63 cm (24.8\")\n소재: 면 혼방\n컨디션: 사용감 적음\n\nLee 키즈의 그레이 컬러 맨투맨입니다. 가슴 전면의 네이비 빅 'Lee' 로고 프린트가 포인트이며, 소매 끝의 작은 리 플래그 탭이 디테일입니다. 165 사이즈(가슴단면 55cm·총장 63cm)의 아동용입니다.",
+      "descTh": "รหัส: D019 (#726) · ไซส์: 165\nอก (หน้าผ้า): 55 cm (21.7\")\nยาว: 63 cm (24.8\")\nวัสดุ: ฝ้ายผสม\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อสเวตเตอร์เด็ก Lee สีเทา ฝ้ายผสม พิมพ์โลโก้ Lee ตัวใหญ่สีเนวีที่อก มีป้ายธง Lee เล็กที่ปลายแขน ไซส์ 165 (อก 55 ซม. / ยาว 63 ซม.)",
+      "descEn": "Code: D019 (#726) · Size: 165\nChest (flat): 55 cm (21.7\")\nLength: 63 cm (24.8\")\nMaterial: Cotton blend\nCondition: Pre-owned, light wear\n\nA Lee kids' grey sweatshirt in a cotton blend with a large navy 'Lee' print across the chest and a small flag tab at the cuff. Size 165 (chest 55 cm, length 63 cm).",
+      "order": 161,
+      "mChestCm": 55,
+      "mChestIn": "21.7",
+      "mLenCm": 63,
+      "mLenIn": "24.8",
+      "mKind": "top",
+      "mChestTxt": "55 cm (21.7\")",
+      "mLenTxt": "63 cm (24.8\")"
+    },
+    {
+      "seq": 727,
+      "seqLabel": "#727",
+      "code": "D020",
+      "brand": "Carhartt",
+      "brandKo": "칼하트",
+      "group": "칼하트",
+      "nameKo": "브라운 레인 디펜더 집업 후디",
+      "nameTh": "เสื้อฮู้ดซิป Carhartt Rain Defender ซับในเทอร์มอล สีน้ำตาล",
+      "nameEn": "Rain Defender Thermal Lined Zip-Up Hoodie, Brown",
+      "colorKo": "브라운",
+      "colorTh": "สีน้ำตาล",
+      "colorEn": "Brown",
+      "size": "L",
+      "sizeRaw": "L",
+      "sizeMsg": "L",
+      "realSize": "70×75cm",
+      "price": 35000,
+      "thb": 990,
+      "img": "img/p/727.jpg",
+      "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798871824435/orig_1_1798871824436_a5577103.jpg",
+      "gallery": [
+        {
+          "src": "img/p/727.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/fit_m/D020.jpg",
+          "kind": "fit",
+          "who": "m"
+        },
+        {
+          "src": "img/d/727/02.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/727/03.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/727/04.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/727/05.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/727/06.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/727/07.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/727/08.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/727/09.jpg",
+          "kind": "real"
+        }
+      ],
+      "hasFit": true,
+      "descKo": "품번: D020 (#727) · 사이즈: L\n가단(가슴단면): 70 cm (27.6\")\n총장: 75 cm (29.5\")\n소재: 면 50% 폴리에스터 50%\n컨디션: 사용감 적음\n\n칼하트의 브라운 컬러 집업 후디입니다. 레인 디펜더 기능성 원단에 써멀 안감을 적용해 보온성이 좋고, 앞면 풀 지퍼와 캥거루 포켓, 포켓의 칼하트 패치가 포인트입니다. L 사이즈(가슴단면 70cm·총장 75cm)입니다.",
+      "descTh": "รหัส: D020 (#727) · ไซส์: L\nอก (หน้าผ้า): 70 cm (27.6\")\nยาว: 75 cm (29.5\")\nวัสดุ: ฝ้าย 50% โพลีเอสเตอร์ 50%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อฮู้ดซิป Carhartt สีน้ำตาล ฝ้าย 50% โพลีเอสเตอร์ 50% เนื้อผ้า Rain Defender พร้อมซับในเทอร์มอลให้ความอบอุ่น ซิปหน้าเต็ม กระเป๋าคังการู และป้าย Carhartt ไซส์ L (อก 70 ซม. / ยาว 75 ซม.)",
+      "descEn": "Code: D020 (#727) · Size: L\nChest (flat): 70 cm (27.6\")\nLength: 75 cm (29.5\")\nMaterial: 50% cotton, 50% polyester\nCondition: Pre-owned, light wear\n\nA Carhartt brown zip-up hoodie in 50% cotton 50% polyester with Rain Defender shell and thermal lining for warmth, full front zip, kangaroo pocket and Carhartt patch. Size L (chest 70 cm, length 75 cm).",
+      "order": 162,
+      "mChestCm": 70,
+      "mChestIn": "27.6",
+      "mLenCm": 75,
+      "mLenIn": "29.5",
+      "mKind": "top",
+      "mChestTxt": "70 cm (27.6\")",
+      "mLenTxt": "75 cm (29.5\")"
+    },
+    {
+      "seq": 728,
+      "seqLabel": "#728",
+      "code": "D021",
+      "brand": "Champion",
+      "brandKo": "챔피온",
+      "group": "기타",
+      "nameKo": "라임 그린 빅로고 후드티",
+      "nameTh": "เสื้อฮู้ด Champion โลโก้ใหญ่ สีเขียวไลม์",
+      "nameEn": "Big Logo Hoodie, Lime Green",
+      "colorKo": "라임 그린",
+      "colorTh": "สีเขียวไลม์",
+      "colorEn": "Lime Green",
+      "size": "XXL",
+      "sizeRaw": "XXL",
+      "sizeMsg": "XXL",
+      "realSize": "61×76cm",
+      "price": 12000,
+      "thb": 340,
+      "img": "img/p/728.jpg",
+      "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798872005335/orig_1_1798872005335_14a4f1b5.jpg",
+      "gallery": [
+        {
+          "src": "img/p/728.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/fit_m/D021.jpg",
+          "kind": "fit",
+          "who": "m"
+        },
+        {
+          "src": "img/d/728/02.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/728/03.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/728/04.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/728/05.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/728/06.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/728/07.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/728/08.jpg",
+          "kind": "real"
+        }
+      ],
+      "hasFit": true,
+      "descKo": "품번: D021 (#728) · 사이즈: XXL\n가단(가슴단면): 61 cm (24.0\")\n총장: 76 cm (29.9\")\n소재: 면 80% 폴리에스터 20%\n컨디션: 사용감 적음\n\n챔피온의 라임 그린 컬러 후드티입니다. 면 80%·폴리에스터 20% 소재로 가슴의 큰 C 로고 패치가 돋보이며, 캥거루 포켓과 드로스트링 후드가 편안합니다. XXL 사이즈(가슴단면 61cm·총장 76cm)입니다.",
+      "descTh": "รหัส: D021 (#728) · ไซส์: XXL\nอก (หน้าผ้า): 61 cm (24.0\")\nยาว: 76 cm (29.9\")\nวัสดุ: ฝ้าย 80% โพลีเอสเตอร์ 20%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อฮู้ด Champion สีเขียวไลม์ ฝ้าย 80% โพลีเอสเตอร์ 20% ป้ายโลโก้ C ตัวใหญ่ที่อก ฮู้ดมีเชือกและกระเป๋าคังการู ไซส์ XXL (อก 61 ซม. / ยาว 76 ซม.)",
+      "descEn": "Code: D021 (#728) · Size: XXL\nChest (flat): 61 cm (24.0\")\nLength: 76 cm (29.9\")\nMaterial: 80% cotton, 20% polyester\nCondition: Pre-owned, light wear\n\nA Champion lime-green hoodie in 80% cotton 20% polyester with a large C logo patch on the chest, drawstring hood and kangaroo pocket. Size XXL (chest 61 cm, length 76 cm).",
+      "order": 163,
+      "mChestCm": 61,
+      "mChestIn": "24.0",
+      "mLenCm": 76,
+      "mLenIn": "29.9",
+      "mKind": "top",
+      "mChestTxt": "61 cm (24.0\")",
+      "mLenTxt": "76 cm (29.9\")"
+    },
+    {
+      "seq": 729,
+      "seqLabel": "#729",
+      "code": "D022",
+      "brand": "Abercrombie & Fitch",
+      "brandKo": "아베크롬비 앤 피치",
+      "group": "기타",
+      "nameKo": "차콜 퍼 안감 후드집업",
+      "nameTh": "เสื้อฮู้ดซิป Abercrombie & Fitch บุขน สีชาร์โคล",
+      "nameEn": "Sherpa Lined Zip-Up Hoodie, Charcoal",
+      "colorKo": "차콜",
+      "colorTh": "สีชาร์โคล",
+      "colorEn": "Charcoal",
+      "size": "XS",
+      "sizeRaw": "XS",
+      "sizeMsg": "XS",
+      "realSize": "44×54cm",
+      "price": 30000,
+      "thb": 850,
+      "img": "img/p/729.jpg",
+      "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798872443490/orig_1_1798872443490_864416ff.jpg",
+      "gallery": [
+        {
+          "src": "img/p/729.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/fit/D022.jpg",
+          "kind": "fit",
+          "who": "w"
+        },
+        {
+          "src": "img/d/729/02.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/729/03.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/729/04.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/729/05.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/729/06.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/729/07.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/729/08.jpg",
+          "kind": "real"
+        }
+      ],
+      "hasFit": true,
+      "descKo": "품번: D022 (#729) · 사이즈: XS\n가단(가슴단면): 44 cm (17.3\")\n총장: 54 cm (21.3\")\n소재: 면 60%, 폴리에스터 40%\n컨디션: 사용감 적음\n\n아베크롬비 앤 피치의 차콜 컬러 후드집업입니다. 후드와 몸판 안쪽에 보송한 퍼(셰르파) 안감을 넣어 보온성을 높였으며, 가슴의 화이트 'Abercrombie' 스크립트 자수와 흰 드로스트링이 포인트입니다. XS 사이즈(가슴단면 44cm·총장 54cm)입니다.",
+      "descTh": "รหัส: D022 (#729) · ไซส์: XS\nอก (หน้าผ้า): 44 cm (17.3\")\nยาว: 54 cm (21.3\")\nวัสดุ: ฝ้าย 60% โพลีเอสเตอร์ 40%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อฮู้ดซิป Abercrombie & Fitch สีชาร์โคล ฝ้าย 60% โพลีเอสเตอร์ 40% ซับในขนนุ่มทั้งตัว ฮู้ดมีเชือกสีขาว ปักตัวอักษร Abercrombie สีขาวที่อก ไซส์ XS (อก 44 ซม. / ยาว 54 ซม.)",
+      "descEn": "Code: D022 (#729) · Size: XS\nChest (flat): 44 cm (17.3\")\nLength: 54 cm (21.3\")\nMaterial: 60% cotton, 40% polyester\nCondition: Pre-owned, light wear\n\nAn Abercrombie & Fitch charcoal zip-up hoodie in 60% cotton 40% polyester with a soft sherpa fleece lining, white 'Abercrombie' script embroidery on the chest and white drawstrings. Size XS (chest 44 cm, length 54 cm).",
+      "order": 164,
+      "mChestCm": 44,
+      "mChestIn": "17.3",
+      "mLenCm": 54,
+      "mLenIn": "21.3",
+      "mKind": "top",
+      "mChestTxt": "44 cm (17.3\")",
+      "mLenTxt": "54 cm (21.3\")"
+    },
+    {
+      "seq": 730,
+      "seqLabel": "#730",
+      "code": "D023",
+      "brand": "GUESS",
+      "brandKo": "게스",
+      "group": "게스",
+      "nameKo": "그레이 집업 블루종",
+      "nameTh": "บลูซอนซิป GUESS สีเทา",
+      "nameEn": "Zip-Up Blouson, Gray",
+      "colorKo": "그레이",
+      "colorTh": "สีเทา",
+      "colorEn": "Gray",
+      "size": "L",
+      "sizeRaw": "L",
+      "sizeMsg": "L",
+      "realSize": "61×65cm",
+      "price": 20000,
+      "thb": 560,
+      "img": "img/p/730.jpg",
+      "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798872612488/orig_1_1798872612489_a8254d31.jpg",
+      "gallery": [
+        {
+          "src": "img/p/730.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/fit_m/D023.jpg",
+          "kind": "fit",
+          "who": "m"
+        },
+        {
+          "src": "img/d/730/02.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/730/03.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/730/04.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/730/05.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/730/06.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/730/07.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/730/08.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/730/09.jpg",
+          "kind": "real"
+        }
+      ],
+      "hasFit": true,
+      "descKo": "품번: D023 (#730) · 사이즈: L\n가단(가슴단면): 61 cm (24.0\")\n총장: 65 cm (25.6\")\n소재: 폴리에스터 100%\n컨디션: 사용감 적음\n\n게스의 그레이 컬러 집업 블루종입니다. 폴리에스터 100% 소재에 블랙 시보리 칼라와 밑단 배색으로 깔끔하게 마무리했으며, 가슴의 작은 트라이앵글 로고 패치가 포인트입니다. L 사이즈(가슴단면 61cm·총장 65cm)입니다.",
+      "descTh": "รหัส: D023 (#730) · ไซส์: L\nอก (หน้าผ้า): 61 cm (24.0\")\nยาว: 65 cm (25.6\")\nวัสดุ: โพลีเอสเตอร์ 100%\nสภาพ: มือสอง ใช้มาน้อย\n\nบลูซอนซิป GUESS สีเทา โพลีเอสเตอร์ 100% คอปกและขอบริบสีดำ ป้ายโลโก้สามเหลี่ยมเล็กที่อก ไซส์ L (อก 61 ซม. / ยาว 65 ซม.)",
+      "descEn": "Code: D023 (#730) · Size: L\nChest (flat): 61 cm (24.0\")\nLength: 65 cm (25.6\")\nMaterial: 100% polyester\nCondition: Pre-owned, light wear\n\nA GUESS grey zip-up blouson in 100% polyester with black ribbed collar and hem trim and a small triangle logo patch on the chest. Size L (chest 61 cm, length 65 cm).",
+      "order": 165,
+      "mChestCm": 61,
+      "mChestIn": "24.0",
+      "mLenCm": 65,
+      "mLenIn": "25.6",
+      "mKind": "top",
+      "mChestTxt": "61 cm (24.0\")",
+      "mLenTxt": "65 cm (25.6\")"
+    },
+    {
+      "seq": 731,
+      "seqLabel": "#731",
+      "code": "D024",
+      "brand": "Adidas",
+      "brandKo": "아디다스",
+      "group": "아디다스",
+      "nameKo": "블랙 오리지널스 스웨트셔츠",
+      "nameTh": "เสื้อสเวตเตอร์ Adidas Originals สีดำ",
+      "nameEn": "Adidas Originals Sweatshirt, Black",
+      "colorKo": "블랙",
+      "colorTh": "สีดำ",
+      "colorEn": "Black",
+      "size": "L",
+      "sizeRaw": "L",
+      "sizeMsg": "L",
+      "realSize": "67×70cm",
+      "price": 12000,
+      "thb": 340,
+      "img": "img/p/731.jpg",
+      "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798872763404/orig_1_1798872763404_f5a8da5a.jpg",
+      "gallery": [
+        {
+          "src": "img/p/731.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/fit/D024.jpg",
+          "kind": "fit",
+          "who": "w"
+        },
+        {
+          "src": "img/d/731/02.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/731/03.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/731/04.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/731/05.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/731/06.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/731/07.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/731/08.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/731/09.jpg",
+          "kind": "real"
+        }
+      ],
+      "hasFit": true,
+      "descKo": "품번: D024 (#731) · 사이즈: L\n가단(가슴단면): 67 cm (26.4\")\n총장: 70 cm (27.6\")\n소재: 오가닉 면 77%, 폴리에스터 23% (리사이클)\n컨디션: 사용감 적음\n\n아디다스 오리지널스의 블랙 컬러 스웨트셔츠입니다. 오가닉 면 77%·리사이클 폴리에스터 23% 소재로 가슴의 화이트 'adidas' 트레포일 프린트와 소매 끝의 화이트 스트라이프가 포인트입니다. L 사이즈(가슴단면 67cm·총장 70cm)입니다.",
+      "descTh": "รหัส: D024 (#731) · ไซส์: L\nอก (หน้าผ้า): 67 cm (26.4\")\nยาว: 70 cm (27.6\")\nวัสดุ: ฝ้ายออร์แกนิก 77% โพลีเอสเตอร์รีไซเคิล 23%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อสเวตเตอร์ Adidas Originals สีดำ ฝ้ายออร์แกนิก 77% โพลีเอสเตอร์รีไซเคิล 23% พิมพ์โลโก้ adidas สีขาวที่อก ขอบแขนลายขาว ไซส์ L (อก 67 ซม. / ยาว 70 ซม.)",
+      "descEn": "Code: D024 (#731) · Size: L\nChest (flat): 67 cm (26.4\")\nLength: 70 cm (27.6\")\nMaterial: 77% organic cotton, 23% recycled polyester\nCondition: Pre-owned, light wear\n\nAn Adidas Originals black sweatshirt in 77% organic cotton 23% recycled polyester with a white adidas trefoil print on the chest and white stripes at the cuffs. Size L (chest 67 cm, length 70 cm).",
+      "order": 166,
+      "mChestCm": 67,
+      "mChestIn": "26.4",
+      "mLenCm": 70,
+      "mLenIn": "27.6",
+      "mKind": "top",
+      "mChestTxt": "67 cm (26.4\")",
+      "mLenTxt": "70 cm (27.6\")"
+    },
+    {
+      "seq": 732,
+      "seqLabel": "#732",
+      "code": "D025",
+      "brand": "Carhartt",
+      "brandKo": "칼하트",
+      "group": "칼하트",
+      "nameKo": "그레이 루즈핏 후드티",
+      "nameTh": "เสื้อฮู้ด Carhartt ทรงหลวม สีเทา",
+      "nameEn": "Loose Fit Hoodie, Gray",
+      "colorKo": "그레이",
+      "colorTh": "สีเทา",
+      "colorEn": "Gray",
+      "size": "M",
+      "sizeRaw": "M",
+      "sizeMsg": "M",
+      "realSize": "60×74cm",
+      "price": 20000,
+      "thb": 560,
+      "img": "img/p/732.jpg",
+      "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798872938474/orig_1_1798872938474_165ddd49.jpg",
+      "gallery": [
+        {
+          "src": "img/p/732.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/fit/D025.jpg",
+          "kind": "fit",
+          "who": "w"
+        },
+        {
+          "src": "img/d/732/02.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/732/03.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/732/04.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/732/05.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/732/06.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/732/07.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/732/08.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/732/09.jpg",
+          "kind": "real"
+        }
+      ],
+      "hasFit": true,
+      "descKo": "품번: D025 (#732) · 사이즈: M\n가단(가슴단면): 60 cm (23.6\")\n총장: 74 cm (29.1\")\n소재: 면 70% 폴리에스터 30%\n컨디션: 사용감 적음\n\n칼하트의 그레이 컬러 루즈핏 후드티입니다. 면 70%·폴리에스터 30% 소재로 밝은 그레이 안감 후드와 캥거루 포켓, 포켓의 칼하트 패치가 포인트입니다. M 사이즈(가슴단면 60cm·총장 74cm)의 여유 있는 루즈핏입니다.",
+      "descTh": "รหัส: D025 (#732) · ไซส์: M\nอก (หน้าผ้า): 60 cm (23.6\")\nยาว: 74 cm (29.1\")\nวัสดุ: ฝ้าย 70% โพลีเอสเตอร์ 30%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อฮู้ด Carhartt สีเทา ทรงหลวม ฝ้าย 70% โพลีเอสเตอร์ 30% ฮู้ดซับในสีอ่อน กระเป๋าคังการูพร้อมป้าย Carhartt ไซส์ M (อก 60 ซม. / ยาว 74 ซม.)",
+      "descEn": "Code: D025 (#732) · Size: M\nChest (flat): 60 cm (23.6\")\nLength: 74 cm (29.1\")\nMaterial: 70% cotton, 30% polyester\nCondition: Pre-owned, light wear\n\nA Carhartt grey loose-fit hoodie in 70% cotton 30% polyester with a light hood lining, kangaroo pocket and Carhartt patch. Size M (chest 60 cm, length 74 cm).",
+      "order": 167,
+      "mChestCm": 60,
+      "mChestIn": "23.6",
+      "mLenCm": 74,
+      "mLenIn": "29.1",
+      "mKind": "top",
+      "mChestTxt": "60 cm (23.6\")",
+      "mLenTxt": "74 cm (29.1\")"
+    },
+    {
+      "seq": 733,
+      "seqLabel": "#733",
+      "code": "D026",
+      "brand": "NERDY",
+      "brandKo": "널디",
+      "group": "널디",
+      "nameKo": "차콜·핑크 벨로아 크롭 후드집업",
+      "nameTh": "เสื้อฮู้ดซิป NERDY กำมะหยี่ทรงสั้น ตัดชมพู",
+      "nameEn": "Velour Crop Zip-Up Hoodie, Charcoal/Pink",
+      "colorKo": "차콜 / 핑크 배색",
+      "colorTh": "สีชาร์โคลตัดชมพู",
+      "colorEn": "Charcoal / Pink",
+      "size": "XS",
+      "sizeRaw": "XS",
+      "sizeMsg": "XS",
+      "realSize": "47×38cm",
+      "price": 20000,
+      "thb": 560,
+      "img": "img/p/733.jpg",
+      "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798873138157/orig_1_1798873138157_61f6bc65.jpg",
+      "gallery": [
+        {
+          "src": "img/p/733.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/fit/D026.jpg",
+          "kind": "fit",
+          "who": "w"
+        },
+        {
+          "src": "img/d/733/02.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/733/03.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/733/04.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/733/05.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/733/06.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/733/07.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/733/08.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/733/09.jpg",
+          "kind": "real"
+        }
+      ],
+      "hasFit": true,
+      "descKo": "품번: D026 (#733) · 사이즈: XS\n가단(가슴단면): 47 cm (18.5\")\n총장: 38 cm (15.0\")\n소재: 폴리에스터 91%, 폴리우레탄 9%\n컨디션: 사용감 적음\n\n널디의 차콜·핑크 배색 벨로아 크롭 후드집업입니다. 부드러운 벨로아 소재에 소매의 핑크·화이트 스트라이프 배색이 포인트이며, 밑단 시보리로 크롭 기장을 잡아 줍니다. XS 사이즈(가슴단면 47cm·총장 38cm)의 크롭 핏입니다.",
+      "descTh": "รหัส: D026 (#733) · ไซส์: XS\nอก (หน้าผ้า): 47 cm (18.5\")\nยาว: 38 cm (15.0\")\nวัสดุ: โพลีเอสเตอร์ 91% โพลียูรีเทน 9%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อฮู้ดซิป NERDY กำมะหยี่ สีชาร์โคลตัดชมพู โพลีเอสเตอร์ 91% โพลียูรีเทน 9% แขนลายทางชมพู-ขาว ทรงสั้นขอบริบ ไซส์ XS (อก 47 ซม. / ยาว 38 ซม.)",
+      "descEn": "Code: D026 (#733) · Size: XS\nChest (flat): 47 cm (18.5\")\nLength: 38 cm (15.0\")\nMaterial: 91% polyester, 9% polyurethane\nCondition: Pre-owned, light wear\n\nA NERDY charcoal velour cropped zip-up hoodie in 91% polyester 9% polyurethane with pink and white sleeve stripes and a ribbed cropped hem. Size XS (chest 47 cm, length 38 cm).",
+      "order": 168,
+      "mChestCm": 47,
+      "mChestIn": "18.5",
+      "mLenCm": 38,
+      "mLenIn": "15.0",
+      "mKind": "top",
+      "mChestTxt": "47 cm (18.5\")",
+      "mLenTxt": "38 cm (15.0\")"
+    },
+    {
+      "seq": 734,
+      "seqLabel": "#734",
+      "code": "D027",
+      "brand": "Nike",
+      "brandKo": "나이키·조던",
+      "group": "나이키·조던",
+      "nameKo": "네이비 저스트두잇 후드티",
+      "nameTh": "เสื้อฮู้ด Nike สีเนวี ลาย Just Do It",
+      "nameEn": "Just Do It Box Logo Hoodie, Navy",
+      "colorKo": "블랙",
+      "colorTh": "สีเนวี",
+      "colorEn": "Navy",
+      "size": "S",
+      "sizeRaw": "S",
+      "sizeMsg": "S",
+      "realSize": "58×68cm",
+      "price": 12000,
+      "thb": 340,
+      "img": "img/p/734.jpg",
+      "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798873390227/orig_1_1798873390228_c1664a15.jpg",
+      "gallery": [
+        {
+          "src": "img/p/734.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/fit/D027.jpg",
+          "kind": "fit",
+          "who": "w"
+        },
+        {
+          "src": "img/d/734/02.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/734/03.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/734/04.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/734/05.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/734/06.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/734/07.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/734/08.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/734/09.jpg",
+          "kind": "real"
+        }
+      ],
+      "hasFit": true,
+      "descKo": "품번: D027 (#734) · 사이즈: S\n가단(가슴단면): 58 cm (22.8\")\n총장: 68 cm (26.8\")\n소재: 면 혼방\n컨디션: 사용감 적음\n\n나이키의 네이비 컬러 후드티입니다. 가슴의 레드 박스 'JUST DO IT.' 로고 패치가 포인트이며, 캥거루 포켓과 드로스트링 후드가 편안합니다. S 사이즈(가슴단면 58cm·총장 68cm)입니다.",
+      "descTh": "รหัส: D027 (#734) · ไซส์: S\nอก (หน้าผ้า): 58 cm (22.8\")\nยาว: 68 cm (26.8\")\nวัสดุ: ฝ้ายผสม\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อฮู้ด Nike สีเนวี ฝ้ายผสม ป้ายโลโก้ JUST DO IT. กรอบแดงที่อก ฮู้ดมีเชือกและกระเป๋าคังการู ไซส์ S (อก 58 ซม. / ยาว 68 ซม.)",
+      "descEn": "Code: D027 (#734) · Size: S\nChest (flat): 58 cm (22.8\")\nLength: 68 cm (26.8\")\nMaterial: Cotton blend\nCondition: Pre-owned, light wear\n\nA Nike navy hoodie in a cotton blend with a red-box 'JUST DO IT.' logo patch on the chest, drawstring hood and kangaroo pocket. Size S (chest 58 cm, length 68 cm).",
+      "order": 169,
+      "mChestCm": 58,
+      "mChestIn": "22.8",
+      "mLenCm": 68,
+      "mLenIn": "26.8",
+      "mKind": "top",
+      "mChestTxt": "58 cm (22.8\")",
+      "mLenTxt": "68 cm (26.8\")"
+    },
+    {
+      "seq": 735,
+      "seqLabel": "#735",
+      "code": "D028",
+      "brand": "Stüssy",
+      "brandKo": "스투시",
+      "group": "기타",
+      "nameKo": "그레이 스투시 로고 후드티",
+      "nameTh": "เสื้อฮู้ด Stüssy สีเทา",
+      "nameEn": "Logo Hoodie, Gray",
+      "colorKo": "그레이",
+      "colorTh": "สีเทา",
+      "colorEn": "Gray",
+      "size": "S",
+      "sizeRaw": "S",
+      "sizeMsg": "S",
+      "realSize": "59×67cm",
+      "price": 30000,
+      "thb": 850,
+      "img": "img/p/735.jpg",
+      "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798873584588/orig_1_1798873584588_873dc3bd.jpg",
+      "gallery": [
+        {
+          "src": "img/p/735.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/fit/D028.jpg",
+          "kind": "fit",
+          "who": "w"
+        },
+        {
+          "src": "img/d/735/02.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/735/03.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/735/04.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/735/05.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/735/06.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/735/07.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/735/08.jpg",
+          "kind": "real"
+        }
+      ],
+      "hasFit": true,
+      "descKo": "품번: D028 (#735) · 사이즈: S\n가단(가슴단면): 59 cm (23.2\")\n총장: 67 cm (26.4\")\n소재: 면 80% 폴리에스터 20%\n컨디션: 사용감 적음\n\n스투시의 그레이 컬러 후드티입니다. 면 80%·폴리에스터 20% 소재로 가슴의 작은 스투시 스크립트 프린트와 등판의 큰 스투시 로고가 포인트입니다. S 사이즈(가슴단면 59cm·총장 67cm)입니다.",
+      "descTh": "รหัส: D028 (#735) · ไซส์: S\nอก (หน้าผ้า): 59 cm (23.2\")\nยาว: 67 cm (26.4\")\nวัสดุ: ฝ้าย 80% โพลีเอสเตอร์ 20%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อฮู้ด Stüssy สีเทา ฝ้าย 80% โพลีเอสเตอร์ 20% พิมพ์ลาย Stüssy เล็กที่อก และลายใหญ่ที่ด้านหลัง ไซส์ S (อก 59 ซม. / ยาว 67 ซม.)",
+      "descEn": "Code: D028 (#735) · Size: S\nChest (flat): 59 cm (23.2\")\nLength: 67 cm (26.4\")\nMaterial: 80% cotton, 20% polyester\nCondition: Pre-owned, light wear\n\nA Stüssy grey hoodie in 80% cotton 20% polyester with a small Stüssy script print on the chest and a large Stüssy logo across the back. Size S (chest 59 cm, length 67 cm).",
+      "order": 170,
+      "mChestCm": 59,
+      "mChestIn": "23.2",
+      "mLenCm": 67,
+      "mLenIn": "26.4",
+      "mKind": "top",
+      "mChestTxt": "59 cm (23.2\")",
+      "mLenTxt": "67 cm (26.4\")"
+    },
+    {
+      "seq": 736,
+      "seqLabel": "#736",
+      "code": "D029",
+      "brand": "Polo Ralph Lauren",
+      "brandKo": "폴로 랄프로렌",
+      "group": "폴로",
+      "nameKo": "블루 울 캐시미어 케이블 니트",
+      "nameTh": "เสื้อไหมพรมถักเคเบิล Polo Ralph Lauren สีฟ้า",
+      "nameEn": "Wool Cashmere Cable Knit Sweater, Blue",
+      "colorKo": "블루",
+      "colorTh": "สีฟ้า",
+      "colorEn": "Blue",
+      "size": "S",
+      "sizeRaw": "S",
+      "sizeMsg": "S",
+      "realSize": "48×62cm",
+      "price": 45000,
+      "thb": 1270,
+      "img": "img/p/736.jpg",
+      "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798873757204/orig_1_1798873757204_5a91f3d8.jpg",
+      "gallery": [
+        {
+          "src": "img/p/736.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/fit/D029.jpg",
+          "kind": "fit",
+          "who": "w"
+        },
+        {
+          "src": "img/d/736/02.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/736/03.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/736/04.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/736/05.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/736/06.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/736/07.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/736/08.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/736/09.jpg",
+          "kind": "real"
+        }
+      ],
+      "hasFit": true,
+      "descKo": "품번: D029 (#736) · 사이즈: S\n가단(가슴단면): 48 cm (18.9\")\n총장: 62 cm (24.4\")\n소재: 울 90%, 캐시미어 10%\n컨디션: 사용감 적음\n\n폴로 랄프 로렌의 블루 컬러 케이블 니트 스웨터입니다. 울 90%·캐시미어 10% 소재로 부드럽고 따뜻하며, 가슴의 핑크 포니 로고 자수가 은은한 포인트입니다. S 사이즈(가슴단면 48cm·총장 62cm)입니다.",
+      "descTh": "รหัส: D029 (#736) · ไซส์: S\nอก (หน้าผ้า): 48 cm (18.9\")\nยาว: 62 cm (24.4\")\nวัสดุ: ขนสัตว์ 90% แคชเมียร์ 10%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อไหมพรมถักเคเบิล Polo Ralph Lauren สีฟ้า ขนสัตว์ 90% แคชเมียร์ 10% นุ่มและอบอุ่น ปักโลโก้โพนี่สีชมพูที่อก ไซส์ S (อก 48 ซม. / ยาว 62 ซม.)",
+      "descEn": "Code: D029 (#736) · Size: S\nChest (flat): 48 cm (18.9\")\nLength: 62 cm (24.4\")\nMaterial: 90% wool, 10% cashmere\nCondition: Pre-owned, light wear\n\nA Polo Ralph Lauren blue cable-knit sweater in 90% wool 10% cashmere, soft and warm, with a small pink pony embroidery on the chest. Size S (chest 48 cm, length 62 cm).",
+      "order": 171,
+      "mChestCm": 48,
+      "mChestIn": "18.9",
+      "mLenCm": 62,
+      "mLenIn": "24.4",
+      "mKind": "top",
+      "mChestTxt": "48 cm (18.9\")",
+      "mLenTxt": "62 cm (24.4\")"
+    },
+    {
+      "seq": 737,
+      "seqLabel": "#737",
+      "code": "D030",
+      "brand": "Polo Ralph Lauren",
+      "brandKo": "폴로 랄프로렌",
+      "group": "폴로",
+      "nameKo": "아이보리 케이블 니트",
+      "nameTh": "เสื้อไหมพรมถักเคเบิล Polo Ralph Lauren สีไอวอรี่",
+      "nameEn": "Cable Knit Sweater, Ivory",
+      "colorKo": "아이보리",
+      "colorTh": "สีไอวอรี่",
+      "colorEn": "Ivory",
+      "size": "S",
+      "sizeRaw": "S",
+      "sizeMsg": "S",
+      "realSize": "48×56cm",
+      "price": 45000,
+      "thb": 1270,
+      "img": "img/p/737.jpg",
+      "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798873858389/orig_1_1798873858389_a3d03047.jpg",
+      "gallery": [
+        {
+          "src": "img/p/737.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/fit/D030.jpg",
+          "kind": "fit",
+          "who": "w"
+        },
+        {
+          "src": "img/d/737/02.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/737/03.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/737/04.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/737/05.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/737/06.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/737/07.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/737/08.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/737/09.jpg",
+          "kind": "real"
+        }
+      ],
+      "hasFit": true,
+      "descKo": "품번: D030 (#737) · 사이즈: S\n가단(가슴단면): 48 cm (18.9\")\n총장: 56 cm (22.0\")\n소재: 면 100%\n컨디션: 사용감 적음\n\n폴로 랄프 로렌의 아이보리 컬러 케이블 니트 스웨터입니다. 면 100% 소재로 도톰한 케이블 조직이 돋보이며, 가슴의 네이비 포니 로고 자수가 포인트입니다. S 사이즈(가슴단면 48cm·총장 56cm)입니다.",
+      "descTh": "รหัส: D030 (#737) · ไซส์: S\nอก (หน้าผ้า): 48 cm (18.9\")\nยาว: 56 cm (22.0\")\nวัสดุ: ฝ้าย 100%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อไหมพรมถักเคเบิล Polo Ralph Lauren สีไอวอรี่ ฝ้าย 100% ลายถักเคเบิลหนานุ่ม ปักโลโก้โพนี่สีเนวีที่อก ไซส์ S (อก 48 ซม. / ยาว 56 ซม.)",
+      "descEn": "Code: D030 (#737) · Size: S\nChest (flat): 48 cm (18.9\")\nLength: 56 cm (22.0\")\nMaterial: 100% cotton\nCondition: Pre-owned, light wear\n\nA Polo Ralph Lauren ivory cable-knit sweater in 100% cotton with a chunky cable texture and a navy pony embroidery on the chest. Size S (chest 48 cm, length 56 cm).",
+      "order": 172,
+      "mChestCm": 48,
+      "mChestIn": "18.9",
+      "mLenCm": 56,
+      "mLenIn": "22.0",
+      "mKind": "top",
+      "mChestTxt": "48 cm (18.9\")",
+      "mLenTxt": "56 cm (22.0\")"
+    },
+    {
+      "seq": 738,
+      "seqLabel": "#738",
+      "code": "D031",
+      "brand": "Polo Ralph Lauren",
+      "brandKo": "폴로 랄프로렌",
+      "group": "폴로",
+      "nameKo": "카키 하프집업 스웨터",
+      "nameTh": "เสื้อสเวตเตอร์ซิปครึ่งตัว Polo Ralph Lauren สีคากิ",
+      "nameEn": "Half-Zip Sweater, Khaki",
+      "colorKo": "카키",
+      "colorTh": "สีคากิ",
+      "colorEn": "Khaki",
+      "size": "M",
+      "sizeRaw": "M",
+      "sizeMsg": "M",
+      "realSize": "59×66cm",
+      "price": 35000,
+      "thb": 990,
+      "img": "img/p/738.jpg",
+      "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798874073873/orig_1_1798874073873_015bcee9.jpg",
+      "gallery": [
+        {
+          "src": "img/p/738.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/fit/D031.jpg",
+          "kind": "fit",
+          "who": "w"
+        },
+        {
+          "src": "img/d/738/02.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/738/03.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/738/04.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/738/05.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/738/06.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/738/07.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/738/08.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/738/09.jpg",
+          "kind": "real"
+        }
+      ],
+      "hasFit": true,
+      "descKo": "품번: D031 (#738) · 사이즈: M\n가단(가슴단면): 59 cm (23.2\")\n총장: 66 cm (26.0\")\n소재: 면 100%\n컨디션: 사용감 적음\n\n폴로 랄프 로렌의 카키 컬러 하프집업 스웨터입니다. 면 100% 소재로 스탠드 칼라와 하프 지퍼 여밈이 깔끔하며, 가슴의 네이비 포니 로고 자수가 포인트입니다. M 사이즈(가슴단면 59cm·총장 66cm)입니다.",
+      "descTh": "รหัส: D031 (#738) · ไซส์: M\nอก (หน้าผ้า): 59 cm (23.2\")\nยาว: 66 cm (26.0\")\nวัสดุ: ฝ้าย 100%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อสเวตเตอร์ซิปครึ่งตัว Polo Ralph Lauren สีคากิ ฝ้าย 100% คอตั้ง ซิปครึ่งตัว ปักโลโก้โพนี่สีเนวีที่อก ไซส์ M (อก 59 ซม. / ยาว 66 ซม.)",
+      "descEn": "Code: D031 (#738) · Size: M\nChest (flat): 59 cm (23.2\")\nLength: 66 cm (26.0\")\nMaterial: 100% cotton\nCondition: Pre-owned, light wear\n\nA Polo Ralph Lauren khaki half-zip sweater in 100% cotton with a stand collar, half zip and navy pony embroidery on the chest. Size M (chest 59 cm, length 66 cm).",
+      "order": 173,
+      "mChestCm": 59,
+      "mChestIn": "23.2",
+      "mLenCm": 66,
+      "mLenIn": "26.0",
+      "mKind": "top",
+      "mChestTxt": "59 cm (23.2\")",
+      "mLenTxt": "66 cm (26.0\")"
+    },
+    {
+      "seq": 739,
+      "seqLabel": "#739",
+      "code": "D032",
+      "brand": "Polo Ralph Lauren",
+      "brandKo": "폴로 랄프로렌",
+      "group": "폴로",
+      "nameKo": "다크 그린 POLO 빅로고 맨투맨",
+      "nameTh": "เสื้อสเวตเตอร์ Polo Ralph Lauren โลโก้ POLO สีเขียวเข้ม",
+      "nameEn": "POLO Big Logo Sweatshirt, Dark Green",
+      "colorKo": "다크 그린",
+      "colorTh": "สีเขียวเข้ม",
+      "colorEn": "Dark Green",
+      "size": "L",
+      "sizeRaw": "L",
+      "sizeMsg": "L",
+      "realSize": "63×71cm",
+      "price": 40000,
+      "thb": 1130,
+      "img": "img/p/739.jpg",
+      "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798874323024/orig_1_1798874323024_07365569.jpg",
+      "gallery": [
+        {
+          "src": "img/p/739.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/fit_m/D032.jpg",
+          "kind": "fit",
+          "who": "m"
+        },
+        {
+          "src": "img/d/739/02.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/739/03.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/739/04.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/739/05.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/739/06.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/739/07.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/739/08.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/739/09.jpg",
+          "kind": "real"
+        }
+      ],
+      "hasFit": true,
+      "descKo": "품번: D032 (#739) · 사이즈: L\n가단(가슴단면): 63 cm (24.8\")\n총장: 71 cm (28.0\")\n소재: 면 87%, 폴리에스터 13%\n컨디션: 사용감 적음\n\n폴로 랄프 로렌의 다크 그린 컬러 맨투맨입니다. 면 87%·폴리에스터 13% 소재로 가슴 전면의 큰 'POLO' 레터링 자수가 돋보이며, 밑단의 작은 로고 패치가 디테일입니다. L 사이즈(가슴단면 63cm·총장 71cm)입니다.",
+      "descTh": "รหัส: D032 (#739) · ไซส์: L\nอก (หน้าผ้า): 63 cm (24.8\")\nยาว: 71 cm (28.0\")\nวัสดุ: ฝ้าย 87% โพลีเอสเตอร์ 13%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อสเวตเตอร์ Polo Ralph Lauren สีเขียวเข้ม ฝ้าย 87% โพลีเอสเตอร์ 13% ปักตัวอักษร POLO ตัวใหญ่ที่อก ป้ายโลโก้เล็กที่ขอบล่าง ไซส์ L (อก 63 ซม. / ยาว 71 ซม.)",
+      "descEn": "Code: D032 (#739) · Size: L\nChest (flat): 63 cm (24.8\")\nLength: 71 cm (28.0\")\nMaterial: 87% cotton, 13% polyester\nCondition: Pre-owned, light wear\n\nA Polo Ralph Lauren dark green sweatshirt in 87% cotton 13% polyester with large 'POLO' lettering embroidery across the chest and a small logo patch at the hem. Size L (chest 63 cm, length 71 cm).",
+      "order": 174,
+      "mChestCm": 63,
+      "mChestIn": "24.8",
+      "mLenCm": 71,
+      "mLenIn": "28.0",
+      "mKind": "top",
+      "mChestTxt": "63 cm (24.8\")",
+      "mLenTxt": "71 cm (28.0\")"
+    },
+    {
+      "seq": 740,
+      "seqLabel": "#740",
+      "code": "D033",
+      "brand": "Polo Ralph Lauren",
+      "brandKo": "폴로 랄프로렌",
+      "group": "폴로",
+      "nameKo": "화이트 하프집업 폴로 저지",
+      "nameTh": "เสื้อโปโลแขนยาวฮาล์ฟซิป Polo Ralph Lauren สีขาว",
+      "nameEn": "Estate Rib Half-Zip Jersey, White",
+      "colorKo": "화이트",
+      "colorTh": "สีขาว",
+      "colorEn": "White",
+      "size": "L",
+      "sizeRaw": "L",
+      "sizeMsg": "L",
+      "realSize": "62×72cm",
+      "price": 45000,
+      "thb": 1270,
+      "img": "img/p/740.jpg",
+      "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798874456386/orig_1_1798874456386_c109a1b4.jpg",
+      "gallery": [
+        {
+          "src": "img/p/740.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/fit_m/D033.jpg",
+          "kind": "fit",
+          "who": "m"
+        },
+        {
+          "src": "img/d/740/02.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/740/03.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/740/04.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/740/05.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/740/06.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/740/07.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/740/08.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/740/09.jpg",
+          "kind": "real"
+        }
+      ],
+      "hasFit": true,
+      "descKo": "품번: D033 (#740) · 사이즈: L\n가단(가슴단면): 62 cm (24.4\")\n총장: 72 cm (28.3\")\n소재: 면 100%\n컨디션: 사용감 적음\n\n폴로 랄프 로렌의 화이트 컬러 하프집업 폴로 저지입니다. 면 100% 소재로 턴다운 칼라와 하프 지퍼 여밈이 단정하며, 가슴의 포니 로고 자수가 포인트입니다. L 사이즈(가슴단면 62cm·총장 72cm)입니다.",
+      "descTh": "รหัส: D033 (#740) · ไซส์: L\nอก (หน้าผ้า): 62 cm (24.4\")\nยาว: 72 cm (28.3\")\nวัสดุ: ฝ้าย 100%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อโปโลแขนยาวฮาล์ฟซิป Polo Ralph Lauren สีขาว ฝ้าย 100% ปกคอปกและซิปครึ่งตัว ปักโลโก้โพนี่ที่อก ไซส์ L (อก 62 ซม. / ยาว 72 ซม.)",
+      "descEn": "Code: D033 (#740) · Size: L\nChest (flat): 62 cm (24.4\")\nLength: 72 cm (28.3\")\nMaterial: 100% cotton\nCondition: Pre-owned, light wear\n\nA Polo Ralph Lauren white half-zip jersey in 100% cotton with a turn-down collar, half zip and pony logo embroidery on the chest. Size L (chest 62 cm, length 72 cm).",
+      "order": 175,
+      "mChestCm": 62,
+      "mChestIn": "24.4",
+      "mLenCm": 72,
+      "mLenIn": "28.3",
+      "mKind": "top",
+      "mChestTxt": "62 cm (24.4\")",
+      "mLenTxt": "72 cm (28.3\")"
+    },
+    {
+      "seq": 741,
+      "seqLabel": "#741",
+      "code": "D034",
+      "brand": "Polo Ralph Lauren",
+      "brandKo": "폴로 랄프로렌",
+      "group": "폴로",
+      "nameKo": "그레이 하프집업 스웨터",
+      "nameTh": "เสื้อสเวตเตอร์ซิปครึ่งตัว Polo Ralph Lauren สีเทา",
+      "nameEn": "Half-Zip Sweater, Gray",
+      "colorKo": "그레이",
+      "colorTh": "สีเทา",
+      "colorEn": "Gray",
+      "size": "S",
+      "sizeRaw": "S",
+      "sizeMsg": "S",
+      "realSize": "53×73cm",
+      "price": 45000,
+      "thb": 1270,
+      "img": "img/p/741.jpg",
+      "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798874582753/orig_1_1798874582753_3562921c.jpg",
+      "gallery": [
+        {
+          "src": "img/p/741.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/fit/D034.jpg",
+          "kind": "fit",
+          "who": "w"
+        },
+        {
+          "src": "img/d/741/02.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/741/03.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/741/04.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/741/05.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/741/06.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/741/07.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/741/08.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/741/09.jpg",
+          "kind": "real"
+        }
+      ],
+      "hasFit": true,
+      "descKo": "품번: D034 (#741) · 사이즈: S\n가단(가슴단면): 53 cm (20.9\")\n총장: 73 cm (28.7\")\n소재: 면 100%\n컨디션: 사용감 적음\n\n폴로 랄프 로렌의 그레이 컬러 하프집업 스웨터입니다. 면 100% 소재로 스탠드 칼라와 하프 지퍼 여밈이 깔끔하며, 가슴의 작은 포니 로고 자수가 포인트입니다. S 사이즈(가슴단면 53cm·총장 73cm)입니다.",
+      "descTh": "รหัส: D034 (#741) · ไซส์: S\nอก (หน้าผ้า): 53 cm (20.9\")\nยาว: 73 cm (28.7\")\nวัสดุ: ฝ้าย 100%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อสเวตเตอร์ซิปครึ่งตัว Polo Ralph Lauren สีเทา ฝ้าย 100% คอตั้ง ซิปครึ่งตัว ปักโลโก้โพนี่เล็กที่อก ไซส์ S (อก 53 ซม. / ยาว 73 ซม.)",
+      "descEn": "Code: D034 (#741) · Size: S\nChest (flat): 53 cm (20.9\")\nLength: 73 cm (28.7\")\nMaterial: 100% cotton\nCondition: Pre-owned, light wear\n\nA Polo Ralph Lauren grey half-zip sweater in 100% cotton with a stand collar, half zip and small pony logo embroidery on the chest. Size S (chest 53 cm, length 73 cm).",
+      "order": 176,
+      "mChestCm": 53,
+      "mChestIn": "20.9",
+      "mLenCm": 73,
+      "mLenIn": "28.7",
+      "mKind": "top",
+      "mChestTxt": "53 cm (20.9\")",
+      "mLenTxt": "73 cm (28.7\")"
+    },
+    {
+      "seq": 742,
+      "seqLabel": "#742",
+      "code": "D035",
+      "brand": "Stüssy",
+      "brandKo": "스투시",
+      "group": "기타",
+      "nameKo": "그레이 풀집 후드티",
+      "nameTh": "เสื้อฮู้ดซิป Stüssy สีเทา",
+      "nameEn": "Full-Zip Hoodie, Gray",
+      "colorKo": "그레이",
+      "colorTh": "สีเทา",
+      "colorEn": "Gray",
+      "size": "L",
+      "sizeRaw": "L",
+      "sizeMsg": "L",
+      "realSize": "66×73cm",
+      "price": 40000,
+      "thb": 1130,
+      "img": "img/p/742.jpg",
+      "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798874780220/orig_1_1798874780220_a7093120.jpg",
+      "gallery": [
+        {
+          "src": "img/p/742.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/fit_m/D035.jpg",
+          "kind": "fit",
+          "who": "m"
+        },
+        {
+          "src": "img/d/742/02.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/742/03.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/742/04.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/742/05.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/742/06.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/742/07.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/742/08.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/742/09.jpg",
+          "kind": "real"
+        }
+      ],
+      "hasFit": true,
+      "descKo": "품번: D035 (#742) · 사이즈: L\n가단(가슴단면): 66 cm (26.0\")\n총장: 73 cm (28.7\")\n소재: 면 75% 폴리에스터 25%\n컨디션: 사용감 적음\n\n스투시의 그레이 컬러 풀집 후드티입니다. 면 75%·폴리에스터 25% 소재로 가슴의 작은 스투시 스크립트 프린트와 등판의 큰 스투시 로고가 포인트입니다. L 사이즈(가슴단면 66cm·총장 73cm)입니다.",
+      "descTh": "รหัส: D035 (#742) · ไซส์: L\nอก (หน้าผ้า): 66 cm (26.0\")\nยาว: 73 cm (28.7\")\nวัสดุ: ฝ้าย 75% โพลีเอสเตอร์ 25%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อฮู้ดซิป Stüssy สีเทา ฝ้าย 75% โพลีเอสเตอร์ 25% พิมพ์ลาย Stüssy เล็กที่อก และลายใหญ่ที่ด้านหลัง ไซส์ L (อก 66 ซม. / ยาว 73 ซม.)",
+      "descEn": "Code: D035 (#742) · Size: L\nChest (flat): 66 cm (26.0\")\nLength: 73 cm (28.7\")\nMaterial: 75% cotton, 25% polyester\nCondition: Pre-owned, light wear\n\nA Stüssy grey full-zip hoodie in 75% cotton 25% polyester with a small Stüssy script print on the chest and a large Stüssy logo across the back. Size L (chest 66 cm, length 73 cm).",
+      "order": 177,
+      "mChestCm": 66,
+      "mChestIn": "26.0",
+      "mLenCm": 73,
+      "mLenIn": "28.7",
+      "mKind": "top",
+      "mChestTxt": "66 cm (26.0\")",
+      "mLenTxt": "73 cm (28.7\")"
+    },
+    {
+      "seq": 743,
+      "seqLabel": "#743",
+      "code": "D036",
+      "brand": "New Balance",
+      "brandKo": "뉴발란스",
+      "group": "뉴발란스",
+      "nameKo": "화이트 하프집업 후디",
+      "nameTh": "เสื้อฮู้ดซิปครึ่งตัว New Balance สีขาว",
+      "nameEn": "Half-Zip Hoodie, White",
+      "colorKo": "화이트",
+      "colorTh": "สีขาว",
+      "colorEn": "White",
+      "size": "105 (XL)",
+      "sizeRaw": "105(XL)",
+      "sizeMsg": "105 XL",
+      "realSize": "65×76cm",
+      "price": 35000,
+      "thb": 990,
+      "img": "img/p/743.jpg",
+      "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798875027339/orig_1_1798875027339_06b02206.jpg",
+      "gallery": [
+        {
+          "src": "img/p/743.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/fit_m/D036.jpg",
+          "kind": "fit",
+          "who": "m"
+        },
+        {
+          "src": "img/d/743/02.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/743/03.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/743/04.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/743/05.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/743/06.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/743/07.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/743/08.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/743/09.jpg",
+          "kind": "real"
+        }
+      ],
+      "hasFit": true,
+      "descKo": "품번: D036 (#743) · 사이즈: 105 (XL)\n가단(가슴단면): 65 cm (25.6\")\n총장: 76 cm (29.9\")\n소재: 면 68%, 폴리에스터 32%\n컨디션: 사용감 적음\n\n뉴발란스의 화이트 컬러 하프집업 후디입니다. 면 68%·폴리에스터 32% 소재로 검은 지퍼와 가슴의 작은 NB 로고 자수가 포인트이며, 캥거루 포켓이 실용적입니다. 105(XL) 사이즈(가슴단면 65cm·총장 76cm)입니다.",
+      "descTh": "รหัส: D036 (#743) · ไซส์: 105 (XL)\nอก (หน้าผ้า): 65 cm (25.6\")\nยาว: 76 cm (29.9\")\nวัสดุ: ฝ้าย 68% โพลีเอสเตอร์ 32%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อฮู้ดซิปครึ่งตัว New Balance สีขาว ฝ้าย 68% โพลีเอสเตอร์ 32% ซิปสีดำ ปักโลโก้ NB เล็กที่อก กระเป๋าคังการู ไซส์ 105(XL) (อก 65 ซม. / ยาว 76 ซม.)",
+      "descEn": "Code: D036 (#743) · Size: 105 (XL)\nChest (flat): 65 cm (25.6\")\nLength: 76 cm (29.9\")\nMaterial: 68% cotton, 32% polyester\nCondition: Pre-owned, light wear\n\nA New Balance white half-zip hoodie in 68% cotton 32% polyester with a black zipper, small NB logo embroidery and a kangaroo pocket. Size 105(XL) (chest 65 cm, length 76 cm).",
+      "order": 178,
+      "mChestCm": 65,
+      "mChestIn": "25.6",
+      "mLenCm": 76,
+      "mLenIn": "29.9",
+      "mKind": "top",
+      "mChestTxt": "65 cm (25.6\")",
+      "mLenTxt": "76 cm (29.9\")"
+    },
+    {
+      "seq": 744,
+      "seqLabel": "#744",
+      "code": "D037",
+      "brand": "NBA",
+      "brandKo": "NBA",
+      "group": "NBA",
+      "nameKo": "그레이 멤피스 그리즐리스 후드티",
+      "nameTh": "เสื้อฮู้ด NBA Memphis Grizzlies สีเทาตัดดำ",
+      "nameEn": "Memphis Grizzlies Hoodie, Gray/Black",
+      "colorKo": "그레이 / 블랙 배색",
+      "colorTh": "สีเทาตัดดำ",
+      "colorEn": "Gray / Black",
+      "size": "XL",
+      "sizeRaw": "XL",
+      "sizeMsg": "XL",
+      "realSize": "60×70cm",
+      "price": 12000,
+      "thb": 340,
+      "img": "img/p/744.jpg",
+      "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798875230341/orig_1_1798875230341_ac96b7a3.jpg",
+      "gallery": [
+        {
+          "src": "img/p/744.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/fit_m/D037.jpg",
+          "kind": "fit",
+          "who": "m"
+        },
+        {
+          "src": "img/d/744/02.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/744/03.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/744/04.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/744/05.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/744/06.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/744/07.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/744/08.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/744/09.jpg",
+          "kind": "real"
+        }
+      ],
+      "hasFit": true,
+      "descKo": "품번: D037 (#744) · 사이즈: XL\n가단(가슴단면): 60 cm (23.6\")\n총장: 70 cm (27.6\")\n소재: 겉감 면 75% 폴리에스터 25%, 배색 면 95% 폴리우레탄 5%\n컨디션: 사용감 적음\n\nNBA 멤피스 그리즐리스 팀 로고 후드티입니다. 그레이 몸판에 블랙 후드와 밑단 배색이 포인트이며, 가슴의 곰 로고와 'MEMPHIS GRIZZLIES' 프린트가 돋보입니다. XL 사이즈(가슴단면 60cm·총장 70cm)입니다.",
+      "descTh": "รหัส: D037 (#744) · ไซส์: XL\nอก (หน้าผ้า): 60 cm (23.6\")\nยาว: 70 cm (27.6\")\nวัสดุ: ผ้าด้านนอก: ฝ้าย 75% โพลีเอสเตอร์ 25%, ผ้าแทรก: ฝ้าย 95% โพลียูรีเทน 5%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อฮู้ด NBA Memphis Grizzlies สีเทาตัดดำ ฝ้าย 75% โพลีเอสเตอร์ 25% ฮู้ดและขอบล่างสีดำ พิมพ์โลโก้หมีและคำว่า MEMPHIS GRIZZLIES ที่อก ไซส์ XL (อก 60 ซม. / ยาว 70 ซม.)",
+      "descEn": "Code: D037 (#744) · Size: XL\nChest (flat): 60 cm (23.6\")\nLength: 70 cm (27.6\")\nMaterial: Shell: 75% cotton 25% polyester, Contrast: 95% cotton 5% polyurethane\nCondition: Pre-owned, light wear\n\nAn NBA Memphis Grizzlies hoodie in grey with a black hood and hem, 75% cotton 25% polyester, with the bear logo and 'MEMPHIS GRIZZLIES' print on the chest. Size XL (chest 60 cm, length 70 cm).",
+      "order": 179,
+      "mChestCm": 60,
+      "mChestIn": "23.6",
+      "mLenCm": 70,
+      "mLenIn": "27.6",
+      "mKind": "top",
+      "mChestTxt": "60 cm (23.6\")",
+      "mLenTxt": "70 cm (27.6\")"
+    },
+    {
+      "seq": 745,
+      "seqLabel": "#745",
+      "code": "D038",
+      "brand": "Carhartt",
+      "brandKo": "칼하트",
+      "group": "칼하트",
+      "nameKo": "그레이 오리지널핏 후드티",
+      "nameTh": "เสื้อฮู้ด Carhartt Original Fit สีเทา",
+      "nameEn": "Original Fit Hoodie, Gray",
+      "colorKo": "그레이",
+      "colorTh": "สีเทา",
+      "colorEn": "Gray",
+      "size": "L",
+      "sizeRaw": "L",
+      "sizeMsg": "L",
+      "realSize": "66×75cm",
+      "price": 25000,
+      "thb": 700,
+      "img": "img/p/745.jpg",
+      "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798875413256/orig_1_1798875413256_a8c3e6ee.jpg",
+      "gallery": [
+        {
+          "src": "img/p/745.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/fit_m/D038.jpg",
+          "kind": "fit",
+          "who": "m"
+        },
+        {
+          "src": "img/d/745/02.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/745/03.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/745/04.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/745/05.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/745/06.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/745/07.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/745/08.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/745/09.jpg",
+          "kind": "real"
+        }
+      ],
+      "hasFit": true,
+      "descKo": "품번: D038 (#745) · 사이즈: L\n가단(가슴단면): 66 cm (26.0\")\n총장: 75 cm (29.5\")\n소재: 면 70% 폴리에스터 30%\n컨디션: 사용감 적음\n\n칼하트의 그레이 컬러 오리지널핏 후드티입니다. 면 70%·폴리에스터 30% 소재로 밝은 그레이 안감 후드와 캥거루 포켓, 포켓의 칼하트 패치가 포인트입니다. L 사이즈(가슴단면 66cm·총장 75cm)입니다.",
+      "descTh": "รหัส: D038 (#745) · ไซส์: L\nอก (หน้าผ้า): 66 cm (26.0\")\nยาว: 75 cm (29.5\")\nวัสดุ: ฝ้าย 70% โพลีเอสเตอร์ 30%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อฮู้ด Carhartt Original Fit สีเทา ฝ้าย 70% โพลีเอสเตอร์ 30% ฮู้ดซับในสีอ่อน กระเป๋าคังการูพร้อมป้าย Carhartt ไซส์ L (อก 66 ซม. / ยาว 75 ซม.)",
+      "descEn": "Code: D038 (#745) · Size: L\nChest (flat): 66 cm (26.0\")\nLength: 75 cm (29.5\")\nMaterial: 70% cotton, 30% polyester\nCondition: Pre-owned, light wear\n\nA Carhartt grey Original Fit hoodie in 70% cotton 30% polyester with a light hood lining, kangaroo pocket and Carhartt patch. Size L (chest 66 cm, length 75 cm).",
+      "order": 180,
+      "mChestCm": 66,
+      "mChestIn": "26.0",
+      "mLenCm": 75,
+      "mLenIn": "29.5",
+      "mKind": "top",
+      "mChestTxt": "66 cm (26.0\")",
+      "mLenTxt": "75 cm (29.5\")"
+    },
+    {
+      "seq": 746,
+      "seqLabel": "#746",
+      "code": "D039",
+      "brand": "MMLG",
+      "brandKo": "엠엠엘지",
+      "group": "기타",
+      "nameKo": "블랙 1987 로고 후드티",
+      "nameTh": "เสื้อฮู้ด MMLG 1987 สีดำ",
+      "nameEn": "1987 Logo Hoodie, Black",
+      "colorKo": "블랙",
+      "colorTh": "สีดำ",
+      "colorEn": "Black",
+      "size": "M",
+      "sizeRaw": "M",
+      "sizeMsg": "M",
+      "realSize": "63×69cm",
+      "price": 12000,
+      "thb": 340,
+      "img": "img/p/746.jpg",
+      "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798875661111/orig_1_1798875661111_c57d5a98.jpg",
+      "gallery": [
+        {
+          "src": "img/p/746.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/fit/D039.jpg",
+          "kind": "fit",
+          "who": "w"
+        },
+        {
+          "src": "img/d/746/02.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/746/03.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/746/04.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/746/05.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/746/06.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/746/07.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/746/08.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/746/09.jpg",
+          "kind": "real"
+        }
+      ],
+      "hasFit": true,
+      "descKo": "품번: D039 (#746) · 사이즈: M\n가단(가슴단면): 63 cm (24.8\")\n총장: 69 cm (27.2\")\n소재: 면 100%\n컨디션: 사용감 적음\n\nMMLG(엠엠엘지)의 블랙 컬러 후드티입니다. 면 100% 소재로 가슴 전면의 큼직한 '1987' 프린트와 작은 MMLG 로고가 포인트입니다. M 사이즈(가슴단면 63cm·총장 69cm)입니다.",
+      "descTh": "รหัส: D039 (#746) · ไซส์: M\nอก (หน้าผ้า): 63 cm (24.8\")\nยาว: 69 cm (27.2\")\nวัสดุ: ฝ้าย 100%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อฮู้ด MMLG สีดำ ฝ้าย 100% พิมพ์ตัวเลข 1987 ตัวใหญ่และโลโก้ MMLG เล็กที่อก ไซส์ M (อก 63 ซม. / ยาว 69 ซม.)",
+      "descEn": "Code: D039 (#746) · Size: M\nChest (flat): 63 cm (24.8\")\nLength: 69 cm (27.2\")\nMaterial: 100% cotton\nCondition: Pre-owned, light wear\n\nAn MMLG black hoodie in 100% cotton with a large '1987' print and small MMLG logo on the chest. Size M (chest 63 cm, length 69 cm).",
+      "order": 181,
+      "mChestCm": 63,
+      "mChestIn": "24.8",
+      "mLenCm": 69,
+      "mLenIn": "27.2",
+      "mKind": "top",
+      "mChestTxt": "63 cm (24.8\")",
+      "mLenTxt": "69 cm (27.2\")"
+    },
+    {
+      "seq": 747,
+      "seqLabel": "#747",
+      "code": "D040",
+      "brand": "PUMA",
+      "brandKo": "푸마",
+      "group": "기타",
+      "nameKo": "네이비 벨로아 후드집업",
+      "nameTh": "เสื้อฮู้ดซิป PUMA กำมะหยี่ สีเนวี",
+      "nameEn": "Velour Zip-Up Hoodie, Navy",
+      "colorKo": "네이비",
+      "colorTh": "สีเนวี",
+      "colorEn": "Navy",
+      "size": "M",
+      "sizeRaw": "M",
+      "sizeMsg": "M",
+      "realSize": "57×65cm",
+      "price": 15000,
+      "thb": 420,
+      "img": "img/p/747.jpg",
+      "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798875810972/orig_1_1798875810972_37e9c8de.jpg",
+      "gallery": [
+        {
+          "src": "img/p/747.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/fit/D040.jpg",
+          "kind": "fit",
+          "who": "w"
+        },
+        {
+          "src": "img/d/747/02.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/747/03.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/747/04.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/747/05.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/747/06.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/747/07.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/747/08.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/747/09.jpg",
+          "kind": "real"
+        }
+      ],
+      "hasFit": true,
+      "descKo": "품번: D040 (#747) · 사이즈: M\n가단(가슴단면): 57 cm (22.4\")\n총장: 65 cm (25.6\")\n소재: 폴리에스터 94%, 폴리우레탄 6%\n컨디션: 사용감 적음\n\n푸마의 네이비 컬러 벨로아 후드집업입니다. 폴리에스터 94%·폴리우레탄 6% 소재로 부드러운 벨로아 감촉이 좋으며, 가슴의 화이트 푸마 로고와 흰 드로스트링이 포인트입니다. M 사이즈(가슴단면 57cm·총장 65cm)입니다.",
+      "descTh": "รหัส: D040 (#747) · ไซส์: M\nอก (หน้าผ้า): 57 cm (22.4\")\nยาว: 65 cm (25.6\")\nวัสดุ: โพลีเอสเตอร์ 94% โพลียูรีเทน 6%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อฮู้ดซิป PUMA กำมะหยี่ สีเนวี โพลีเอสเตอร์ 94% โพลียูรีเทน 6% เนื้อนุ่ม โลโก้ PUMA สีขาวที่อก เชือกฮู้ดสีขาว ไซส์ M (อก 57 ซม. / ยาว 65 ซม.)",
+      "descEn": "Code: D040 (#747) · Size: M\nChest (flat): 57 cm (22.4\")\nLength: 65 cm (25.6\")\nMaterial: 94% polyester, 6% polyurethane\nCondition: Pre-owned, light wear\n\nA PUMA navy velour zip-up hoodie in 94% polyester 6% polyurethane with a white PUMA logo on the chest and white drawstrings. Size M (chest 57 cm, length 65 cm).",
+      "order": 182,
+      "mChestCm": 57,
+      "mChestIn": "22.4",
+      "mLenCm": 65,
+      "mLenIn": "25.6",
+      "mKind": "top",
+      "mChestTxt": "57 cm (22.4\")",
+      "mLenTxt": "65 cm (25.6\")"
+    },
+    {
+      "seq": 748,
+      "seqLabel": "#748",
+      "code": "D041",
+      "brand": "Champion",
+      "brandKo": "챔피온",
+      "group": "기타",
+      "nameKo": "블랙 빅로고 후드티",
+      "nameTh": "เสื้อฮู้ด Champion โลโก้ใหญ่ สีดำ",
+      "nameEn": "Big Logo Hoodie, Black",
+      "colorKo": "블랙",
+      "colorTh": "สีดำ",
+      "colorEn": "Black",
+      "size": "S",
+      "sizeRaw": "S",
+      "sizeMsg": "S",
+      "realSize": "57×63cm",
+      "price": 12000,
+      "thb": 340,
+      "img": "img/p/748.jpg",
+      "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798875966732/orig_1_1798875966733_6f10cfff.jpg",
+      "gallery": [
+        {
+          "src": "img/p/748.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/fit/D041.jpg",
+          "kind": "fit",
+          "who": "w"
+        },
+        {
+          "src": "img/d/748/02.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/748/03.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/748/04.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/748/05.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/748/06.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/748/07.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/748/08.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/748/09.jpg",
+          "kind": "real"
+        }
+      ],
+      "hasFit": true,
+      "descKo": "품번: D041 (#748) · 사이즈: S\n가단(가슴단면): 57 cm (22.4\")\n총장: 63 cm (24.8\")\n소재: 면 50% 폴리에스터 50%\n컨디션: 사용감 적음\n\n챔피온의 블랙 컬러 빅로고 후드티입니다. 면 50%·폴리에스터 50% 소재로 가슴 전면의 큰 'Champion' 스크립트 프린트와 포켓의 C 로고 패치가 포인트입니다. S 사이즈(가슴단면 57cm·총장 63cm)입니다.",
+      "descTh": "รหัส: D041 (#748) · ไซส์: S\nอก (หน้าผ้า): 57 cm (22.4\")\nยาว: 63 cm (24.8\")\nวัสดุ: ฝ้าย 50% โพลีเอสเตอร์ 50%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อฮู้ด Champion สีดำ ฝ้าย 50% โพลีเอสเตอร์ 50% พิมพ์คำว่า Champion ตัวใหญ่ที่อก ป้ายโลโก้ C ที่กระเป๋า ไซส์ S (อก 57 ซม. / ยาว 63 ซม.)",
+      "descEn": "Code: D041 (#748) · Size: S\nChest (flat): 57 cm (22.4\")\nLength: 63 cm (24.8\")\nMaterial: 50% cotton, 50% polyester\nCondition: Pre-owned, light wear\n\nA Champion black big-logo hoodie in 50% cotton 50% polyester with a large 'Champion' script print across the chest and a C logo patch on the pocket. Size S (chest 57 cm, length 63 cm).",
+      "order": 183,
+      "mChestCm": 57,
+      "mChestIn": "22.4",
+      "mLenCm": 63,
+      "mLenIn": "24.8",
+      "mKind": "top",
+      "mChestTxt": "57 cm (22.4\")",
+      "mLenTxt": "63 cm (24.8\")"
+    },
+    {
+      "seq": 749,
+      "seqLabel": "#749",
+      "code": "D042",
+      "brand": "Champion",
+      "brandKo": "챔피온",
+      "group": "기타",
+      "nameKo": "블랙 챔피온 로고 후드티",
+      "nameTh": "เสื้อฮู้ด Champion โลโก้ สีดำ",
+      "nameEn": "Logo Hoodie, Black",
+      "colorKo": "블랙",
+      "colorTh": "สีดำ",
+      "colorEn": "Black",
+      "size": "S",
+      "sizeRaw": "S",
+      "sizeMsg": "S",
+      "realSize": "52×68cm",
+      "price": 12000,
+      "thb": 340,
+      "img": "img/p/749.jpg",
+      "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798876156927/orig_1_1798876156927_24905a76.jpg",
+      "gallery": [
+        {
+          "src": "img/p/749.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/fit/D042.jpg",
+          "kind": "fit",
+          "who": "w"
+        },
+        {
+          "src": "img/d/749/02.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/749/03.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/749/04.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/749/05.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/749/06.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/749/07.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/749/08.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/749/09.jpg",
+          "kind": "real"
+        }
+      ],
+      "hasFit": true,
+      "descKo": "품번: D042 (#749) · 사이즈: S\n가단(가슴단면): 52 cm (20.5\")\n총장: 68 cm (26.8\")\n소재: 면 50%, 폴리에스터 50%\n컨디션: 사용감 적음\n\n챔피온의 블랙 컬러 로고 후드티입니다. 면 50%·폴리에스터 50% 소재로 가슴의 작은 C 로고 자수와 밑단의 C 패치가 은은한 포인트입니다. S 사이즈(가슴단면 52cm·총장 68cm)입니다.",
+      "descTh": "รหัส: D042 (#749) · ไซส์: S\nอก (หน้าผ้า): 52 cm (20.5\")\nยาว: 68 cm (26.8\")\nวัสดุ: ฝ้าย 50% โพลีเอสเตอร์ 50%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อฮู้ด Champion สีดำ ฝ้าย 50% โพลีเอสเตอร์ 50% ปักโลโก้ C เล็กที่อก และป้าย C ที่ขอบล่าง ไซส์ S (อก 52 ซม. / ยาว 68 ซม.)",
+      "descEn": "Code: D042 (#749) · Size: S\nChest (flat): 52 cm (20.5\")\nLength: 68 cm (26.8\")\nMaterial: 50% cotton, 50% polyester\nCondition: Pre-owned, light wear\n\nA Champion black logo hoodie in 50% cotton 50% polyester with a small C logo embroidery on the chest and a C patch at the hem. Size S (chest 52 cm, length 68 cm).",
+      "order": 184,
+      "mChestCm": 52,
+      "mChestIn": "20.5",
+      "mLenCm": 68,
+      "mLenIn": "26.8",
+      "mKind": "top",
+      "mChestTxt": "52 cm (20.5\")",
+      "mLenTxt": "68 cm (26.8\")"
+    },
+    {
+      "seq": 750,
+      "seqLabel": "#750",
+      "code": "D043",
+      "brand": "Nike",
+      "brandKo": "나이키·조던",
+      "group": "나이키·조던",
+      "nameKo": "블랙 나이키 로고 후드티",
+      "nameTh": "เสื้อฮู้ด Nike สีดำ",
+      "nameEn": "Logo Hoodie, Black",
+      "colorKo": "블랙",
+      "colorTh": "สีดำ",
+      "colorEn": "Black",
+      "size": "M",
+      "sizeRaw": "M",
+      "sizeMsg": "M",
+      "realSize": "60×67cm",
+      "price": 12000,
+      "thb": 340,
+      "img": "img/p/750.jpg",
+      "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798877476925/orig_1_1798877476925_a5b64141.jpg",
+      "gallery": [
+        {
+          "src": "img/p/750.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/fit/D043.jpg",
+          "kind": "fit",
+          "who": "w"
+        },
+        {
+          "src": "img/d/750/02.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/750/03.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/750/04.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/750/05.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/750/06.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/750/07.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/750/08.jpg",
+          "kind": "real"
+        }
+      ],
+      "hasFit": true,
+      "descKo": "품번: D043 (#750) · 사이즈: M\n가단(가슴단면): 60 cm (23.6\")\n총장: 67 cm (26.4\")\n소재: 면 혼방\n컨디션: 사용감 적음\n\n나이키의 블랙 컬러 로고 후드티입니다. 가슴의 화이트 나이키 스우시 자수가 포인트이며, 캥거루 포켓과 드로스트링 후드가 편안합니다. M 사이즈(가슴단면 60cm·총장 67cm)입니다.",
+      "descTh": "รหัส: D043 (#750) · ไซส์: M\nอก (หน้าผ้า): 60 cm (23.6\")\nยาว: 67 cm (26.4\")\nวัสดุ: ฝ้ายผสม\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อฮู้ด Nike สีดำ ฝ้ายผสม ปักโลโก้สวูชสีขาวที่อก ฮู้ดมีเชือกและกระเป๋าคังการู ไซส์ M (อก 60 ซม. / ยาว 67 ซม.)",
+      "descEn": "Code: D043 (#750) · Size: M\nChest (flat): 60 cm (23.6\")\nLength: 67 cm (26.4\")\nMaterial: Cotton blend\nCondition: Pre-owned, light wear\n\nA Nike black logo hoodie in a cotton blend with a white swoosh embroidery on the chest, drawstring hood and kangaroo pocket. Size M (chest 60 cm, length 67 cm).",
+      "order": 185,
+      "mChestCm": 60,
+      "mChestIn": "23.6",
+      "mLenCm": 67,
+      "mLenIn": "26.4",
+      "mKind": "top",
+      "mChestTxt": "60 cm (23.6\")",
+      "mLenTxt": "67 cm (26.4\")"
+    },
+    {
+      "seq": 751,
+      "seqLabel": "#751",
+      "code": "D044",
+      "brand": "Abercrombie & Fitch",
+      "brandKo": "아베크롬비 앤 피치",
+      "group": "기타",
+      "nameKo": "블루 54 아치로고 후드집업",
+      "nameTh": "เสื้อฮู้ดซิป Abercrombie & Fitch ปัก 54 สีฟ้าตัดแดง",
+      "nameEn": "54 Patch Full-Zip Hoodie, Blue/Red",
+      "colorKo": "블루 / 레드 배색",
+      "colorTh": "สีฟ้าตัดแดง",
+      "colorEn": "Blue / Red",
+      "size": "L",
+      "sizeRaw": "L",
+      "sizeMsg": "L",
+      "realSize": "57×66cm",
+      "price": 35000,
+      "thb": 990,
+      "img": "img/p/751.jpg",
+      "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798878440907/orig_1_1798878440908_079a805e.jpg",
+      "gallery": [
+        {
+          "src": "img/p/751.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/fit_m/D044.jpg",
+          "kind": "fit",
+          "who": "m"
+        },
+        {
+          "src": "img/d/751/02.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/751/03.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/751/04.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/751/05.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/751/06.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/751/07.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/751/08.jpg",
+          "kind": "real"
+        }
+      ],
+      "hasFit": true,
+      "descKo": "품번: D044 (#751) · 사이즈: L\n가단(가슴단면): 57 cm (22.4\")\n총장: 66 cm (26.0\")\n소재: 면 85% 폴리에스터 15%\n컨디션: 사용감 적음\n\n아베크롬비 앤 피치의 블루 컬러 풀집업 후드입니다. 면 85%·폴리에스터 15% 소재로 가슴 전면의 레드 '54' 아치 패치와 'A&F' 자수가 돋보이며, 화이트 안감 후드가 포인트입니다. L 사이즈(가슴단면 57cm·총장 66cm)입니다.",
+      "descTh": "รหัส: D044 (#751) · ไซส์: L\nอก (หน้าผ้า): 57 cm (22.4\")\nยาว: 66 cm (26.0\")\nวัสดุ: ฝ้าย 85% โพลีเอสเตอร์ 15%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อฮู้ดซิป Abercrombie & Fitch สีฟ้า ฝ้าย 85% โพลีเอสเตอร์ 15% ปักตัวเลข 54 สีแดงและ A&F ที่อก ฮู้ดซับในสีขาว ไซส์ L (อก 57 ซม. / ยาว 66 ซม.)",
+      "descEn": "Code: D044 (#751) · Size: L\nChest (flat): 57 cm (22.4\")\nLength: 66 cm (26.0\")\nMaterial: 85% cotton, 15% polyester\nCondition: Pre-owned, light wear\n\nAn Abercrombie & Fitch blue full-zip hoodie in 85% cotton 15% polyester with a red '54' arch patch and 'A&F' embroidery on the chest and a white lined hood. Size L (chest 57 cm, length 66 cm).",
+      "order": 186,
+      "mChestCm": 57,
+      "mChestIn": "22.4",
+      "mLenCm": 66,
+      "mLenIn": "26.0",
+      "mKind": "top",
+      "mChestTxt": "57 cm (22.4\")",
+      "mLenTxt": "66 cm (26.0\")"
+    },
+    {
+      "seq": 752,
+      "seqLabel": "#752",
+      "code": "D045",
+      "brand": "Abercrombie & Fitch",
+      "brandKo": "아베크롬비 앤 피치",
+      "group": "기타",
+      "nameKo": "핑크 피치나인 후드집업",
+      "nameTh": "เสื้อฮู้ดซิป Abercrombie & Fitch สีชมพู",
+      "nameEn": "Fitch NY Zip-Up Hoodie, Pink",
+      "colorKo": "핑크",
+      "colorTh": "สีชมพู",
+      "colorEn": "Pink",
+      "size": "M",
+      "sizeRaw": "M",
+      "sizeMsg": "M",
+      "realSize": "49×60cm",
+      "price": 30000,
+      "thb": 850,
+      "img": "img/p/752.jpg",
+      "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798878605786/orig_1_1798878605786_6e25f4c2.jpg",
+      "gallery": [
+        {
+          "src": "img/p/752.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/fit/D045.jpg",
+          "kind": "fit",
+          "who": "w"
+        },
+        {
+          "src": "img/d/752/02.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/752/03.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/752/04.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/752/05.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/752/06.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/752/07.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/752/08.jpg",
+          "kind": "real"
+        }
+      ],
+      "hasFit": true,
+      "descKo": "품번: D045 (#752) · 사이즈: M\n가단(가슴단면): 49 cm (19.3\")\n총장: 60 cm (23.6\")\n소재: 면 60%, 폴리에스터 40%\n컨디션: 사용감 적음\n\n아베크롬비 앤 피치의 핑크 컬러 풀집업 후드입니다. 면 60%·폴리에스터 40% 소재로 가슴의 화이트 'Fitch NY' 스크립트 자수와 화이트 지퍼가 포인트입니다. M 사이즈(가슴단면 49cm·총장 60cm)입니다.",
+      "descTh": "รหัส: D045 (#752) · ไซส์: M\nอก (หน้าผ้า): 49 cm (19.3\")\nยาว: 60 cm (23.6\")\nวัสดุ: ฝ้าย 60% โพลีเอสเตอร์ 40%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อฮู้ดซิป Abercrombie & Fitch สีชมพู ฝ้าย 60% โพลีเอสเตอร์ 40% ปักตัวอักษร Fitch NY สีขาวที่อก ซิปสีขาว ไซส์ M (อก 49 ซม. / ยาว 60 ซม.)",
+      "descEn": "Code: D045 (#752) · Size: M\nChest (flat): 49 cm (19.3\")\nLength: 60 cm (23.6\")\nMaterial: 60% cotton, 40% polyester\nCondition: Pre-owned, light wear\n\nAn Abercrombie & Fitch pink full-zip hoodie in 60% cotton 40% polyester with white 'Fitch NY' script embroidery on the chest and a white zipper. Size M (chest 49 cm, length 60 cm).",
+      "order": 187,
+      "mChestCm": 49,
+      "mChestIn": "19.3",
+      "mLenCm": 60,
+      "mLenIn": "23.6",
+      "mKind": "top",
+      "mChestTxt": "49 cm (19.3\")",
+      "mLenTxt": "60 cm (23.6\")"
+    },
+    {
+      "seq": 753,
+      "seqLabel": "#753",
+      "code": "D046",
+      "brand": "Hollister",
+      "brandKo": "홀리스터",
+      "group": "기타",
+      "nameKo": "블루 1922 로고 후드집업",
+      "nameTh": "เสื้อฮู้ดซิป Hollister โลโก้ 1922 สีฟ้า",
+      "nameEn": "1922 Logo Full-Zip Hoodie, Blue",
+      "colorKo": "블루",
+      "colorTh": "สีฟ้า",
+      "colorEn": "Blue",
+      "size": "M",
+      "sizeRaw": "M",
+      "sizeMsg": "M",
+      "realSize": "52×58cm",
+      "price": 30000,
+      "thb": 850,
+      "img": "img/p/753.jpg",
+      "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798878735873/orig_1_1798878735873_afeb95e1.jpg",
+      "gallery": [
+        {
+          "src": "img/p/753.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/fit/D046.jpg",
+          "kind": "fit",
+          "who": "w"
+        },
+        {
+          "src": "img/d/753/02.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/753/03.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/753/04.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/753/05.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/753/06.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/753/07.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/753/08.jpg",
+          "kind": "real"
+        }
+      ],
+      "hasFit": true,
+      "descKo": "품번: D046 (#753) · 사이즈: M\n가단(가슴단면): 52 cm (20.5\")\n총장: 58 cm (22.8\")\n소재: 면 60%, 폴리에스터 40%\n컨디션: 사용감 적음\n\n홀리스터의 블루 컬러 풀집업 후드입니다. 면 60%·폴리에스터 40% 소재로 가슴 전면의 'HOLLISTER 1922' 화이트 프린트가 돋보이며, 화이트 안감 후드가 포인트입니다. M 사이즈(가슴단면 52cm·총장 58cm)입니다.",
+      "descTh": "รหัส: D046 (#753) · ไซส์: M\nอก (หน้าผ้า): 52 cm (20.5\")\nยาว: 58 cm (22.8\")\nวัสดุ: ฝ้าย 60% โพลีเอสเตอร์ 40%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อฮู้ดซิป Hollister สีฟ้า ฝ้าย 60% โพลีเอสเตอร์ 40% พิมพ์คำว่า HOLLISTER 1922 สีขาวที่อก ฮู้ดซับในสีขาว ไซส์ M (อก 52 ซม. / ยาว 58 ซม.)",
+      "descEn": "Code: D046 (#753) · Size: M\nChest (flat): 52 cm (20.5\")\nLength: 58 cm (22.8\")\nMaterial: 60% cotton, 40% polyester\nCondition: Pre-owned, light wear\n\nA Hollister blue full-zip hoodie in 60% cotton 40% polyester with a white 'HOLLISTER 1922' print across the chest and a white lined hood. Size M (chest 52 cm, length 58 cm).",
+      "order": 188,
+      "mChestCm": 52,
+      "mChestIn": "20.5",
+      "mLenCm": 58,
+      "mLenIn": "22.8",
+      "mKind": "top",
+      "mChestTxt": "52 cm (20.5\")",
+      "mLenTxt": "58 cm (22.8\")"
+    },
+    {
+      "seq": 754,
+      "seqLabel": "#754",
+      "code": "D047",
+      "brand": "Calvin Klein Performance",
+      "brandKo": "캘빈클라인 퍼포먼스",
+      "group": "캘빈클라인",
+      "nameKo": "블랙 벨로아 후드집업",
+      "nameTh": "เสื้อฮู้ดซิป Calvin Klein Performance กำมะหยี่ สีดำ",
+      "nameEn": "Velour Zip-Up Hoodie, Black",
+      "colorKo": "블랙",
+      "colorTh": "สีดำ",
+      "colorEn": "Black",
+      "size": "M",
+      "sizeRaw": "M",
+      "sizeMsg": "M",
+      "realSize": "53×63cm",
+      "price": 20000,
+      "thb": 560,
+      "img": "img/p/754.jpg",
+      "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798878919061/orig_1_1798878919061_9c0ba285.jpg",
+      "gallery": [
+        {
+          "src": "img/p/754.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/fit/D047.jpg",
+          "kind": "fit",
+          "who": "w"
+        },
+        {
+          "src": "img/d/754/02.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/754/03.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/754/04.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/754/05.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/754/06.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/754/07.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/754/08.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/754/09.jpg",
+          "kind": "real"
+        }
+      ],
+      "hasFit": true,
+      "descKo": "품번: D047 (#754) · 사이즈: M\n가단(가슴단면): 53 cm (20.9\")\n총장: 63 cm (24.8\")\n소재: 면 혼방\n컨디션: 사용감 적음\n\n캘빈클라인 퍼포먼스의 블랙 컬러 벨로아 후드집업입니다. 부드러운 벨로아 소재에 가슴의 작은 'CALVIN KLEIN' 프린트와 밑단 밴드의 로고 프린트가 포인트입니다. M 사이즈(가슴단면 53cm·총장 63cm)입니다.",
+      "descTh": "รหัส: D047 (#754) · ไซส์: M\nอก (หน้าผ้า): 53 cm (20.9\")\nยาว: 63 cm (24.8\")\nวัสดุ: ฝ้ายผสม\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อฮู้ดซิป Calvin Klein Performance กำมะหยี่ สีดำ ฝ้ายผสม พิมพ์ CALVIN KLEIN เล็กที่อก และลายที่ขอบล่าง ไซส์ M (อก 53 ซม. / ยาว 63 ซม.)",
+      "descEn": "Code: D047 (#754) · Size: M\nChest (flat): 53 cm (20.9\")\nLength: 63 cm (24.8\")\nMaterial: Cotton blend\nCondition: Pre-owned, light wear\n\nA Calvin Klein Performance black velour zip-up hoodie in a cotton blend with a small 'CALVIN KLEIN' print on the chest and logo print along the hem band. Size M (chest 53 cm, length 63 cm).",
+      "order": 189,
+      "mChestCm": 53,
+      "mChestIn": "20.9",
+      "mLenCm": 63,
+      "mLenIn": "24.8",
+      "mKind": "top",
+      "mChestTxt": "53 cm (20.9\")",
+      "mLenTxt": "63 cm (24.8\")"
+    },
+    {
+      "seq": 755,
+      "seqLabel": "#755",
+      "code": "D048",
+      "brand": "Adidas",
+      "brandKo": "아디다스",
+      "group": "아디다스",
+      "nameKo": "그레이 로고 후드티",
+      "nameTh": "เสื้อฮู้ด Adidas สีเทา",
+      "nameEn": "Logo Hoodie, Gray",
+      "colorKo": "그레이",
+      "colorTh": "สีเทา",
+      "colorEn": "Gray",
+      "size": "090",
+      "sizeRaw": "090",
+      "sizeMsg": "090",
+      "realSize": "48×63cm",
+      "price": 10000,
+      "thb": 280,
+      "img": "img/p/755.jpg",
+      "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798879072994/orig_1_1798879072994_95f4e3a4.jpg",
+      "gallery": [
+        {
+          "src": "img/p/755.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/755/02.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/755/03.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/755/04.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/755/05.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/755/06.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/755/07.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/755/08.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/755/09.jpg",
+          "kind": "real"
+        }
+      ],
+      "hasFit": false,
+      "descKo": "품번: D048 (#755) · 사이즈: 090\n가단(가슴단면): 48 cm (18.9\")\n총장: 63 cm (24.8\")\n소재: 면 70% 폴리에스터 30%\n컨디션: 사용감 적음\n\n아디다스의 그레이 컬러 로고 후드티입니다. 면 70%·폴리에스터 30% 소재로 가슴 전면의 큰 화이트 'adidas' 프린트가 돋보이며, 네이비 안감 후드가 포인트입니다. 090 사이즈(가슴단면 48cm·총장 63cm)입니다.",
+      "descTh": "รหัส: D048 (#755) · ไซส์: 090\nอก (หน้าผ้า): 48 cm (18.9\")\nยาว: 63 cm (24.8\")\nวัสดุ: ฝ้าย 70% โพลีเอสเตอร์ 30%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อฮู้ด Adidas สีเทา ฝ้าย 70% โพลีเอสเตอร์ 30% พิมพ์คำว่า adidas สีขาวตัวใหญ่ที่อก ฮู้ดซับในสีเนวี ไซส์ 090 (อก 48 ซม. / ยาว 63 ซม.)",
+      "descEn": "Code: D048 (#755) · Size: 090\nChest (flat): 48 cm (18.9\")\nLength: 63 cm (24.8\")\nMaterial: 70% cotton, 30% polyester\nCondition: Pre-owned, light wear\n\nAn Adidas grey logo hoodie in 70% cotton 30% polyester with a large white 'adidas' print across the chest and a navy lined hood. Size 090 (chest 48 cm, length 63 cm).",
+      "order": 190,
+      "mChestCm": 48,
+      "mChestIn": "18.9",
+      "mLenCm": 63,
+      "mLenIn": "24.8",
+      "mKind": "top",
+      "mChestTxt": "48 cm (18.9\")",
+      "mLenTxt": "63 cm (24.8\")"
+    },
+    {
+      "seq": 756,
+      "seqLabel": "#756",
+      "code": "D049",
+      "brand": "Stüssy",
+      "brandKo": "스투시",
+      "group": "기타",
+      "nameKo": "블랙 피그먼트 백로고 후드티",
+      "nameTh": "เสื้อฮู้ด Stüssy สกรีนหลัง สีย้อมพิกเมนต์ สีดำ",
+      "nameEn": "Back Logo Pigment Hoodie, Black",
+      "colorKo": "블랙",
+      "colorTh": "สีดำ",
+      "colorEn": "Black",
+      "size": "L",
+      "sizeRaw": "L",
+      "sizeMsg": "L",
+      "realSize": "62×77cm",
+      "price": 99000,
+      "thb": 2790,
+      "img": "img/p/756.jpg",
+      "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798879500033/orig_1_1798879500033_0fd041ee.jpg",
+      "gallery": [
+        {
+          "src": "img/p/756.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/fit_m/D049.jpg",
+          "kind": "fit",
+          "who": "m"
+        },
+        {
+          "src": "img/d/756/02.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/756/03.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/756/04.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/756/05.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/756/06.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/756/07.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/756/08.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/756/09.jpg",
+          "kind": "real"
+        }
+      ],
+      "hasFit": true,
+      "descKo": "품번: D049 (#756) · 사이즈: L\n가단(가슴단면): 62 cm (24.4\")\n총장: 77 cm (30.3\")\n소재: 면 100%\n컨디션: 사용감 적음\n\n스투시의 블랙 컬러 피그먼트 후드티입니다. 면 100% 소재로 가슴의 작은 화이트 스투시 스크립트 프린트와 등판의 큼직한 스투시 그래픽 프린트가 포인트입니다. L 사이즈(가슴단면 62cm·총장 77cm)입니다.",
+      "descTh": "รหัส: D049 (#756) · ไซส์: L\nอก (หน้าผ้า): 62 cm (24.4\")\nยาว: 77 cm (30.3\")\nวัสดุ: ฝ้าย 100%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อฮู้ด Stüssy สีดำ ย้อมพิกเมนต์ ฝ้าย 100% พิมพ์ลาย Stüssy สีขาวเล็กที่อก และลายกราฟิกขนาดใหญ่ที่ด้านหลัง ไซส์ L (อก 62 ซม. / ยาว 77 ซม.)",
+      "descEn": "Code: D049 (#756) · Size: L\nChest (flat): 62 cm (24.4\")\nLength: 77 cm (30.3\")\nMaterial: 100% cotton\nCondition: Pre-owned, light wear\n\nA Stüssy black pigment-dyed hoodie in 100% cotton with a small white Stüssy script print on the chest and a large Stüssy graphic print across the back. Size L (chest 62 cm, length 77 cm).",
+      "order": 191,
+      "mChestCm": 62,
+      "mChestIn": "24.4",
+      "mLenCm": 77,
+      "mLenIn": "30.3",
+      "mKind": "top",
+      "mChestTxt": "62 cm (24.4\")",
+      "mLenTxt": "77 cm (30.3\")"
+    },
+    {
+      "seq": 757,
+      "seqLabel": "#757",
+      "code": "D050",
+      "brand": "Carhartt",
+      "brandKo": "칼하트",
+      "group": "칼하트",
+      "nameKo": "블랙 오리지널핏 집업 후디",
+      "nameTh": "เสื้อฮู้ดซิป Carhartt Original Fit สีดำ",
+      "nameEn": "Original Fit Zip-Up Hoodie, Black",
+      "colorKo": "블랙",
+      "colorTh": "สีดำ",
+      "colorEn": "Black",
+      "size": "S",
+      "sizeRaw": "S",
+      "sizeMsg": "S",
+      "realSize": "58×72cm",
+      "price": 35000,
+      "thb": 990,
+      "img": "img/p/757.jpg",
+      "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798879730506/orig_1_1798879730506_fd950405.jpg",
+      "gallery": [
+        {
+          "src": "img/p/757.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/fit/D050.jpg",
+          "kind": "fit",
+          "who": "w"
+        },
+        {
+          "src": "img/d/757/02.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/757/03.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/757/04.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/757/05.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/757/06.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/757/07.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/757/08.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/757/09.jpg",
+          "kind": "real"
+        }
+      ],
+      "hasFit": true,
+      "descKo": "품번: D050 (#757) · 사이즈: S\n가단(가슴단면): 58 cm (22.8\")\n총장: 72 cm (28.3\")\n소재: 면 50% 폴리에스터 50%\n컨디션: 사용감 적음\n\n칼하트의 블랙 컬러 오리지널핏 집업 후디입니다. 면 50%·폴리에스터 50% 소재로 앞면 풀 지퍼와 캥거루 포켓, 포켓의 칼하트 패치가 포인트입니다. S 사이즈(가슴단면 58cm·총장 72cm)입니다.",
+      "descTh": "รหัส: D050 (#757) · ไซส์: S\nอก (หน้าผ้า): 58 cm (22.8\")\nยาว: 72 cm (28.3\")\nวัสดุ: ฝ้าย 50% โพลีเอสเตอร์ 50%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อฮู้ดซิป Carhartt Original Fit สีดำ ฝ้าย 50% โพลีเอสเตอร์ 50% ซิปหน้าเต็ม กระเป๋าคังการูพร้อมป้าย Carhartt ไซส์ S (อก 58 ซม. / ยาว 72 ซม.)",
+      "descEn": "Code: D050 (#757) · Size: S\nChest (flat): 58 cm (22.8\")\nLength: 72 cm (28.3\")\nMaterial: 50% cotton, 50% polyester\nCondition: Pre-owned, light wear\n\nA Carhartt black Original Fit zip-up hoodie in 50% cotton 50% polyester with a full front zip, kangaroo pocket and Carhartt patch. Size S (chest 58 cm, length 72 cm).",
+      "order": 192,
+      "mChestCm": 58,
+      "mChestIn": "22.8",
+      "mLenCm": 72,
+      "mLenIn": "28.3",
+      "mKind": "top",
+      "mChestTxt": "58 cm (22.8\")",
+      "mLenTxt": "72 cm (28.3\")"
+    },
+    {
+      "seq": 758,
+      "seqLabel": "#758",
+      "code": "D051",
+      "brand": "Timberland",
+      "brandKo": "팀버랜드",
+      "group": "팀버랜드",
+      "nameKo": "머스타드·블랙 체크 셔츠 자켓",
+      "nameTh": "เสื้อแจ็คเก็ตเชิ้ตลายตาราง Timberland สีมัสตาร์ด·ดำ",
+      "nameEn": "Check Flannel Shirt Jacket, Mustard/Black",
+      "colorKo": "머스타드 / 블랙 체크",
+      "colorTh": "สีมัสตาร์ด/ดำ ลายตาราง",
+      "colorEn": "Mustard / Black Check",
+      "size": "L",
+      "sizeRaw": "L",
+      "sizeMsg": "L",
+      "realSize": "58×72cm",
+      "price": 35000,
+      "thb": 990,
+      "img": "img/p/758.jpg",
+      "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798879941200/orig_1_1798879941200_572e4880.jpg",
+      "gallery": [
+        {
+          "src": "img/p/758.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/fit_m/D051.jpg",
+          "kind": "fit",
+          "who": "m"
+        },
+        {
+          "src": "img/d/758/02.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/758/03.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/758/04.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/758/05.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/758/06.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/758/07.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/758/08.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/758/09.jpg",
+          "kind": "real"
+        }
+      ],
+      "hasFit": true,
+      "descKo": "품번: D051 (#758) · 사이즈: L\n가단(가슴단면): 58 cm (22.8\")\n총장: 72 cm (28.3\")\n소재: 겉감: 면 100%, 안감: 폴리에스터 80% 아크릴 20%, 소매 안감: 나일론 100%, 충전재: 폴리에스터 100%\n컨디션: 사용감 적음\n\n팀버랜드의 머스타드·블랙 체크 셔츠 자켓입니다. 면 100% 겉감에 패딩 안감을 넣어 보온성을 갖춘 셔츠형 아우터로, 스냅 버튼 여밈과 가슴 포켓의 로고 패치가 포인트입니다. L 사이즈(가슴단면 58cm·총장 72cm)입니다.",
+      "descTh": "รหัส: D051 (#758) · ไซส์: L\nอก (หน้าผ้า): 58 cm (22.8\")\nยาว: 72 cm (28.3\")\nวัสดุ: ผ้าด้านนอก: ฝ้าย 100%, ผ้าซับใน: โพลีเอสเตอร์ 80% อะคริลิก 20%, ซับในแขน: ไนลอน 100%, ไส้ใน: โพลีเอสเตอร์ 100%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อแจ็คเก็ตเชิ้ตลายตาราง Timberland สีมัสตาร์ดสลับดำ ผ้าด้านนอกฝ้าย 100% มีซับในกันหนาว กระดุมสแนปหน้า และป้ายโลโก้ที่กระเป๋าอก ไซส์ L (อก 58 ซม. / ยาว 72 ซม.)",
+      "descEn": "Code: D051 (#758) · Size: L\nChest (flat): 58 cm (22.8\")\nLength: 72 cm (28.3\")\nMaterial: Shell: 100% cotton, Lining: 80% polyester 20% acrylic, Sleeve lining: 100% nylon, Filling: 100% polyester\nCondition: Pre-owned, light wear\n\nA Timberland mustard and black check flannel shirt jacket in 100% cotton with a padded lining, snap front and a logo patch on the chest pocket. Size L (chest 58 cm, length 72 cm).",
+      "order": 193,
+      "mChestCm": 58,
+      "mChestIn": "22.8",
+      "mLenCm": 72,
+      "mLenIn": "28.3",
+      "mKind": "top",
+      "mChestTxt": "58 cm (22.8\")",
+      "mLenTxt": "72 cm (28.3\")"
+    },
+    {
+      "seq": 759,
+      "seqLabel": "#759",
+      "code": "D052",
+      "brand": "Nike",
+      "brandKo": "나이키·조던",
+      "group": "나이키·조던",
+      "nameKo": "세이지 그린 크루넥 스웨트셔츠",
+      "nameTh": "เสื้อสเวตเตอร์คอกลม Nike สีเขียวเซจ",
+      "nameEn": "Crewneck Sweatshirt, Sage Green",
+      "colorKo": "세이지 그린",
+      "colorTh": "สีเขียวเซจ",
+      "colorEn": "Sage Green",
+      "size": "S",
+      "sizeRaw": "S",
+      "sizeMsg": "S",
+      "realSize": "71×52cm",
+      "price": 15000,
+      "thb": 420,
+      "img": "img/p/759.jpg",
+      "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798880050189/orig_1_1798880050189_870b49cc.jpg",
+      "gallery": [
+        {
+          "src": "img/p/759.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/fit/D052.jpg",
+          "kind": "fit",
+          "who": "w"
+        },
+        {
+          "src": "img/d/759/02.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/759/03.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/759/04.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/759/05.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/759/06.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/759/07.jpg",
+          "kind": "real"
+        },
+        {
+          "src": "img/d/759/08.jpg",
+          "kind": "real"
+        }
+      ],
+      "hasFit": true,
+      "descKo": "품번: D052 (#759) · 사이즈: S\n가단(가슴단면): 71 cm (28.0\")\n총장: 52 cm (20.5\")\n소재: 면 80%, 폴리에스터 20%\n컨디션: 사용감 적음\n\n나이키의 세이지 그린 컬러 크루넥 스웨트셔츠입니다. 면 80%·폴리에스터 20% 소재로 가슴의 작은 블랙 스우시 자수가 포인트이며, 밑단을 짧게 잡은 크롭 기장입니다. S 사이즈(가슴단면 71cm·총장 52cm)입니다.",
+      "descTh": "รหัส: D052 (#759) · ไซส์: S\nอก (หน้าผ้า): 71 cm (28.0\")\nยาว: 52 cm (20.5\")\nวัสดุ: ฝ้าย 80% โพลีเอสเตอร์ 20%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อสเวตเตอร์คอกลม Nike สีเขียวเซจ ฝ้าย 80% โพลีเอสเตอร์ 20% ปักโลโก้สวูชสีดำเล็กที่อก ทรงสั้นครอป ไซส์ S (อก 71 ซม. / ยาว 52 ซม.)",
+      "descEn": "Code: D052 (#759) · Size: S\nChest (flat): 71 cm (28.0\")\nLength: 52 cm (20.5\")\nMaterial: 80% cotton, 20% polyester\nCondition: Pre-owned, light wear\n\nA Nike sage-green crewneck sweatshirt in 80% cotton 20% polyester with a small black swoosh embroidery on the chest and a cropped length. Size S (chest 71 cm, length 52 cm).",
+      "order": 194,
+      "mChestCm": 71,
+      "mChestIn": "28.0",
+      "mLenCm": 52,
+      "mLenIn": "20.5",
+      "mKind": "top",
+      "mChestTxt": "71 cm (28.0\")",
+      "mLenTxt": "52 cm (20.5\")"
     }
   ]
 }
