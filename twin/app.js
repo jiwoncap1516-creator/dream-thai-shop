@@ -373,7 +373,10 @@
     if (!window.ShopFun || !dollOn()) return ''; var k = kind, l = lang === 'ko' ? 2 : lang === 'en' ? 3 : 1, all; kind = 'all'; all = tryItems(); kind = k; if (all.length < 12) return '';
     return '<div class="kinds" role="group">' + KINDS.filter(function (x) { return x[0] === 'all' || all.some(function (p) { return kindOf(p) === x[0]; }); }).map(function (x) { return '<button type="button" data-kind="' + x[0] + '" aria-pressed="' + (kind === x[0]) + '">' + esc(x[l]) + '</button>'; }).join('') + '</div>';
   }
-  function dollHtml(p) { return Doll.svg(p, Doll.kid(p) ? 'k' : 'w', p.brand + ' ' + pname(p), 1); }
+  /* 태국샵 여자는 채널 주인이다. 사진을 그대로 쓰고 손대지 않으며, 다른 여자 모델도 섞지 않는다.
+     입은 사진이 없는 옷은 사람 없이 매장에 크게 걸어 보여 준다 */
+  function hungHtml(p) { return Rack.big(p, p.brand + ' ' + pname(p)); }
+  function dollHtml(p) { if (!KR && sex === 'w' && !Doll.kid(p)) return hungHtml(p); return Doll.svg(p, Doll.kid(p) ? 'k' : sex, p.brand + ' ' + pname(p), 1); }
   function cash(p) { return KR ? '₩' + fmt(p.price) : '฿' + fmt(p.thb); }
   /* 입은 모습 한 겹 : 사진이 있으면 사진, 없으면 매장에 선 종이인형 */
   function layerHtml(p) { var f = ownerFit(p); return f ? '<img class="room-i on" src="' + f + '" alt="' + esc(p.code + ' ' + p.brand + ' ' + pname(p)) + '" width="823" height="1000">' : '<div class="room-i dl on">' + dollHtml(p) + '</div>'; }
@@ -383,8 +386,8 @@
     var a = first.concat(PRODUCTS).filter(function (p, i, a) { return p && a.indexOf(p) === i && !sold[p.code] && ownerFit(p); });
     if (!window.ShopFun) return a;
     a = ShopFun.daily(a, PRODUCTS);
-    /* 여자 : 입은 사진이 있는 옷이 먼저, 사진이 없는 옷은 종이인형이 입는다 → 모든 옷을 입어 볼 수 있다 */
-    if (sex === 'w' && dollOn()) {
+    /* 입은 사진이 있는 옷이 먼저, 사진이 없는 옷은 종이인형이 입는다 → 모든 옷을 입어 볼 수 있다 */
+    if (dollOn() && (sex === 'w' || Doll.man())) {
       var rest = ShopFun.daily(PRODUCTS.filter(function (p) { return !sold[p.code] && a.indexOf(p) < 0 && Doll.has(p) && Rack.has(p); }), PRODUCTS);
       a = a.concat(rest.filter(function (p) { return !Doll.kid(p); }), rest.filter(Doll.kid));   /* 아이 옷은 뒤에 */
     }
@@ -393,12 +396,12 @@
   }
   /* 다른 데서 찍은 사진(C069 · C025 · B015)은 자리가 안 맞아 여기서만 뺀다. 상세에는 그대로 나온다 */
   function fitOf(p, x) {
-    if (KR) return x === 'm' ? p.men || '' : '';   /* 한국샵 여자는 모든 옷을 한국 메인 모델이 입는다 */
+    if (KR) return '';   /* 한국샵은 모든 옷을 한국 메인 모델(여 · 남)이 입는다 */
     var f = /^(C069|C025|B015)$/.test(p.code) ? null : p.gallery.filter(function (g) { return g.kind === 'fit' && /fit_m\//.test(g.src) === (x === 'm'); })[0];
     return f ? f.src : '';
   }
   function ownerFit(p) { return fitOf(p, sex); }
-  function hasSex(x) { if (x === 'w' && dollOn()) return true; return PRODUCTS.some(function (p) { return !sold[p.code] && fitOf(p, x); }); }
+  function hasSex(x) { if (dollOn() && (x === 'w' || Doll.man())) return true; return PRODUCTS.some(function (p) { return !sold[p.code] && fitOf(p, x); }); }
   function sexHtml() {
     if (!hasSex('w') || !hasSex('m')) return '';
     return '<div class="sex" role="group" aria-label="' + esc(L().sexLabel) + '">' + [['w', L().sexW], ['m', L().sexM]].map(function (x) {
@@ -1590,7 +1593,6 @@
         BY_CODE[p.code] = p;
         p.img = ROOT + p.img;
         p.gallery.forEach(function (g) { g.src = ROOT + g.src; });
-        p.men = (p.gallery.filter(function (g) { return g.kind === 'fit' && /fit_m\//.test(g.src); })[0] || {}).src || '';
         if (KR && Array.isArray(res[2]) && res[2].indexOf(p.code) >= 0) {
           /* 새 모델 사진이 있으면 기존 착용 사진(여·남) 대신 쓴다 */
           var at = 0;
@@ -1600,7 +1602,7 @@
           p.hasFit = true;
         }
         if (KR) {
-          /* 한국샵 상세에는 메인 모델(C069)과 화보(shop-kr/img/model)만 남긴다. 남자 사진은 입어 보기에서만 쓴다 */
+          /* 한국샵 상세에는 메인 모델(C069)과 화보(shop-kr/img/model)만 남긴다. */
           p.gallery = p.gallery.filter(function (g) { return g.kind !== 'fit' || /\/model\/|fit\/C069/.test(g.src); });
           p.hasFit = p.gallery.some(function (g) { return g.kind === 'fit'; });
         }
