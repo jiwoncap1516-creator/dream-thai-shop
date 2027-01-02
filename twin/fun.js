@@ -51,5 +51,5 @@
       })();
     });
   }
-  window.ShopFun = { load: function (r) { root = r; return Promise.all([fetch(r + 'pop/size.json?v=1').then(function (x) { return x.json(); }).then(function (z) { Z = z; }).catch(function () {}), window.Rack ? Rack.load(r) : 0, window.Doll ? Doll.load(r) : 0]); }, setBusy: function (b) { busy = b; }, daily: daily, html: html, bind: bind, refresh: refresh, randHtml: randHtml, spin: spin, busy: function () { return !!busy; } };
+  window.ShopFun = { load: function (r) { root = r; return Promise.all([fetch(r + 'pop/size.json?t=' + Math.floor(Date.now() / 300000)).then(function (x) { return x.json(); }).then(function (z) { Z = z; }).catch(function () {}), window.Rack ? Rack.load(r) : 0, window.Doll ? Doll.load(r) : 0]); }, setBusy: function (b) { busy = b; }, daily: daily, html: html, bind: bind, refresh: refresh, randHtml: randHtml, spin: spin, busy: function () { return !!busy; } };
 })();

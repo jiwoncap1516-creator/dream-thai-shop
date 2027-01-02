@@ -26,7 +26,7 @@
 if (/[?&]mode=kr(&|$)/.test(location.search) && !matchMedia('(display-mode: standalone)').matches && !navigator.standalone) history.replaceState(null, '', location.pathname.replace(/[^\/]*$/, 'kr.html') + location.search + location.hash);
 var SHOP = /[?&]mode=kr(&|$)/.test(location.search) ? 'shop-kr' : 'shop-th';
 /* 한국샵 · 태국샵 모두 쌍둥이 샵(twin). 한국샵만 차분한 옷(calm.css)을 더 입는다. shop-th · shop-kr 의 app.js 는 예전 화면(되돌릴 때만) */
-var TV = '29';
+var TV = '30';
 /* 설치한 앱은 끄지 않고 다시 여는 일이 많다. 켤 때와 다시 볼 때 새 버전이 있으면 스스로 새로 연다. 글을 쓰는 중에는 안 한다 */
 (function () {
   var last = 0, k = 'dreamshop-tv';

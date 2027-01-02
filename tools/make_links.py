@@ -39,6 +39,10 @@ made = 0
 for kr, dr in ((True, 's'), (False, 't')):
     os.makedirs(dr + '/img', exist_ok=True); keep = set()
     for p in d:
+        if kr and p.get('thOnly'):   # 태국샵에만 파는 옷은 한국 링크를 안 만든다
+            for f in ('s/%s.html' % p['code'], 's/img/%s.jpg' % p['code']):
+                if os.path.exists(f): os.remove(f)
+            continue
         c = p['code']; v = sig(p, kr); pic = '%s/img/%s.jpg' % (dr, c); pg = '%s/%s.html' % (dr, c); keep.add(c)
         if not (os.path.exists(pic) and os.path.exists(pg) and '.jpg?v=' + v in open(pg, encoding='utf-8').read()): picture(p, kr, pic); made += 1
         name = '%s %s' % (p['brandKo'] if kr else p['brand'], p['nameKo'] if kr else p['nameTh'])
