@@ -1,0 +1,21 @@
+/* 행운 택 (시안) */
+.luck{display:flex;align-items:center;gap:12px;width:calc(100% - 24px);min-height:48px;margin:10px 12px 0;padding:6px 16px;border-radius:24px;background:var(--mist);color:var(--ink);text-align:left;order:2;cursor:default}
+.luck i{display:flex;gap:5px;color:var(--line);font-style:normal}.luck u{display:block;width:27px;text-decoration:none;color:color-mix(in srgb,var(--ink) 26%,transparent)}.luck u.on{color:var(--pink)}.luck svg{display:block;width:100%}
+.luck b{font-size:14.5px;font-weight:600}.luck strong{margin-left:auto;font-size:16px}
+.luck.go{background:var(--pink);color:#fff;cursor:pointer;animation:lkp 1.1s ease-in-out 2}.luck.go u.on{color:var(--gold)}.luck.won{cursor:pointer}
+@keyframes lkp{50%{transform:scale(1.025)}}
+.luck-box{position:fixed;inset:0;z-index:60;display:grid;align-items:end;justify-items:center;background:rgba(20,12,8,.62)}
+.luck-in{width:100%;max-width:520px;background:#fff;color:var(--ink);border-radius:26px 26px 0 0;padding:28px 20px calc(22px + env(safe-area-inset-bottom));text-align:center}
+.luck-in h2{font:400 27px/1.35 var(--serif);margin:0}:lang(ko) .luck-in h2{font-weight:800;letter-spacing:-.03em}
+.luck-rail{display:flex;justify-content:center;gap:14px;padding:26px 0 18px;margin-top:20px;border-top:8px solid var(--rk-bar,var(--ink));perspective:900px}
+.lt{position:relative;width:29%;max-width:136px;aspect-ratio:3/4.3;transform-origin:50% -26px;animation:lts 2.6s ease-in-out infinite;transition:opacity .35s,translate .45s}.lt:nth-child(2){animation-delay:-.9s}.lt:nth-child(3){animation-delay:-1.7s}
+.lt:before{content:"";position:absolute;left:50%;top:-27px;height:44px;border-left:2px solid var(--ink);z-index:2}
+@keyframes lts{0%,100%{transform:rotate(-2.6deg)}50%{transform:rotate(2.6deg)}}
+.lt-c{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.4,.5,1)}.lt.flip .lt-c{transform:rotateY(180deg)}.lt.flip{animation:none}.lt.bye{opacity:0;translate:0 60px}
+.lt-f,.lt-b{position:absolute;inset:0;border-radius:8px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.lt-f{background:var(--pink);color:#fff}.lt-f svg{width:46%}.lt-f em{font:400 14px/1.25 var(--serif);font-style:normal}.lt-f:before,.lt-b:before{content:"";position:absolute;top:10px;width:13px;height:13px;border-radius:50%;background:#fff}
+.lt-b{background:var(--gold);color:var(--ink);transform:rotateY(180deg);border:2px solid var(--pink)}.lt-b strong{font-size:20px;line-height:1.25;padding:0 8px}
+.luck-after{min-height:0}.luck-after p{font-size:15px}.luck-code{margin-top:8px;font-size:16px}.luck-code b{font-size:20px;font-variant-numeric:tabular-nums;margin-left:6px}
+.luck-ok{display:block;width:100%;min-height:52px;margin-top:16px;border-radius:26px;background:var(--pink);color:#fff;font-weight:700;font-size:17px}
+.luck-odds{margin-top:18px;font-size:12.5px;line-height:1.6;color:var(--sub)}
+@media (prefers-reduced-motion:reduce){.lt,.luck.go{animation:none}.lt-c{transition:none}}
