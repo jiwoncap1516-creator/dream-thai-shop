@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DREAM STUDIO VINTAGE</title>
 <script>/* 없는 주소로 오면 샵으로 보낸다. 아직 링크 쪽이 안 만들어진 새 상품(s/품번 · t/품번)은 그 상품으로.
-   새 주소(맨 위가 /)와 예전 깃허브 주소(/dream-thai-shop/) 둘 다에서 쓴다. 있는 쪽으로만 보내야 맴돌지 않는다 */
-var b = /\.github\.io$/.test(location.hostname) ? '/dream-thai-shop/' : '/';
+   예전 깃허브 주소에서 열면 새 주소로 보낸다. 있는 쪽으로만 보내야 맴돌지 않는다 */
+var b = /\.github\.io$/.test(location.hostname) ? 'https://dreamstudiovintage.pages.dev/' : '/';
 var m = location.pathname.replace(/^\/dream-thai-shop\//, '/').match(/^\/(?:(s|t)\/([A-Za-z0-9_-]+)|kr)?/) || [];
-location.replace(b + (m[1] === 's' || /^\/(dream-thai-shop\/)?kr/.test(location.pathname) ? 'kr.html?lang=ko&mode=kr' : 'index.html') + (m[2] ? '#/p/' + m[2] : ''));</script></head>
+location.replace(b + (m[1] === 's' || /^\/(dream-thai-shop\/)?kr/.test(location.pathname) ? 'kr?lang=ko&mode=kr' : '') + (m[2] ? '#/p/' + m[2] : ''));</script></head>
 <body><p><a href="/">DREAM STUDIO VINTAGE</a></p></body></html>

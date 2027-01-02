@@ -2,6 +2,9 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>/* 예전 깃허브 주소로 온 손님은 새 주소의 같은 자리로 보낸다. 예전에 설치한 앱과 다른 화면 안에 든 것은 그대로 둔다 (2027-01-02) */
+if (/\.github\.io$/.test(location.hostname) && window.top === window && !navigator.standalone && !matchMedia('(display-mode: standalone)').matches)
+  location.replace('https://dreamstudiovintage.pages.dev/' + (true ? 'kr' : '') + (location.search || '') + location.hash);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#C0105A">
 <meta name="description" content="한 벌씩 판매하는 빈티지. 카카오톡으로 주문하세요.">
@@ -9,7 +12,7 @@
 <meta property="og:site_name" content="드림스튜디오빈티지">
 <meta property="og:title" content="드림스튜디오빈티지 · 한 벌뿐인 빈티지">
 <meta property="og:description" content="한 벌씩 판매해요. 카카오톡으로 주문하세요.">
-<meta property="og:image" content="https://jiwoncap1516-creator.github.io/dream-thai-shop/kr/share.jpg?v=2">
+<meta property="og:image" content="https://dreamstudiovintage.pages.dev/kr/share.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <title>드림스튜디오빈티지 · DREAM STUDIO VINTAGE</title>
@@ -51,7 +54,7 @@ if (SHOP === 'shop-kr') {
 }
 document.write('<link rel="apple-touch-icon" sizes="180x180" href="' + SHOP + '/img/icon-180.png">' +
   '<link rel="icon" type="image/png" href="' + SHOP + '/img/icon-180.png">' +
-  '<link rel="manifest" href="' + SHOP + (/\.github\.io$/.test(location.hostname) ? '/manifest.json?v=app1' : '/app.json?v=1') + '">' +
+  '<link rel="manifest" href="' + SHOP + (/\.github\.io$/.test(location.hostname) ? '/manifest.json?v=app1' : '/app.json?v=2') + '">' +
   (SHOP === 'shop-kr' ? twinCss() : '<link rel="stylesheet" href="' + SHOP + '/style.css?v=' + SHOP_V + '">'));
 </script>
 </head>

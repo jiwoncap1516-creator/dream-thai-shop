@@ -5,7 +5,7 @@
 import json, os, html, hashlib
 from PIL import Image
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-URL = 'https://jiwoncap1516-creator.github.io/dream-thai-shop/'
+URL = 'https://dreamstudiovintage.pages.dev/'   # 2027-01-02 깃허브 → 클라우드플레어
 W, H, GAP = 800, 420, 4
 d = json.load(open('data/products.json', encoding='utf-8')); d = d if isinstance(d, list) else d.get('products', d.get('items'))
 KF = json.load(open('img/fit_kr/list.json', encoding='utf-8')); HIDE = set(KF.get('mirror', [])) | set(KF.get('hold', []))
@@ -48,6 +48,7 @@ for kr, dr in ((True, 's'), (False, 't')):
         name = '%s %s' % (p['brandKo'] if kr else p['brand'], p['nameKo'] if kr else p['nameTh'])
         size = ('사이즈 ' if kr else 'ไซซ์ ') + str(p['size']); site = '드림스튜디오빈티지' if kr else 'ดรีมห้องเสื้อ'
         desc = size + (' · 딱 한 벌이에요' if kr else ' · มีตัวเดียว'); go = ('../kr.html?lang=ko&mode=kr' if kr else '../index.html') + '#/p/' + c
+        new = ('kr?lang=ko&mode=kr' if kr else '') + '#/p/' + c   # 예전 주소에서 열면 새 주소의 같은 옷으로 바로 간다
         t = '''<!DOCTYPE html>
 <html lang="%s"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>%s</title><meta name="description" content="%s"><meta name="robots" content="noindex">
@@ -55,6 +56,6 @@ for kr, dr in ((True, 's'), (False, 't')):
 <meta property="og:url" content="%s"><meta property="og:image" content="%s"><meta property="og:image:width" content="%d"><meta property="og:image:height" content="%d"><meta name="twitter:card" content="summary_large_image">
 <script>location.replace(/\\.github\\.io$/.test(location.hostname) ? %s : %s);</script></head>
 <body><p><a href="%s">%s</a></p></body></html>
-''' % ('ko' if kr else 'th', e(name), e(desc), e(site), e(name), e(desc), URL + pg, URL + pic + '?v=' + v, W, H, json.dumps(go), json.dumps(go.replace('kr.html', 'kr').replace('index.html', '')), e(go), e(name))   # 새 주소에서는 .html 없이 바로 가야 한 번 덜 돌아간다
+''' % ('ko' if kr else 'th', e(name), e(desc), e(site), e(name), e(desc), URL + pg[:-5], URL + pic + '?v=' + v, W, H, json.dumps(URL + new), json.dumps('../' + new), e(go), e(name))   # 새 주소에서는 .html 없이 바로 가야 한 번 덜 돌아간다
         if not os.path.exists(pg) or open(pg, encoding='utf-8').read() != t: open(pg, 'w', encoding='utf-8').write(t)
 print('상품', len(d), '새로 만든 그림', made)

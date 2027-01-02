@@ -1,10 +1,10 @@
 {
-  "id": "/",
+  "id": "/th",
   "name": "ดรีมห้องเสื้อ",
   "short_name": "ดรีมห้องเสื้อ",
   "lang": "th",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "/th",
+  "scope": "/th",
   "display": "standalone",
   "theme_color": "#4B2F23",
   "background_color": "#ffffff",

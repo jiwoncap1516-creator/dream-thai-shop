@@ -11,8 +11,8 @@
 <script>
 /* 미니샵 두 개의 설치 화면. 설치는 샵과 같은 주소에서만 되어서 허브의 설치 버튼이 여기로 온다 */
 var DREAM_APPS = {
-  shopth: { name: 'ดรีมห้องเสื้อ', url: '/', manifest: '/shop-th/app.json?v=1', icon: '/shop-th/img/icon-180.png' },
-  shopkr: { name: '드림스튜디오', url: '/kr?lang=ko&mode=kr', manifest: '/shop-kr/app.json?v=1', icon: '/shop-kr/img/icon-180.png' }
+  shopth: { name: 'ดรีมห้องเสื้อ', url: '/th', manifest: '/shop-th/app.json?v=2', icon: '/shop-th/img/icon-180.png' },
+  shopkr: { name: '드림스튜디오', url: '/kr?lang=ko&mode=kr', manifest: '/shop-kr/app.json?v=2', icon: '/shop-kr/img/icon-180.png' }
 };
 function dreamOutside(u) {
   var ua = navigator.userAgent;
@@ -25,7 +25,7 @@ function dreamOutside(u) {
 <script>
 /* 이 화면은 고른 앱의 설치 정보(manifest)만 달고 있는 빈 화면이다. 앱 화면을 열지 않고 바로 설치할 수 있다 */
 var KEY = new URLSearchParams(location.search).get('app') || 'shopkr', APP = DREAM_APPS[KEY] || DREAM_APPS.shopkr, EV = null;
-if (navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches && document.referrer.indexOf('live.html') < 0)) location.replace(APP.url);
+if (navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches && document.referrer.indexOf('github.io') < 0)) location.replace(APP.url);
 document.title = APP.name;
 document.write('<link rel="manifest" href="' + APP.manifest + '"><link rel="apple-touch-icon" href="' + APP.icon + '"><link rel="icon" href="' + APP.icon + '"><meta name="apple-mobile-web-app-title" content="' + APP.name + '">');
 addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); EV = e; if (window.ready) ready(); });
@@ -46,6 +46,7 @@ ol{list-style:none;margin:0 0 6px;padding:0;text-align:left;counter-reset:n}ol l
 <img id="ic" alt=""><h1 id="nm"></h1><p id="st" role="status"></p>
 <ol id="how" hidden></ol>
 <button id="go" disabled>설치 · ติดตั้ง</button>
+<button id="cp" class="s" hidden>주소 복사 · คัดลอกลิงก์</button>
 <a class="b s" id="op">설치하지 않고 열기 · เปิดเลย</a>
 <a class="b s" href="https://jiwoncap1516-creator.github.io/dream-sales/live.html">허브로 돌아가기 · กลับ</a>
 </main>
@@ -58,11 +59,14 @@ ol{list-style:none;margin:0 0 6px;padding:0;text-align:left;counter-reset:n}ol l
   window.ready = function () { $('go').disabled = false; $('go').hidden = false; $('how').hidden = true; st('아래 버튼을 누르고 <b>설치</b>를 한 번 더 눌러 주세요<br>กดปุ่ม แล้วกด ติดตั้ง อีกครั้ง'); };
   window.done = function () { $('go').hidden = true; $('how').hidden = true; $('op').textContent = '앱 열기 · เปิดแอป'; st('✅ 설치했어요. 홈 화면에서 찾아보세요<br>ติดตั้งแล้ว'); };
   $('go').onclick = function () { if (!EV) return; var e = EV; EV = null; $('go').disabled = true; e.prompt(); e.userChoice.then(function (r) { if (r.outcome === 'accepted') done(); else { st('설치를 취소했어요. 다시 하려면 새로고침해 주세요<br>ยกเลิกแล้ว'); } }); };
-  if (INAPP) { st('카톡·라인 안에서는 설치할 수 없어요. 먼저 크롬이나 사파리로 열어 주세요<br>เปิดใน Chrome / Safari ก่อน'); var b = $('go'); b.disabled = false; b.textContent = '크롬·사파리로 열기 · เปิดเบราว์เซอร์'; b.onclick = function () { location.href = dreamOutside(location.href); }; return; }
+  function copyBtn() { var b = $('cp'); b.hidden = false; b.onclick = function () {
+    var u = location.href, ok = function () { b.textContent = '복사했어요 · คัดลอกแล้ว'; }, old = function () { var i = document.createElement('input'); i.value = u; document.body.appendChild(i); i.select(); i.setSelectionRange(0, 999); try { document.execCommand('copy'); ok(); } catch (e) { b.textContent = u; } i.remove(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(ok, old); else old(); }; }
+  if (INAPP) { st('다른 앱 안에서는 설치할 수 없어요. 먼저 크롬이나 사파리로 열어 주세요<br>เปิดใน Chrome / Safari ก่อน'); var b = $('go'); b.disabled = false; b.textContent = '크롬·사파리로 열기 · เปิดเบราว์เซอร์'; b.onclick = function () { location.href = dreamOutside(location.href); setTimeout(function () { if (document.hidden) return; how([['아래 주소 복사를 누르세요', 'กดคัดลอกลิงก์'], [(IOS ? '사파리를' : '크롬을') + ' 열고 주소창에 붙여 넣기', 'เปิดเบราว์เซอร์ แล้ววางลิงก์'], ['이 화면이 다시 나오면 설치', 'กดติดตั้งอีกครั้ง']]); copyBtn(); }, 1500); }; return; }
   if (IOS) { $('go').hidden = true; st('아이폰은 애플 규칙 때문에 이렇게 직접 추가해야 해요<br>บน iPhone ทำตามนี้'); how([['아래쪽 공유 버튼 (□↑)', 'กดปุ่มแชร์ (□↑) ด้านล่าง'], ['홈 화면에 추가', 'เพิ่มไปยังหน้าจอโฮม'], ['오른쪽 위 추가', 'กด เพิ่ม มุมขวาบน']]); return; }
   st('설치 준비 중… · กำลังเตรียม');
   if (EV) { ready(); return; }
-  setTimeout(function () { if (EV || !$('go').disabled || $('go').hidden) return; $('go').hidden = true; st('이미 설치돼 있거나, 이 화면에서는 버튼으로 설치할 수 없어요<br>อาจติดตั้งแล้ว'); how(AND ? [['크롬 오른쪽 위 ⋮', 'กด ⋮ มุมขวาบน'], ['홈 화면에 추가 → 설치', 'เพิ่มลงในหน้าจอหลัก → ติดตั้ง']] : [['주소창 오른쪽의 설치 아이콘', 'กดไอคอนติดตั้งที่แถบที่อยู่'], ['없으면 ⋮ → 전송, 저장, 공유 → 페이지를 앱으로 설치', '⋮ → ติดตั้งหน้านี้เป็นแอป']]); }, 5000);
+  setTimeout(function () { if (EV || !$('go').disabled || $('go').hidden) return; $('go').hidden = true; st('이미 설치돼 있거나, 이 화면에서는 버튼으로 설치할 수 없어요<br>อาจติดตั้งแล้ว'); copyBtn(); how(AND ? [['오른쪽 위 ⋮ 를 누르세요', 'กด ⋮ มุมขวาบน'], ['Chrome에서 열기가 보이면 먼저 누르기', 'ถ้าเห็น เปิดใน Chrome ให้กดก่อน'], ['홈 화면에 추가 → 설치', 'เพิ่มลงในหน้าจอหลัก → ติดตั้ง']] : [['주소창 오른쪽의 설치 아이콘', 'กดไอคอนติดตั้งที่แถบที่อยู่'], ['없으면 ⋮ → 전송, 저장, 공유 → 페이지를 앱으로 설치', '⋮ → ติดตั้งหน้านี้เป็นแอป']]); }, 5000);
 })();
 </script>
 </body>
