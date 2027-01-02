@@ -21,7 +21,20 @@
 if (!/[?&]mode=kr(&|$)/.test(location.search)) history.replaceState(null, '', location.pathname + '?lang=ko&mode=kr' + location.hash);
 var SHOP = 'shop-kr', SHOP_V = '8';
 /* 한국샵 = 쌍둥이 샵(twin) + 차분한 옷(calm.css). 태국샵 = shop-th */
-var TV = '28';
+var TV = '29';
+/* 설치한 앱은 끄지 않고 다시 여는 일이 많다. 켤 때와 다시 볼 때 새 버전이 있으면 스스로 새로 연다. 글을 쓰는 중에는 안 한다 */
+(function () {
+  var last = 0, k = 'dreamshop-tv';
+  function chk() {
+    if (document.visibilityState !== 'visible' || Date.now() - last < 15000) return; last = Date.now();
+    fetch(location.pathname, { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (h) {
+      var m = h.match(/var TV = '(\d+)'/), a = document.activeElement, was = ''; if (!m || +m[1] <= +TV || (a && /^(INPUT|TEXTAREA)$/.test(a.tagName))) return;
+      try { was = sessionStorage.getItem(k); sessionStorage.setItem(k, m[1]); } catch (e) { return; }
+      if (was !== m[1]) location.reload();
+    }).catch(function () {});
+  }
+  document.addEventListener('visibilitychange', chk); addEventListener('pageshow', function () { setTimeout(chk, 1500); });
+})();
 function twinCss() { return ['twin/style.css', 'doll/rack.css', 'twin/fun.css', 'twin/pages.css', 'twin/calm.css'].map(function (f) { return '<link rel="stylesheet" href="' + f + '?v=' + TV + '">'; }).join(''); }
 function twinJs() { return ['doll/doll.js', 'doll/rack.js', 'twin/fun.js', 'twin/pages.js', 'twin/app.js'].map(function (f) { return '<script src="' + f + '?v=' + TV + '"><\/script>'; }).join(''); }
 if (SHOP === 'shop-kr') {

@@ -6,11 +6,11 @@
   var HOOK = '<svg class="hk" viewBox="0 0 20 34" aria-hidden="true"><path d="M10 34V21c0-4 6-5 6-11a6 6 0 0 0-12 0" fill="none" stroke="#2B1020" stroke-width="2.4" stroke-linecap="round"/></svg>';
   var BARE = '<svg class="bare" viewBox="0 0 120 50" aria-hidden="true"><path d="M60 4 Q62 12 74 16 L112 38 Q116 46 106 46 L14 46 Q4 46 8 38 L46 16 Q58 12 60 4Z" fill="none" stroke="#C08A4E" stroke-width="7" stroke-linejoin="round"/></svg>';
   function html(items, cur, o) {
-    if (!items.every(function (p) { return Z[p.code] && H[p.code]; })) return '';
+    if (!items.length) return '';   /* 배경 딴 그림이 아직 없는 새 옷은 상품 사진을 그대로 건다. 한 벌 때문에 행거 전체가 사라지면 안 된다 */
     return '<div class="' + (o.cls || '') + ' rack"><div class="rail">' + items.map(function (p) {
-      var z = Z[p.code], h = H[p.code], ph = Math.round(h[1] * 2.05), pw = Math.round(ph * z[2] / z[3]);
+      var ok = Z[p.code] && H[p.code], z = ok ? Z[p.code] : [0, 0, 3, 4], h = ok ? H[p.code] : [.5, Math.max(56, Math.min(92, (p.mLenCm || 66) * 1.1))], ph = Math.round(h[1] * 2.05), pw = Math.round(ph * z[2] / z[3]);
       return '<button type="button" class="hang hg' + (p === cur ? ' on' : '') + '" ' + o.data + '="' + esc(p.code) + '" aria-pressed="' + (p === cur) + '" aria-label="' + esc(p.code + ' ' + p.brand + ' ' + o.name(p)) + '" style="width:' + pw + 'px;--cx:' + h[0] * 100 + '%">' + HOOK + BARE
-        + '<img src="' + root + 'pop/cut/' + encodeURIComponent(p.code) + '.webp" alt="" width="' + pw + '" height="' + ph + '" loading="lazy"><b>' + o.price(p) + '</b></button>';
+        + '<img src="' + (ok ? root + 'pop/cut/' + encodeURIComponent(p.code) + '.webp' : esc(p.img)) + '" alt="" width="' + pw + '" height="' + ph + '" loading="lazy"><b>' + o.price(p) + '</b></button>';
     }).join('') + '</div></div>';
   }
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;

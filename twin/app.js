@@ -1604,7 +1604,7 @@
     loadState();
     document.documentElement.lang = lang;
     Promise.all([
-      fetch(ROOT + 'data/products.json?v=13').then(function (r) { return r.json(); }),
+      fetch(ROOT + 'data/products.json?t=' + Math.floor(Date.now() / 300000)).then(function (r) { return r.json(); }),
       fetch(ROOT + 'data/sold.json?t=' + Date.now(), { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : []; })
         .catch(function () { return []; }),
@@ -1617,7 +1617,8 @@
     ]).then(function (res) {
       krFit = res[5] || {};
       data = res[0];
-      PRODUCTS = data.products.slice().sort(function (a, b) { return a.order - b.order; });
+      /* thOnly = 태국샵에만 파는 옷 */
+      PRODUCTS = data.products.filter(function (p) { return !(KR && p.thOnly); }).sort(function (a, b) { return a.order - b.order; });
       PRODUCTS.forEach(function (p) {
         BY_CODE[p.code] = p;
         p.img = ROOT + p.img;
