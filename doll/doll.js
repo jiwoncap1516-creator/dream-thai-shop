@@ -28,18 +28,19 @@
   /* 사진 모델 : 머리 · 다리만 사진에서 따고 옷은 실제 cm 로 입힌다.
      k 사진 1cm 칸 수 · o 어깨 가운데 · c 목(머리를 키우는 중심) · z 머리 크기 · y 옷깃 높이 · h 머리 자리 · l 다리 자리 */
   var M = {
+    /* 긴 옷을 입어도 치마가 보이게 옷 속 몸통을 10cm 늘려 두었다 */
     /* 한국 메인 모델. 지원님이 고른 정면 사진(female_model_kr_pleated_exact_0102) */
-    w: { f: 'kw', k: 6.69, o: [379, 397], h: [262, 168, 207, 349], l: [261, 344, 234, 920], b: 1, v: [229, 344, 297, 920] },
+    w: { f: 'kw', k: 6.69, o: [379, 397], h: [262, 168, 207, 349], l: [261, 344, 234, 986], b: 1, v: [229, 344, 297, 920] },
     /* 얼굴은 지원님이 정한 원본(MASTER_FEMALE_REAL_ORIG_FRAME) 그대로. 다른 얼굴로 바꾸지 않는다 */
     w0: { f: 'main', k: 5.7, o: [400, 262], hk: 8.57, ho: [596, 635], h: HB, l: [LB[0], LB[1] - 16, LB[2], LB[3]] },
     /* 남자 : 피클이 만든 정면 전신(2027-01-02). b = 흰 티 몸통까지 있어 속옷을 따로 안 그린다 · v = 팔까지(조끼용) */
     m: { f: 'man', k: 5.78, o: [432, 288], h: [375, 70, 115, 187], l: [321, 239, 223, 860], b: 1, v: [271, 235, 323, 864] }
   };
   function photo(p, m, lb, room) {
-    function im(n, b, e, hd) { var k = hd && m.hk || m.k, o = hd && m.ho || m.o; return '<image href="' + R + 'doll/' + n + '.webp" x="' + (b[0] - e - o[0]) / k + '" y="' + (b[1] - e - o[1]) / k + '" width="' + (b[2] + 2 * e) / k + '" height="' + (b[3] + 2 * e) / k + '"/>'; }
+    function im(n, b, e, hd) { var k = hd && m.hk || m.k, o = hd && m.ho || m.o; return '<image href="' + R + 'doll/' + n + '.webp?v=3" x="' + (b[0] - e - o[0]) / k + '" y="' + (b[1] - e - o[1]) / k + '" width="' + (b[2] + 2 * e) / k + '" height="' + (b[3] + 2 * e) / k + '"/>'; }
     var T = -9.5, G = 1.09;
     /* 흰 테두리를 모두 먼저 깔고 사람 · 옷을 올린다 → 조각이 아니라 한 사람으로 보인다 */
-    if (room) return '<svg class="doll real" viewBox="-62 -47 124 127" preserveAspectRatio="xMidYMin slice" role="img" aria-label="' + esc(lb) + '">' + (m.b ? F[p.code][6] ? im(m.f + '-full', m.v, 0) : im(m.f + '-legs', m.l, 0) : under(p) + im(m.f + '-legs', m.l, 0)) + cloth(p, T, G) + im(m.f + '-head', m.h, 0, 1) + '</svg>';
+    if (room) return '<svg class="doll real" viewBox="-74 -55 148 151" preserveAspectRatio="xMidYMin slice" role="img" aria-label="' + esc(lb) + '">' + (m.b ? F[p.code][6] ? im(m.f + '-full', m.v, 0) : im(m.f + '-legs', m.l, 0) : under(p) + im(m.f + '-legs', m.l, 0)) + cloth(p, T, G) + im(m.f + '-head', m.h, 0, 1) + '</svg>';
     return '<svg class="doll" viewBox="-56 -41 112 138" preserveAspectRatio="xMidYMin slice" role="img" aria-label="' + esc(lb) + '">' + im(m.f + '-legs-o', m.l, 11) + im(m.f + '-head-o', m.h, 11, 1) + edge(p, T, G) + under(p) + im(m.f + '-legs', m.l, 0) + cloth(p, T, G) + im(m.f + '-head', m.h, 0, 1) + '</svg>';
   }
   /* 속에 입은 검은 옷 : 짧은 옷 아래 · 조끼 팔 */
