@@ -1411,8 +1411,11 @@
   function bgPop() {
     if (bgState() !== 0) return;
     if (bgModal()) { bgArm(); return; }
+    if ((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true) {   /* 설치한 앱은 뒤로 가기로 꺼지지 않는다 */
+      showToast(lang === 'th' ? 'กดปุ่มโฮมเพื่อออกจากแอป' : lang === 'en' ? 'Use the home button to leave' : '앱을 닫으려면 홈 버튼을 눌러 주세요'); bgArm(); return;
+    }
     showToast(lang === 'th' ? 'กดย้อนกลับอีกครั้งเพื่อออก' : lang === 'en' ? 'Press back again to leave' : '한 번 더 누르면 샵이 닫혀요');
-    clearTimeout(BG.t); BG.t = setTimeout(bgArm, 2500);
+    clearTimeout(BG.t); BG.t = setTimeout(bgArm, 1800);
   }
   /* 창이 떠 있을 때의 뒤로 가기는 그 창만 닫는다 */
   function bgModal() {

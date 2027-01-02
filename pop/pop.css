@@ -1,0 +1,80 @@
+@font-face{font-family:Pre;src:url(../shop-kr/fonts/PretendardVariable.woff2);font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:110px}
+body{font:500 16px/1.5 Pre,system-ui,sans-serif;color:#141414;overflow-x:clip;word-break:keep-all}
+button,input{font:inherit;color:inherit;border:0;background:none;border-radius:0}button{cursor:pointer;padding:0;text-align:inherit}
+img{display:block;max-width:100%;height:auto}:focus-visible{outline:3px solid #141414;outline-offset:3px}
+#sw{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:repeat(3,1fr);background:#141414;color:#fff}
+#sw button{min-height:46px;text-align:center;font-weight:700;font-size:15px;opacity:.62}#sw button.on{opacity:1;background:var(--sw);color:var(--swi)}
+.it strong .won,.won{display:inline;font:inherit;font-size:.5em;margin-left:.06em}
+
+/* ── 1 톡방 ── */
+.d1{--y:#ffe21f;background:var(--y);min-height:100vh;padding-bottom:190px}
+.d1 h1{font:400 clamp(58px,19vw,150px)/.92 'Bagel Fat One',Pre;padding:26px 18px 4px;letter-spacing:-.03em;max-width:1100px;margin:auto}
+.d1 .log{max-width:1100px;margin:auto;padding:14px 0 0;display:grid;gap:14px}
+.d1 .me,.d1 .you{width:fit-content;max-width:min(78%,460px);padding:12px 17px;font-weight:700;font-size:17px;line-height:1.35}
+.d1 .you{background:#fff;border-radius:22px 22px 22px 5px;margin-left:16px}
+.d1 .me{background:#141414;color:var(--y);border-radius:22px 22px 5px 22px;margin:12px 16px 0 auto}
+.d1 .row{display:flex;gap:12px;overflow-x:auto;padding:54px 16px 6px;scrollbar-width:none;scroll-snap-type:x proximity}.d1 .row::-webkit-scrollbar{display:none}
+.d1 .it{flex:0 0 172px;border-radius:26px;background:var(--c);color:var(--k);padding:132px 15px 15px;position:relative;scroll-snap-align:center;display:block}
+.d1 .it img{position:absolute;left:50%;top:-48px;height:170px;width:150px;object-fit:contain;transform:translateX(-50%) rotate(var(--r));filter:drop-shadow(0 7px 0 rgba(0,0,0,.16))}
+.d1 .it b{display:block;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.d1 .it>span{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d1 .it strong{display:block;font:400 30px/1.1 'Bagel Fat One',Pre;margin-top:7px;white-space:nowrap}
+.d1 .more{align-self:center;flex:0 0 104px;height:104px;border-radius:50%;background:#141414;color:#fff;text-align:center;font-weight:800;line-height:1.25}
+.d1 .dots{display:flex;gap:6px;padding:17px}.d1 .dots i{width:9px;height:9px;border-radius:50%;background:#141414;animation:b .8s infinite alternate}.d1 .dots i:nth-child(2){animation-delay:.2s}.d1 .dots i:nth-child(3){animation-delay:.4s}@keyframes b{to{transform:translateY(-6px)}}
+.d1 .ask{position:fixed;left:0;right:0;bottom:0;background:#fff;padding:12px 0 calc(12px + env(safe-area-inset-bottom));z-index:10;border-radius:26px 26px 0 0}
+.d1 .ask>*{max-width:1100px;margin:auto}
+.d1 .chips{display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}.d1 .chips::-webkit-scrollbar{display:none}
+.d1 .chips button{flex:none;min-height:44px;padding:0 17px;border-radius:22px;background:var(--y);font-weight:800;font-size:15px}
+.d1 form{display:flex;gap:8px;padding:0 16px}.d1 form input{flex:1;min-height:50px;border-radius:25px;background:#f1f1ef;padding:0 19px;font-size:16px;font-weight:600}.d1 form button{width:74px;border-radius:25px;background:#141414;color:#fff;font-weight:800;text-align:center}
+
+/* ── 2 전단지 ── */
+.d2{--rd:#f3200f;--ye:#ffe600;--bl:#0b2fe0;background:var(--ye);padding-bottom:60px}
+.d2 header{background:var(--rd);color:var(--ye);padding:20px 16px 14px;position:relative;text-align:center;overflow:hidden}
+.d2 .zig{height:22px;margin-top:-1px;background:linear-gradient(135deg,var(--zc) 50%,transparent 50%) 0 0/22px 22px,linear-gradient(225deg,var(--zc) 50%,transparent 50%) 0 0/22px 22px}
+.d2 h1{font:400 clamp(62px,21.5vw,190px)/.9 'Black Han Sans',Pre;letter-spacing:-.045em;color:#fff;text-shadow:3px 3px 0 #8f0c00}
+.d2 header p{font-weight:800;font-size:17px;display:flex;justify-content:space-between;max-width:900px;margin:0 auto 8px}
+.d2 .wrap{max-width:1180px;margin:auto;padding:0 12px}
+.d2 .hero{overflow:hidden;display:grid;grid-template-columns:1fr;position:relative;margin:-6px auto 0;max-width:900px;min-height:340px;width:100%}
+.d2 .hero>img{position:absolute;left:0;bottom:10px;height:315px;width:62%;object-fit:contain;filter:drop-shadow(0 12px 0 rgba(0,0,0,.14));transform:rotate(-5deg)}
+.d2 .burst{position:absolute;right:0;top:14px;width:clamp(205px,56vw,330px);aspect-ratio:1;display:grid;place-content:center;text-align:center;color:#fff;transform:rotate(7deg)}
+.d2 .burst svg{position:absolute;inset:0;width:100%;height:100%;z-index:0}.d2 .burst>*:not(svg){position:relative}
+.d2 .burst em{font:800 16px/1.2 Pre;font-style:normal;color:var(--ye)}.d2 .burst strong{font:400 clamp(50px,14vw,84px)/.95 'Black Han Sans',Pre;letter-spacing:-.05em;white-space:nowrap}
+.d2 .burst small{font-size:14px;font-weight:700}
+.d2 .tabs{position:sticky;top:46px;z-index:9;background:#141414;display:flex;overflow-x:auto;scrollbar-width:none}.d2 .tabs::-webkit-scrollbar{display:none}
+.d2 .tabs a{flex:1 0 auto;padding:0 15px;min-height:52px;display:grid;place-content:center;color:#fff;text-decoration:none;font:400 19px/1 'Black Han Sans',Pre}.d2 .tabs a:hover{background:var(--rd)}
+.d2 h2{font:400 clamp(44px,14vw,104px)/1 'Black Han Sans',Pre;letter-spacing:-.045em;color:var(--hc);padding:34px 0 12px;display:flex;align-items:baseline;justify-content:space-between}.d2 h2 small{font:800 17px Pre;letter-spacing:0;color:#141414}
+.d2 .grid{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-flow:dense;border:3px solid #141414;background:#141414;gap:3px}
+.d2 .it{background:#fff;position:relative;padding:11px 11px 12px;display:flex;flex-direction:column;overflow:hidden;text-align:left}
+.d2 .it img{height:172px;width:100%;object-fit:contain;margin-bottom:6px}
+.d2 .it b{font-size:15px;font-weight:800;line-height:1.25}.d2 .it>span{font-size:13.5px;font-weight:600;line-height:1.35}
+.d2 .it strong{font:400 42px/1 'Black Han Sans',Pre;color:var(--rd);letter-spacing:-.045em;margin-top:auto;padding-top:6px;white-space:nowrap}
+.d2 .big{grid-column:span 2;background:var(--bc);color:#fff;display:grid;grid-template-columns:1fr 1.08fr;align-items:end;column-gap:10px;min-height:236px}.d2 .big img{grid-row:1/5;height:226px;margin:0;align-self:center}.d2 .big strong{color:var(--ye);font-size:clamp(40px,11.6vw,62px);padding:6px 0 2px;margin:0}.d2 .big b{font-size:18px;align-self:end}.d2 .big>span{font-size:15px}
+@media(min-width:760px){.d2 .grid{grid-template-columns:repeat(4,1fr)}.d2 .it img{height:220px}.d2 .hero{min-height:440px}.d2 .hero>img{height:420px}}
+
+/* ── 3 스티커 ── */
+.d3 section{padding:0 0 46px;background:var(--g);color:var(--i);position:relative;overflow:hidden}
+.d3 .pile{position:relative;margin-top:6px!important;height:min(122vw,640px);max-width:900px;margin:auto}
+.d3 .pile button{position:absolute;left:var(--x);top:var(--t);width:var(--w);transform:translate(-50%,-50%) rotate(var(--r));filter:drop-shadow(0 5px 4px rgba(0,0,30,.28));transition:transform .18s}
+.d3 h1{font:400 clamp(66px,23vw,200px)/.86 'Gasoek One',Pre;letter-spacing:-.045em;padding:22px 14px 0;max-width:1180px;margin:auto}
+.d3 .sub{max-width:1180px;margin:auto;padding:10px 18px 0;font-weight:700;font-size:17px}
+.d3 h2{font:400 clamp(58px,19vw,170px)/.9 'Gasoek One',Pre;letter-spacing:-.05em;padding:34px 12px 6px;max-width:1180px;margin:auto;white-space:nowrap}
+.d3 .stk{max-width:1180px;margin:auto;padding:4px 10px 0;display:grid;grid-template-columns:repeat(2,1fr);gap:20px 6px;align-items:end}
+.d3 .it{display:block;position:relative;text-align:center;transition:transform .18s;transform:rotate(var(--r))}
+.d3 .it img{margin:auto;height:200px;width:100%;object-fit:contain;filter:drop-shadow(0 4px 3px rgba(0,0,30,.26))}
+.d3 .it strong{position:absolute;right:2%;bottom:30px;background:#fff;color:#141414;border-radius:30px;padding:7px 13px 6px;font:400 21px/1 'Gasoek One',Pre;letter-spacing:-.02em;transform:rotate(calc(var(--r)*-2 - 4deg));box-shadow:0 3px 4px rgba(0,0,30,.25)}
+.d3 .it b{display:block;font-size:14px;font-weight:800;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
+.d3 .it:active,.d3 .pile button:active{transform:translate(var(--tx,0),var(--ty,0)) rotate(0) scale(1.1)}
+.d3 .pile button{--tx:-50%;--ty:-50%}
+.d3 .all{display:block;margin:26px auto 0;min-height:54px;padding:0 30px;border-radius:27px;background:var(--i);color:var(--g);font-weight:800;font-size:17px}
+@media(min-width:760px){.d3 .stk{grid-template-columns:repeat(4,1fr)}.d3 .it img{height:250px}}
+@media(hover:hover){.d3 .it:hover,.d3 .pile button:hover{transform:translate(var(--tx,0),var(--ty,0)) rotate(0) scale(1.07);z-index:5}.d1 .it:hover img{transform:translateX(-50%) rotate(0) scale(1.08)}.d2 .it:hover img{transform:scale(1.06)}}
+
+/* ── 옷 자세히 (공통) ── */
+#sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}#sheet[hidden]{display:none}
+.sh{width:100%;max-width:560px;max-height:92vh;overflow:auto;background:var(--sb);color:var(--si);border-radius:26px 26px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+.sh .ph{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:4px;scrollbar-width:none}.sh .ph img{flex:0 0 86%;height:min(42vh,400px);object-fit:cover;scroll-snap-align:start;background:#ddd}
+.sh .in{padding:16px 18px 0}.sh h3{font:400 clamp(25px,7.2vw,34px)/1.1 var(--sf),Pre;letter-spacing:-.02em}.sh .pr{font:400 clamp(46px,14vw,64px)/1 var(--sf),Pre;letter-spacing:-.04em;margin:8px 0 12px}
+.sh dl{display:grid;grid-template-columns:5.5em 1fr;gap:5px 0;font-weight:600}.sh dt{opacity:.66}.sh .bt{display:grid;grid-template-columns:1fr 104px;gap:8px;margin-top:14px;position:sticky;bottom:0;background:var(--sb);padding:8px 0 4px}
+.sh .bt>*{min-height:56px;border-radius:28px;display:grid;place-content:center;text-align:center;font-weight:800;font-size:17px;text-decoration:none}.sh .go{background:var(--si);color:var(--sb)}.sh .no{box-shadow:inset 0 0 0 2.5px currentColor}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
