@@ -31,16 +31,20 @@
     w: { f: 'main', k: 5.7, o: [400, 262], h: HB, l: [LB[0], LB[1] - 16, LB[2], LB[3]] }
     /* 남자 : 얼굴이 나온 정면 사진이 오면 여기에 한 줄 더한다 (work/pop/model.py 로 머리 · 다리를 딴다) */
   };
-  function photo(p, m, lb) {
+  function photo(p, m, lb, room) {
     function im(n, b, e) { return '<image href="' + R + 'doll/' + n + '.webp" x="' + (b[0] - e - m.o[0]) / m.k + '" y="' + (b[1] - e - m.o[1]) / m.k + '" width="' + (b[2] + 2 * e) / m.k + '" height="' + (b[3] + 2 * e) / m.k + '"/>'; }
     var T = -9.5, G = 1.09;
     /* 흰 테두리를 모두 먼저 깔고 사람 · 옷을 올린다 → 조각이 아니라 한 사람으로 보인다 */
-    return '<svg class="doll" viewBox="-56 -41 112 138" preserveAspectRatio="xMidYMin slice" role="img" aria-label="' + esc(lb) + '">' + im(m.f + '-legs-o', m.l, 11) + im(m.f + '-head-o', m.h, 11) + edge(p, T, G)
-      + (F[p.code][6] ? '<path d="M-6 -6 Q-17 -3 -18 9 L-20 48 Q-18 51 -15 48 L-13 18 L13 18 L15 48 Q18 51 20 48 L18 9 Q17 -3 6 -6Z" fill="#23202A" stroke="#fff" stroke-width="3" paint-order="stroke"/>' : '')
-      + '<path d="M-6 -7 Q-13 -3 -14 6 L-13 34 L-14 56 L15 56 L13 34 L14 6 Q13 -3 6 -7Z" fill="#23202A"/>' + im(m.f + '-legs', m.l, 0) + cloth(p, T, G) + im(m.f + '-head', m.h, 0) + '</svg>';
+    if (room) return '<svg class="doll real" viewBox="-62 -47 124 127" preserveAspectRatio="xMidYMin slice" role="img" aria-label="' + esc(lb) + '">' + under(p) + im(m.f + '-legs', m.l, 0) + cloth(p, T, G) + im(m.f + '-head', m.h, 0) + '</svg>';
+    return '<svg class="doll" viewBox="-56 -41 112 138" preserveAspectRatio="xMidYMin slice" role="img" aria-label="' + esc(lb) + '">' + im(m.f + '-legs-o', m.l, 11) + im(m.f + '-head-o', m.h, 11) + edge(p, T, G) + under(p) + im(m.f + '-legs', m.l, 0) + cloth(p, T, G) + im(m.f + '-head', m.h, 0) + '</svg>';
   }
-  function doll(p, w, lb) {
-    who = w; if (M[w]) return photo(p, M[w], lb);
+  /* 속에 입은 검은 옷 : 짧은 옷 아래 · 조끼 팔 */
+  function under(p) {
+    return (F[p.code][6] ? '<path d="M-6 -6 Q-17 -3 -18 9 L-20 48 Q-18 51 -15 48 L-13 18 L13 18 L15 48 Q18 51 20 48 L18 9 Q17 -3 6 -6Z" fill="#23202A" stroke="#fff" stroke-width="3" paint-order="stroke"/>' : '')
+      + '<path d="M-6 -7 Q-13 -3 -14 6 L-13 34 L-14 56 L15 56 L13 34 L14 6 Q13 -3 6 -7Z" fill="#23202A"/>';
+  }
+  function doll(p, w, lb, room) {
+    who = w; if (M[w]) return photo(p, M[w], lb, room);
     var q = Q[who], L = q.leg;
     return '<svg class="doll" viewBox="-72 -56 144 ' + (L + 68) + '" role="img" aria-label="' + esc(lb) + '"><path d="M-46 ' + (L + 9) + ' Q0 ' + (L - 9) + ' 46 ' + (L + 9) + 'Z" fill="#fff"/>'
       + '<g stroke="#fff" stroke-width="5" stroke-linejoin="round"><path transform="translate(0 -5) scale(.8) translate(0 5)" d="' + BACK[who] + '" fill="#fff"/><path d="' + pathBody(q) + '" fill="#fff"/></g><path transform="translate(0 -5) scale(.8) translate(0 5)" d="' + BACK[who] + '" fill="' + HR + '"/><path d="' + pathBody(q) + '" fill="' + SK + '"/>' + base(q) + edge(p, -5, 1) + cloth(p, -5, 1) + '<g transform="translate(0 -5) scale(.8) translate(0 5)">' + face(who) + FRONT[who] + '</g></svg>';

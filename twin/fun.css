@@ -1,6 +1,6 @@
 /* 아무거나 입혀 보기 */
 .rand{position:absolute;z-index:2;right:12px;top:36px;min-height:48px;padding:0 17px;border-radius:25px;background:var(--gold);color:var(--ink);font-size:15px;font-weight:700}
-.rand:active{transform:scale(.95)}.room-i.spin{transition:none}
+.rand:active{transform:scale(.95)}#room .spin{position:absolute;inset:0;overflow:hidden}#room .spin .room-i{transition:none}#room .spin .cloth{animation:none}
 .room.flash:after{content:"";position:absolute;inset:0;background:#fff;animation:fl .42s ease-out both}@keyframes fl{from{opacity:.9}to{opacity:0}}
 /* 둘 중에 고르기 */
 .vs{margin:30px 0 0;padding:24px var(--g) 22px;background:var(--gold);text-align:center}.vs h2{font:400 25px/1.5 var(--serif)}.vs-s{font-size:15px;margin:2px 0 14px}
@@ -18,5 +18,12 @@
 .kinds{display:flex;gap:7px;overflow-x:auto;padding:4px var(--g) 12px;scrollbar-width:none}.kinds::-webkit-scrollbar{display:none}
 .kinds button{flex:none;min-height:44px;padding:0 15px;border-radius:22px;background:var(--mist);font-weight:700;font-size:15px}.kinds button[aria-pressed=true]{background:var(--pink);color:#fff}
 /* 입은 사진이 없는 옷은 종이인형이 입는다 */
-.room-i.dl{width:100%;height:100%;margin:0;background:#F78FB3}.room.man .room-i.dl{width:100%;margin:0}.room-i.dl .doll{position:absolute;left:0;top:5%;width:100%;height:95%;display:block}
+.room-i.dl{width:100%;height:100%;margin:0;background:#8d7553 url(../doll/room.jpg) center/cover}.room.man .room-i.dl{width:100%;margin:0}.room-i.dl .doll{position:absolute;left:0;top:5%;width:100%;height:95%;display:block}
 @media(min-width:760px){.picks{grid-template-rows:auto auto 1fr auto auto}.kinds{grid-column:2;order:3;flex-wrap:wrap;padding:18px 0 0;align-content:start}.picks-scroll.rack{grid-column:1/-1;order:4;margin:22px calc(var(--g)*-1) 0 0;overflow-x:auto}.rack .rail{flex-wrap:nowrap;width:max-content;padding:18px 26px 20px}}
+.room-i.dl .doll{top:0;height:100%}.room-i.dl .doll:not(.real){top:5%;height:95%}.room-i.dl .real{filter:drop-shadow(0 5px 12px rgba(35,18,6,.5))}
+/* 세 화면 단추 : 첫 화면에서는 간판은 올라가고 단추 줄과 차양만 위에 남는다 */
+.home>.hd{position:relative}.home>.hd::after{content:none}
+.pgs{position:sticky;top:0;z-index:9;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:2px 10px 9px;background:var(--pink);margin-bottom:0}
+.pgs::after{content:'';position:absolute;left:0;right:0;top:calc(100% - 1px);height:25px;pointer-events:none;background:radial-gradient(circle 12px at 12px 12px,var(--pink) 97%,transparent) 0 0/48px 25px repeat-x,radial-gradient(circle 12px at 36px 12px,#fff 97%,transparent) 0 0/48px 25px repeat-x,repeating-linear-gradient(90deg,var(--pink) 0 24px,#fff 24px 48px) 0 0/100% 13px no-repeat}
+.pgs button{min-height:44px;border-radius:22px;color:#fff;font-size:16px;font-weight:700;white-space:nowrap}.pgs button[aria-current]{background:var(--gold);color:var(--ink)}
+@media(max-width:350px){.pgs button{font-size:14.5px}}

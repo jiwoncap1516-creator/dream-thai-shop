@@ -3,10 +3,13 @@
   'use strict';
 
   /* 사진·상품 자료는 기존 미니샵 것을 그대로 쓴다 */
-  var ROOT = /\/renewal-th\//.test(location.pathname) ? '../' : '';
+  /* 쌍둥이 샵 : 한국샵과 태국샵이 이 파일 하나를 같이 쓴다.
+     한국샵(mode=kr) = 한국어 · 원 · 카카오뱅크 · 카톡 주문 · 한국 메인 모델(C069)
+     태국샵          = ไทย·한국어·EN · 바트 · 메신저 주문 · 채널 주인 사진 */
+  var ROOT = /\/renewal(-th)?\//.test(location.pathname) ? '../' : '';
 
   /* 한국샵 전용 모델 사진(img/model/품번.jpg + list.json). 태국샵은 채널 주인 사진을 그대로 쓴다 */
-  var MODEL_DIR = ((document.currentScript && document.currentScript.src) || '').replace(/app\.js.*$/, '') + 'img/model/';
+  var MODEL_DIR = ROOT + 'shop-kr/img/model/';
 
   var MME = 'https://m.me/61558480571860';
   var FBPAGE = 'https://www.facebook.com/profile.php?id=61558480571860';
@@ -14,7 +17,7 @@
   /* v14: 한국 전용 모드(?lang=ko&mode=kr) 주문 → 드림스튜디오빈티지 카카오톡 채널 1:1 채팅 */
   var KAKAO_CHAT = 'http://pf.kakao.com/_xjJxeCn/chat';
   var LANG_KEY = /\/renewal-th\//.test(location.pathname) ? 'dts_lang_renewal_th' : 'dts_lang_v1';
-  var CART_KEY = /\/renewal-th\//.test(location.pathname) ? 'dts_cart_renewal_th' : 'dts_cart_v1';
+  var CART_KEY = /\/renewal-th\//.test(location.pathname) ? 'dts_cart_renewal_th' : /\/renewal\//.test(location.pathname) ? 'dts_cart_renewal' : 'dts_cart_v1';
 
   var T = {
     th: {
@@ -135,7 +138,7 @@
   var TKR = (function () {
     var o = {};
     Object.keys(T.ko).forEach(function (k) { o[k] = T.ko[k]; });
-    o.orderHeader = '드림스튜디오빈티지 카카오톡 주문';
+    o.orderHeader = '드림스튜디오빈티지 카카오톡 주문'; o.orderGo = '카톡 주문';
     o.steps = ['장바구니 확인', '메시지 복사', '카카오톡 1:1 전송'];
     o.chatnote = '메시지를 보내면 매장에서 카카오톡으로 재고·배송을 확인해 드립니다';
     o.ctaKakao = '주문 복사하고 카톡으로 보내기';
@@ -204,8 +207,7 @@
   (function () {
     try {
       var s = new URLSearchParams(location.search);
-      /* 이 디자인은 태국 미니샵 전용이다. 한국 미니샵은 renewal/ 에서 따로 간다 */
-      KR = false;
+      KR = s.get('mode') === 'kr' || /\/renewal\//.test(location.pathname);
       var l = s.get('lang');
       if (l === 'th' || l === 'ko' || l === 'en') urlLang = l;
     } catch (e) {}
@@ -371,7 +373,10 @@
     if (!window.ShopFun || !dollOn()) return ''; var k = kind, l = lang === 'ko' ? 2 : lang === 'en' ? 3 : 1, all; kind = 'all'; all = tryItems(); kind = k; if (all.length < 12) return '';
     return '<div class="kinds" role="group">' + KINDS.filter(function (x) { return x[0] === 'all' || all.some(function (p) { return kindOf(p) === x[0]; }); }).map(function (x) { return '<button type="button" data-kind="' + x[0] + '" aria-pressed="' + (kind === x[0]) + '">' + esc(x[l]) + '</button>'; }).join('') + '</div>';
   }
-  function dollHtml(p) { return Doll.svg(p, Doll.kid(p) ? 'k' : 'w', p.brand + ' ' + pname(p)); }
+  function dollHtml(p) { return Doll.svg(p, Doll.kid(p) ? 'k' : 'w', p.brand + ' ' + pname(p), 1); }
+  function cash(p) { return KR ? '₩' + fmt(p.price) : '฿' + fmt(p.thb); }
+  /* 입은 모습 한 겹 : 사진이 있으면 사진, 없으면 매장에 선 종이인형 */
+  function layerHtml(p) { var f = ownerFit(p); return f ? '<img class="room-i on" src="' + f + '" alt="' + esc(p.code + ' ' + p.brand + ' ' + pname(p)) + '" width="823" height="1000">' : '<div class="room-i dl on">' + dollHtml(p) + '</div>'; }
   var tryCode = '', sex = 'w';   /* w 채널 주인 · m 남자 모델 */
   function tryItems() {
     var first = PICK_CODES.map(function (c) { return BY_CODE[c]; });
@@ -379,17 +384,21 @@
     if (!window.ShopFun) return a;
     a = ShopFun.daily(a, PRODUCTS);
     /* 여자 : 입은 사진이 있는 옷이 먼저, 사진이 없는 옷은 종이인형이 입는다 → 모든 옷을 입어 볼 수 있다 */
-    if (sex === 'w' && dollOn()) a = a.concat(ShopFun.daily(PRODUCTS.filter(function (p) { return !sold[p.code] && a.indexOf(p) < 0 && Doll.has(p) && Rack.has(p); }), PRODUCTS));
+    if (sex === 'w' && dollOn()) {
+      var rest = ShopFun.daily(PRODUCTS.filter(function (p) { return !sold[p.code] && a.indexOf(p) < 0 && Doll.has(p) && Rack.has(p); }), PRODUCTS);
+      a = a.concat(rest.filter(function (p) { return !Doll.kid(p); }), rest.filter(Doll.kid));   /* 아이 옷은 뒤에 */
+    }
     if (kind !== 'all' && a.some(function (p) { return kindOf(p) === kind; })) a = a.filter(function (p) { return kindOf(p) === kind; }); else kind = 'all';
     return a;
   }
   /* 다른 데서 찍은 사진(C069 · C025 · B015)은 자리가 안 맞아 여기서만 뺀다. 상세에는 그대로 나온다 */
   function fitOf(p, x) {
+    if (KR) return x === 'm' ? p.men || '' : '';   /* 한국샵 여자는 모든 옷을 한국 메인 모델이 입는다 */
     var f = /^(C069|C025|B015)$/.test(p.code) ? null : p.gallery.filter(function (g) { return g.kind === 'fit' && /fit_m\//.test(g.src) === (x === 'm'); })[0];
     return f ? f.src : '';
   }
   function ownerFit(p) { return fitOf(p, sex); }
-  function hasSex(x) { return PRODUCTS.some(function (p) { return !sold[p.code] && fitOf(p, x); }); }
+  function hasSex(x) { if (x === 'w' && dollOn()) return true; return PRODUCTS.some(function (p) { return !sold[p.code] && fitOf(p, x); }); }
   function sexHtml() {
     if (!hasSex('w') || !hasSex('m')) return '';
     return '<div class="sex" role="group" aria-label="' + esc(L().sexLabel) + '">' + [['w', L().sexW], ['m', L().sexM]].map(function (x) {
@@ -417,10 +426,10 @@
     var cur = items.filter(function (p) { return p.code === tryCode; })[0] || items[0];
     tryCode = cur.code;
     return '<section class="picks" aria-label="' + esc(L().tryHead) + '">' +
-      '<div class="room' + (sex === 'm' ? ' man' : '') + '" id="room">' + (ownerFit(cur) ? '<img class="room-i on" src="' + ownerFit(cur) + '" alt="' + esc(cur.code + ' ' + cur.brand + ' ' + pname(cur)) + '" width="823" height="1000">' : '<div class="room-i dl on">' + dollHtml(cur) + '</div>') + '</div>' + sexHtml() + (window.ShopFun && items.length > 3 ? ShopFun.randHtml(lang) : '') +
+      '<div class="room' + (sex === 'm' ? ' man' : '') + '" id="room">' + layerHtml(cur) + '</div>' + sexHtml() + (window.ShopFun && items.length > 3 ? ShopFun.randHtml(lang) : '') +
       '<div class="tag" id="tag" aria-live="polite">' + tagHtml(cur) + '</div>' +
       '<h1>' + esc(L().tryHead) + '</h1>' +
-      kindsHtml() + (window.Rack && Rack.html(items, cur, { data: 'data-try', cls: 'picks-scroll', name: pname, price: function (p) { return '฿' + fmt(p.thb); } }) || '<div class="picks-scroll"><div class="rail">' + items.map(function (p) {
+      kindsHtml() + (window.Rack && Rack.html(items, cur, { data: 'data-try', cls: 'picks-scroll', name: pname, price: cash }) || '<div class="picks-scroll"><div class="rail">' + items.map(function (p) {
         return '<button type="button" class="hang' + (p === cur ? ' on' : '') + '" data-try="' + p.code + '" aria-pressed="' + (p === cur) + '" aria-label="' + esc(p.code + ' ' + p.brand + ' ' + pname(p)) + '"><img src="' + p.img + '" alt="" loading="lazy" width="825" height="1100"></button>';
       }).join('') + '</div></div>') + '</section>';
   }
@@ -448,7 +457,12 @@
     if (fs) im.src = fs; else im.onload();
   }
   /* 재미 기능(fun.js)에 넘겨 주는 것 */
-  function funCtx() { return { lang: lang, list: PRODUCTS, by: BY_CODE, sold: sold, esc: esc, name: pname, price: priceHtml, open: openDetail }; }
+  function funCtx() { return { lang: lang, list: PRODUCTS, by: BY_CODE, sold: sold, esc: esc, name: pname, price: priceHtml, cash: cash, open: openDetail, kr: KR, root: ROOT, kind: kindOf }; }
+  /* 1 입어 보기 · 2 톡으로 찾기 · 3 오늘의 전단. 사장모드에서는 품절 · 가격을 고치기 쉬운 1번만 쓴다 */
+  var page = 1; try { page = +localStorage.getItem('dts_page' + (KR ? '_kr' : '')) || 1; } catch (e) {} if (page < 1 || page > 3) page = 1;
+  function pageNow() { return adminMode || !window.Pages ? 1 : page; }
+  function pageCtx() { var x = funCtx(); x.list = PRODUCTS.filter(function (p) { return !sold[p.code]; }); return x; }
+  function tabsHtml() { if (!window.Pages || adminMode) return ''; return '<nav class="pgs">' + Pages.tabs(pageCtx()).map(function (t, i) { return '<button type="button" data-page="' + (i + 1) + '"' + (i + 1 === page ? ' aria-current="page"' : '') + '>' + esc(t) + '</button>'; }).join('') + '</nav>'; }
   function wearStep(d) {
     if (window.ShopFun && ShopFun.busy()) return;
     var it = tryItems(), i = it.map(function (p) { return p.code; }).indexOf(tryCode);
@@ -540,7 +554,16 @@
   }
   function updateHomeGrid() {
     var grid = $('grid');
-    if (!grid) return;
+    if (!grid) {
+      if (currentView.name !== 'home' || pageNow() === 1) return;
+      if (Pages.fresh()) { renderHome(); return; }
+      Pages.refresh(pageCtx());
+      var s2 = $('scr-home'), c2 = $('cartwrap'), h2 = viewEl.querySelector('.cartbtn b');
+      if (s2) s2.classList.toggle('has-cart', cart.length > 0);
+      if (c2) { c2.innerHTML = cartBarHtml(); c2.querySelectorAll('[data-go="cart"]').forEach(function (b) { b.addEventListener('click', onGoCart); }); }
+      if (h2) h2.textContent = cart.length;
+      return;
+    }
     grid.innerHTML = cardsHtml(filteredProducts());
     /* 오늘의 픽도 품절 상태를 같이 그린다 (스크롤 위치는 유지) */
     var ps = viewEl.querySelector('.picks-scroll');
@@ -571,7 +594,7 @@
     if (window.Rack) Rack.sway(viewEl.querySelector('.picks-scroll'));
     viewEl.querySelectorAll('[data-kind]').forEach(function (b) { b.addEventListener('click', function () { var ks = viewEl.querySelector('.kinds'), x = ks ? ks.scrollLeft : 0; kind = b.dataset.kind; viewEl.querySelector('.picks').outerHTML = pickHtml(); bindHomePicks(); ks = viewEl.querySelector('.kinds'); if (ks) ks.scrollLeft = x; }); });
     var rd = $('rand');
-    if (rd) rd.addEventListener('click', function () { ShopFun.spin(tryItems().filter(ownerFit).map(function (p) { return p.code; }), tryCode, function (c) { return ownerFit(BY_CODE[c]); }, wear); });
+    if (rd) rd.addEventListener('click', function () { ShopFun.spin(tryItems().filter(function (p) { return ownerFit(p) || KR; }).map(function (p) { return p.code; }), tryCode, function (c) { return ownerFit(BY_CODE[c]) || ROOT + 'doll/wear/' + encodeURIComponent(c) + '.webp'; }, function (c) { return layerHtml(BY_CODE[c]); }, wear); });
     var room = $('room'), x0 = null, y0 = 0;
     if (room) {
       room.addEventListener('pointerdown', function (e) { x0 = e.clientX; y0 = e.clientY; });
@@ -629,13 +652,15 @@
   }
   function renderHome() {
     bindImgFallback();
+    var pg = pageNow();
     viewEl.innerHTML =
-      '<section class="screen s1' + (cart.length ? ' has-cart' : '') + (adminMode ? ' has-adm' : '') + '" id="scr-home">' +
+      '<section class="screen s1' + (adminMode ? '' : ' home') + ' pg' + pg + (cart.length ? ' has-cart' : '') + (adminMode ? ' has-adm' : '') + '" id="scr-home">' +
         '<header class="hd">' +
-          '<div class="brand"><div class="b-th">ดรีมห้องเสื้อ</div><div class="b-en">Dream Studio Vintage</div></div>' +
+          (KR ? '<div class="brand"><div class="b-th">Dream Studio</div><div class="b-en">드림스튜디오빈티지</div></div>' : '<div class="brand"><div class="b-th">ดรีมห้องเสื้อ</div><div class="b-en">Dream Studio Vintage</div></div>') +
           '<div class="hd-r">' + (KR ? '' : langToggleHtml()) + headerLockHtml() + headerCartHtml() + '</div>' +
         '</header>' +
-        adminBarHtml() +
+        adminBarHtml() + tabsHtml() +
+        (pg > 1 ? Pages.html(pageCtx(), pg) + noticeHtml('') :
         pickHtml() +
         tilesHtml() +
         (window.ShopFun && !adminMode ? ShopFun.html(funCtx()) : '') +
@@ -646,11 +671,18 @@
         '<div class="qwrap"><div class="qchips" id="qchips">' + quickHtml() + '</div></div>' +
         '<div class="chipwrap"><div class="chips" id="chips">' + chipsHtml() + '</div></div>' +
         noticeHtml('') +
-        '<div class="gridwrap"><div class="grid" id="grid">' + cardsHtml(filteredProducts()) + '</div></div>' +
+        '<div class="gridwrap"><div class="grid" id="grid">' + cardsHtml(filteredProducts()) + '</div></div>') +
+        (pg > 1 && KR ? krFooterHtml() : '') +
         '<div id="cartwrap">' + cartBarHtml() + '</div>' +
-        (KR ? krFooterHtml() : '') +
+        (KR && pg === 1 ? krFooterHtml() : '') +
       '</section>';
 
+    viewEl.querySelectorAll('[data-page]').forEach(function (b) { b.addEventListener('click', function () { page = +b.dataset.page; try { localStorage.setItem('dts_page' + (KR ? '_kr' : ''), page); } catch (e) {} renderHome(); paintNotice(); window.scrollTo(0, 0); }); });
+    if (pg > 1) {
+      Pages.bind(viewEl, pageCtx());
+      var b2 = viewEl.querySelector('.brand'); if (b2) b2.addEventListener('click', onBrandTap);
+      bindCommon(); return;
+    }
     var q = $('q');
     q.addEventListener('input', function () { query = q.value; updateHomeGrid(); });
 
@@ -689,7 +721,7 @@
       b.addEventListener('click', function () {
         var q = viewEl.querySelector('[data-quick="' + b.dataset.tile + '"]');
         if (q) q.click();
-        window.scrollTo({ top: $('all').getBoundingClientRect().top + window.scrollY - 62, behavior: 'smooth' });
+        window.scrollTo({ top: $('all').getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' });
       });
     });
     bindHomePicks();
@@ -1177,8 +1209,8 @@
   })();
   /* 태국 리뉴얼 시안(/renewal-th/)에서는 품절 처리를 연습 구역에만 쓴다. 실제 품절은 읽기만 한다.
      루트로 옮기면 TRIAL 이 저절로 꺼지고 기존 경로(shops/dream-thai-shop)를 그대로 쓴다. */
-  var TRIAL = /\/renewal-th\//.test(location.pathname);
-  if (TRIAL) FB.shop = ['shops', 'dream-thai-shop-test-renewal-th'];
+  var TRIAL = /\/renewal(-th)?\//.test(location.pathname);
+  if (TRIAL) FB.shop = ['shops', /-th\//.test(location.pathname) ? 'dream-thai-shop-test-renewal-th' : 'dream-thai-shop-test-renewal'];
   function readLiveSold() {
     if (!TRIAL) return;
     FB.fs.getDoc(FB.fs.doc(FB.db, 'shops', 'dream-thai-shop', 'config', 'sold')).then(function (snap) {
@@ -1399,7 +1431,7 @@
       var o = pr[p.code], ok = o && Number(o.krw) >= 1000 && Number(o.base) === p.krw0, k = ok ? Number(o.krw) : p.krw0, t = ok ? (Number(o.thb) || thbOf(k)) : p.thb0;
       if (p.price !== k || p.thb !== t) { p.price = k; p.thb = t; ch = true; }
     });
-    if (ch) { var y = window.scrollY, f = document.activeElement && document.activeElement.id === 'q'; if (f) updateHomeGrid(); else { renderCurrent(); window.scrollTo(0, y); } }
+    if (ch) { var y = window.scrollY, f = (document.activeElement && document.activeElement.id === 'q') || (currentView.name === 'home' && pageNow() > 1 && Pages.chatting()); if (f) updateHomeGrid(); else { renderCurrent(); window.scrollTo(0, y); } }
     else if (adminMode && currentView.name === 'home') { var b = viewEl.querySelector('[data-adm-notice]'); if (b) b.textContent = '공지' + (ntc().on ? ' 켜짐' : ''); }
     paintNotice();
   }
@@ -1549,7 +1581,8 @@
       !KR ? [] : fetch(MODEL_DIR + 'list.json?t=' + Date.now(), { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : []; })
         .catch(function () { return []; }),
-      window.ShopFun ? ShopFun.load(ROOT) : 0
+      window.ShopFun ? ShopFun.load(ROOT) : 0,
+      window.Pages ? Pages.load(ROOT) : 0
     ]).then(function (res) {
       data = res[0];
       PRODUCTS = data.products.slice().sort(function (a, b) { return a.order - b.order; });
@@ -1557,6 +1590,7 @@
         BY_CODE[p.code] = p;
         p.img = ROOT + p.img;
         p.gallery.forEach(function (g) { g.src = ROOT + g.src; });
+        p.men = (p.gallery.filter(function (g) { return g.kind === 'fit' && /fit_m\//.test(g.src); })[0] || {}).src || '';
         if (KR && Array.isArray(res[2]) && res[2].indexOf(p.code) >= 0) {
           /* 새 모델 사진이 있으면 기존 착용 사진(여·남) 대신 쓴다 */
           var at = 0;
@@ -1564,6 +1598,11 @@
           p.gallery = p.gallery.filter(function (g) { return g.kind !== 'fit'; });
           p.gallery.splice(at || 1, 0, { src: MODEL_DIR + p.code + '.jpg', kind: 'fit' });
           p.hasFit = true;
+        }
+        if (KR) {
+          /* 한국샵 상세에는 메인 모델(C069)과 화보(shop-kr/img/model)만 남긴다. 남자 사진은 입어 보기에서만 쓴다 */
+          p.gallery = p.gallery.filter(function (g) { return g.kind !== 'fit' || /\/model\/|fit\/C069/.test(g.src); });
+          p.hasFit = p.gallery.some(function (g) { return g.kind === 'fit'; });
         }
         p.descKo = p.descKo.replace(/거울솜털|거깃솜털/g, '거위솜털').replace(/거울깃털|거깃깃털/g, '거위깃털');   /* 표기 오류 바로잡기 */
         p.down = downOf(p);

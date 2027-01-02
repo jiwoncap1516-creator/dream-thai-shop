@@ -1,12 +1,12 @@
 /* ดรีมห้องเสื้อ — 태국 리뉴얼 시안
    태국 옷가게 차양과 손글씨 간판에서 가져왔다. 부겐빌레아 분홍 + 금잔화 노랑.
    주인공은 첫 화면의 옷 갈아입히기 하나. 노랑은 가격표에만, 분홍은 누르는 것에만 쓴다. */
-@font-face { font-family: 'Sign'; src: url('fonts/chonburi-thai-400-normal.woff2') format('woff2'); font-display: swap; unicode-range: U+0E00-0E7F; }
-@font-face { font-family: 'Sign'; src: url('fonts/chonburi-latin-400-normal.woff2') format('woff2'); font-display: swap; unicode-range: U+0000-00FF; }
-@font-face { font-family: 'Anu'; src: url('fonts/anuphan-thai-wght-normal.woff2') format('woff2-variations'); font-weight: 100 700; font-display: swap; unicode-range: U+0E00-0E7F; }
-@font-face { font-family: 'Anu'; src: url('fonts/anuphan-latin-ext-wght-normal.woff2') format('woff2-variations'); font-weight: 100 700; font-display: swap; unicode-range: U+0100-02BA, U+20A0-20C0; }
-@font-face { font-family: 'Anu'; src: url('fonts/anuphan-latin-wght-normal.woff2') format('woff2-variations'); font-weight: 100 700; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F; }
-@font-face { font-family: 'PretendardVar'; src: url('../renewal/fonts/PretendardVariable.woff2') format('woff2-variations'); font-weight: 45 920; font-display: swap; unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7A3; }
+@font-face { font-family: 'Sign'; src: url('../shop-th/fonts/chonburi-thai-400-normal.woff2') format('woff2'); font-display: swap; unicode-range: U+0E00-0E7F; }
+@font-face { font-family: 'Sign'; src: url('../shop-th/fonts/chonburi-latin-400-normal.woff2') format('woff2'); font-display: swap; unicode-range: U+0000-00FF; }
+@font-face { font-family: 'Anu'; src: url('../shop-th/fonts/anuphan-thai-wght-normal.woff2') format('woff2-variations'); font-weight: 100 700; font-display: swap; unicode-range: U+0E00-0E7F; }
+@font-face { font-family: 'Anu'; src: url('../shop-th/fonts/anuphan-latin-ext-wght-normal.woff2') format('woff2-variations'); font-weight: 100 700; font-display: swap; unicode-range: U+0100-02BA, U+20A0-20C0; }
+@font-face { font-family: 'Anu'; src: url('../shop-th/fonts/anuphan-latin-wght-normal.woff2') format('woff2-variations'); font-weight: 100 700; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: 'PretendardVar'; src: url('../shop-kr/fonts/PretendardVariable.woff2') format('woff2-variations'); font-weight: 45 920; font-display: swap; unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7A3; }
 :root { --pink: #C0105A; --deep: #8C0A40; --gold: #FFC21F; --ink: #2B1020; --sub: #6E5564; --line: #EBDDE4; --mist: #FBF1F5; --red: #C22B22; --g: 16px;
   --serif: 'Sign', 'PretendardVar', serif; --sans: 'Anu', 'PretendardVar', system-ui, sans-serif; --sky: var(--mist); --navy: var(--pink); --boot: var(--pink); }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }

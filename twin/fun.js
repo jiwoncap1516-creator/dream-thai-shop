@@ -15,7 +15,7 @@
   function daily(a, all) { var top = a.slice().sort(function (x, y) { return (y.seq || 0) - (x.seq || 0); }).slice(0, 1), last = all.reduce(function (m, p) { return Math.max(m, p.seq || 0); }, 0); return top.concat(mix(a.filter(function (p) { return top.indexOf(p) < 0; }), seed(day() + all.length + '|' + last))); }
   function pool() { return X.list.filter(function (p) { return Z[p.code] && !X.sold[p.code]; }); }
   function start() { var a = mix(pool(), Math.random).slice(0, 8); if (a.length < 8) { G = null; return; } G = { now: a.map(function (p) { return p.code; }), next: [], i: 0 }; }
-  function side(c, n) { var p = X.by[c], z = Z[c]; return '<button type="button" class="vs-c vs-' + n + '" data-vs="' + X.esc(c) + '"><img src="' + root + 'pop/cut/' + encodeURIComponent(c) + '.webp" width="' + z[2] + '" height="' + z[3] + '" alt="' + X.esc(p.brand + ' ' + X.name(p)) + '"><b>' + X.esc(p.brand) + '</b><span>฿' + Number(p.thb).toLocaleString('en-US') + '</span></button>'; }
+  function side(c, n) { var p = X.by[c], z = Z[c]; return '<button type="button" class="vs-c vs-' + n + '" data-vs="' + X.esc(c) + '"><img src="' + root + 'pop/cut/' + encodeURIComponent(c) + '.webp" width="' + z[2] + '" height="' + z[3] + '" alt="' + X.esc(p.brand + ' ' + X.name(p)) + '"><b>' + X.esc(p.brand) + '</b><span>' + X.cash(p) + '</span></button>'; }
   function inner() {
     if (!G) return '';
     if (G.win) { var p = X.by[G.win], z = Z[G.win]; return '<h2>' + t('win') + '</h2><div class="vs-win"><img src="' + root + 'pop/cut/' + encodeURIComponent(G.win) + '.webp" width="' + z[2] + '" height="' + z[3] + '" alt=""><b>' + X.esc(p.brand) + '</b><p>' + X.esc(X.name(p)) + '</p><div class="vs-p">' + X.price(p) + '</div><button type="button" class="vs-go" data-vsgo="' + X.esc(G.win) + '">' + t('go') + '</button><button type="button" class="vs-re" data-vsre>' + t('again') + '</button></div>'; }
@@ -35,13 +35,13 @@
   function refresh(x) { X = x; var e = document.getElementById('vs'); if (!e || !G) return; if ([].concat(G.now, G.next, G.win || []).some(function (c) { return !X.by[c] || X.sold[c]; })) { start(); paint(); } }
   var busy = 0;
   function randHtml(l) { X = X || {}; X.lang = l; return '<button type="button" class="rand" id="rand">' + t('rand') + '</button>'; }
-  /* 사진이 휙휙 바뀌다가 한 벌에서 멈춘다 */
-  function spin(codes, cur, src, wear) {
+  /* 옷이 휙휙 바뀌다가 한 벌에서 멈춘다. srcs(c) 미리 받을 그림 · paint(c) 입은 모습 */
+  function spin(codes, cur, srcs, paint, wear) {
     var a = codes.filter(function (c) { return c !== cur; }), room = document.getElementById('room'); if (busy || !a.length || !room) return; busy = 1;
-    var last = a[Math.floor(Math.random() * a.length)], show = mix(a, Math.random).slice(0, 6), im = document.createElement('img'), i = 0; im.className = 'room-i on spin'; im.alt = '';
-    Promise.all(show.concat(last).map(function (c) { return new Promise(function (ok) { var k = new Image(); k.onload = k.onerror = ok; k.src = src(c); setTimeout(ok, 2500); }); })).then(function () {
-      if (!room.isConnected) { busy = 0; return; } room.appendChild(im);
-      (function go() { if (!room.isConnected) { busy = 0; return; } if (i < show.length) { im.src = src(show[i++]); setTimeout(go, 90 + i * 22); } else { wear(last); im.src = src(last); room.classList.add('flash'); setTimeout(function () { im.remove(); room.classList.remove('flash'); busy = 0; }, 420); } })();
+    var last = a[Math.floor(Math.random() * a.length)], show = mix(a, Math.random).slice(0, 6), o = document.createElement('div'), i = 0; o.className = 'spin';
+    Promise.all(show.concat(last).map(function (c) { return new Promise(function (ok) { var k = new Image(); k.onload = k.onerror = ok; k.src = srcs(c); setTimeout(ok, 2500); }); })).then(function () {
+      if (!room.isConnected) { busy = 0; return; } room.appendChild(o);
+      (function go() { if (!room.isConnected) { busy = 0; return; } if (i < show.length) { o.innerHTML = paint(show[i++]); setTimeout(go, 90 + i * 22); } else { o.remove(); wear(last); room.classList.add('flash'); setTimeout(function () { room.classList.remove('flash'); busy = 0; }, 420); } })();
     });
   }
   window.ShopFun = { load: function (r) { root = r; return Promise.all([fetch(r + 'pop/size.json?v=1').then(function (x) { return x.json(); }).then(function (z) { Z = z; }).catch(function () {}), window.Rack ? Rack.load(r) : 0, window.Doll ? Doll.load(r) : 0]); }, setBusy: function (b) { busy = b; }, daily: daily, html: html, bind: bind, refresh: refresh, randHtml: randHtml, spin: spin, busy: function () { return !!busy; } };
