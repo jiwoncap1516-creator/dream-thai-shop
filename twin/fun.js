@@ -35,13 +35,20 @@
   function refresh(x) { X = x; var e = document.getElementById('vs'); if (!e || !G) return; if ([].concat(G.now, G.next, G.win || []).some(function (c) { return !X.by[c] || X.sold[c]; })) { start(); paint(); } }
   var busy = 0;
   function randHtml(l) { X = X || {}; X.lang = l; return '<button type="button" class="rand" id="rand">' + t('rand') + '</button>'; }
-  /* 옷이 휙휙 바뀌다가 한 벌에서 멈춘다. srcs(c) 미리 받을 그림 · paint(c) 입은 모습 */
+  /* 옷이 한 벌씩 천천히 바뀌다가 마지막 한 벌에서 멈춘다(지원님 : "너무 빠름"). srcs(c) 미리 받을 그림 · paint(c) 입은 모습
+     STEP = 한 벌을 보여 주는 시간(ms). 늘리면 더 느려진다 */
+  var STEP = [480, 560, 660];
   function spin(codes, cur, srcs, paint, wear) {
     var a = codes.filter(function (c) { return c !== cur; }), room = document.getElementById('room'); if (busy || !a.length || !room) return; busy = 1;
-    var last = a[Math.floor(Math.random() * a.length)], show = mix(a, Math.random).slice(0, 6), o = document.createElement('div'), i = 0; o.className = 'spin';
+    var last = a[Math.floor(Math.random() * a.length)], show = mix(a.filter(function (c) { return c !== last; }), Math.random).slice(0, STEP.length), o = document.createElement('div'), i = 0; o.className = 'spin';
+    function layer(c) { var d = document.createElement('div'); d.className = 'sl'; d.innerHTML = paint(c); o.appendChild(d); while (o.children.length > 2) o.removeChild(o.firstChild); }
     Promise.all(show.concat(last).map(function (c) { return new Promise(function (ok) { var k = new Image(); k.onload = k.onerror = ok; k.src = srcs(c); setTimeout(ok, 2500); }); })).then(function () {
       if (!room.isConnected) { busy = 0; return; } room.appendChild(o);
-      (function go() { if (!room.isConnected) { busy = 0; return; } if (i < show.length) { o.innerHTML = paint(show[i++]); setTimeout(go, 90 + i * 22); } else { o.remove(); wear(last); room.classList.add('flash'); setTimeout(function () { room.classList.remove('flash'); busy = 0; }, 420); } })();
+      (function go() {
+        if (!room.isConnected) { busy = 0; return; }
+        if (i < show.length) { layer(show[i]); setTimeout(go, STEP[i++]); return; }
+        layer(last); setTimeout(function () { if (!room.isConnected) { busy = 0; return; } wear(last); setTimeout(function () { o.remove(); busy = 0; }, 420); }, 320);
+      })();
     });
   }
   window.ShopFun = { load: function (r) { root = r; return Promise.all([fetch(r + 'pop/size.json?v=1').then(function (x) { return x.json(); }).then(function (z) { Z = z; }).catch(function () {}), window.Rack ? Rack.load(r) : 0, window.Doll ? Doll.load(r) : 0]); }, setBusy: function (b) { busy = b; }, daily: daily, html: html, bind: bind, refresh: refresh, randHtml: randHtml, spin: spin, busy: function () { return !!busy; } };

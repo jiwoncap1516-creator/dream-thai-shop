@@ -1,0 +1,12 @@
+/* 태국샵만 : 옷걸이를 첫 화면 안으로(지원님이 고른 시안 1, 2027-01-02). 폰에서만. 한국샵은 이 파일을 안 부른다 */
+@media (max-width: 759px) {
+  .picks { display: flex; flex-direction: column; } .picks[hidden] { display: none; }
+  .picks h1 { display: none; }
+  .room { order: 1; aspect-ratio: 1 / .84; }
+  .tag { order: 2; margin: -44px 12px 0; padding: 9px 9px 9px 14px; gap: 0 10px; align-items: center; }
+  .tag-t { line-height: 1.35; } .tag-t b, .tag-t span { font-size: 14px; } .tag-p { font-size: 19px; } .tag-go { min-height: 44px; }
+  .picks-scroll.rack { order: 3; margin-top: 12px; }
+  .rack .rail { zoom: .74; min-height: 0; padding: 14px 18px 22px; } .rack .hg { margin-left: -5px; margin-right: -5px; }
+  .kinds { order: 4; padding-top: 12px; }
+  .rand { min-height: 42px; font-size: 14px; }
+}

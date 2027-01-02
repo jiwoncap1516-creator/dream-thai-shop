@@ -426,7 +426,7 @@
     viewEl.querySelector('.picks').outerHTML = pickHtml();
     bindHomePicks();
     var sc = viewEl.querySelector('.picks-scroll'), on = viewEl.querySelector('.hang.on');
-    if (sc && on) sc.scrollLeft = on.offsetLeft - (sc.clientWidth - on.offsetWidth) / 2;
+    if (sc && on) sc.scrollLeft = midOf(sc, on);
   }
   function tagHtml(p) {
     return '<div class="tag-t"><b>' + esc(p.brand) + '</b><span>' + esc(pname(p)) + '</span><em>' + esc(L().size) + ' ' + esc(p.size) + (p.down ? ' · ' + esc(downLabel(p)) : '') + '</em></div>' +
@@ -447,6 +447,8 @@
         return '<button type="button" class="hang' + (p === cur ? ' on' : '') + '" data-try="' + p.code + '" aria-pressed="' + (p === cur) + '" aria-label="' + esc(p.code + ' ' + p.brand + ' ' + pname(p)) + '"><img src="' + p.img + '" alt="" loading="lazy" width="825" height="1100"></button>';
       }).join('') + '</div></div>') + '</section>';
   }
+  /* 그 옷을 행거 가운데로 (행거를 줄여 그려도 맞게, 보이는 자리로 잰다) */
+  function midOf(sc, b) { var r = b.getBoundingClientRect(), s = sc.getBoundingClientRect(); return sc.scrollLeft + r.left - s.left - (s.width - r.width) / 2; }
   function wear(code) {
     var p = BY_CODE[code], room = $('room'), tag = $('tag');
     if (!p || !room || code === tryCode) return;
@@ -456,7 +458,7 @@
       b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
       if (on) {
         var sc = viewEl.querySelector('.picks-scroll');
-        sc.scrollTo({ left: b.offsetLeft - (sc.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
+        sc.scrollTo({ left: midOf(sc, b), behavior: 'smooth' });
       }
     });
     tag.innerHTML = tagHtml(p);

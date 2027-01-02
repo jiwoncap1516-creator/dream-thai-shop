@@ -40,3 +40,5 @@
 .room img.room-i.ws{width:118%;height:auto;margin:-7% 0 0 -9%}.room img.room-i.pt{width:100%;height:auto;margin:-29% 0 0}
 /* 단추 셋(여자 · 남자 · 키즈)이 좁은 폰에서도 한 줄에 */
 @media(max-width:759px){.sex button{min-width:0;padding:0 clamp(9px,3.1vw,13px)}.rand{padding:0 clamp(10px,3.2vw,17px)}}@media(max-width:380px){.sex button,.rand{font-size:13px}}
+/* 아무거나 : 부드럽게 겹치며 바뀐다 */
+#room .spin .sl{position:absolute;inset:0;overflow:hidden;animation:sl .3s ease-out both}@keyframes sl{from{opacity:0}to{opacity:1}}#room .spin{z-index:1}
