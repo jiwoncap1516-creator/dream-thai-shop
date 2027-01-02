@@ -459,7 +459,7 @@
   }
   function updateHomeGrid() {
     var grid = $('grid');
-    if (!grid) return;
+    if (!grid) { if (popOn() && currentView.name === 'home') { if (PopHome.fresh()) { renderHome(); } else { PopHome.refresh(popCtx()); bindPopCart(); } } return; }
     grid.innerHTML = cardsHtml(filteredProducts());
     /* 오늘의 픽도 품절 상태를 같이 그린다 (스크롤 위치는 유지) */
     var ps = viewEl.querySelector('.picks-scroll');
@@ -538,8 +538,23 @@
     return '<span class="spec hi">' + esc(lb[0]) + ' <b>' + esc(p.mChestCm + ' cm') + '</b><i>' + esc(p.mChestIn + '"') + '</i></span>' +
       '<span class="spec hi">' + esc(lb[1]) + ' <b>' + esc(p.mLenCm + ' cm') + '</b><i>' + esc(p.mLenIn + '"') + '</i></span>';
   }
+  /* 첫 화면 세 가지(pop-home.js). 사장모드에서는 품절 · 가격을 고치기 쉬운 원래 목록을 쓴다 */
+  function popOn() { return KR && !adminMode && !!window.PopHome; }
+  function popCtx() {
+    return { list: PRODUCTS.filter(function (p) { return !sold[p.code]; }), by: BY_CODE, sold: sold, cartN: cart.length, root: ROOT, esc: esc, open: openDetail, again: renderHome, cart: cartBarHtml(), notice: noticeHtml(''), foot: krFooterHtml(),
+      head: '<header class="hd"><div class="brand"><div class="b-en">dreamstudiovtg</div><div class="b-th">드림스튜디오빈티지</div></div><div class="hd-r">' + headerLockHtml() + headerCartHtml() + '</div></header>' };
+  }
+  /* 장바구니 줄이 새로 그려지면 누르는 기능을 다시 붙인다 */
+  function bindPopCart() { var w = $('cartwrap'); if (w) w.querySelectorAll('[data-go]').forEach(function (b) { b.onclick = function () { location.hash = '#/cart'; }; }); var s = $('scr-home'), n = viewEl.querySelector('.cartbtn b'); if (s) s.classList.toggle('has-cart', cart.length > 0); if (n) n.textContent = cart.length; }
+  function renderPop() {
+    var c = popCtx(); viewEl.innerHTML = PopHome.html(c); PopHome.bind(viewEl, c);
+    var br = viewEl.querySelector('.brand'); if (br) br.addEventListener('click', onBrandTap);
+    bindCommon();
+  }
   function renderHome() {
     bindImgFallback();
+    document.documentElement.classList.toggle('krpop', KR && !!window.PopHome);
+    if (popOn()) { renderPop(); return; }
     viewEl.innerHTML =
       '<section class="screen s1' + (cart.length ? ' has-cart' : '') + '" id="scr-home">' +
         '<header class="hd">' +
@@ -1300,7 +1315,7 @@
       var o = pr[p.code], ok = o && Number(o.krw) >= 1000 && Number(o.base) === p.krw0, k = ok ? Number(o.krw) : p.krw0, t = ok ? (Number(o.thb) || thbOf(k)) : p.thb0;
       if (p.price !== k || p.thb !== t) { p.price = k; p.thb = t; ch = true; }
     });
-    if (ch) { var y = window.scrollY, f = document.activeElement && document.activeElement.id === 'q'; if (f) updateHomeGrid(); else { renderCurrent(); window.scrollTo(0, y); } }
+    if (ch) { var y = window.scrollY, f = (document.activeElement && document.activeElement.id === 'q') || (popOn() && currentView.name === 'home' && PopHome.chatting()); if (f) updateHomeGrid(); else { renderCurrent(); window.scrollTo(0, y); } }
     else if (adminMode && currentView.name === 'home') { var b = viewEl.querySelector('[data-adm-notice]'); if (b) b.textContent = '공지' + (ntc().on ? ' 켜짐' : ''); }
     paintNotice();
   }
@@ -1447,9 +1462,11 @@
       fetch(ROOT + 'data/sold.json?t=' + Date.now(), { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : []; })
         .catch(function () { return []; }),
+      /* 첫 화면 사진 목록도 같이 받는다 */
       !KR ? [] : fetch(MODEL_DIR + 'list.json?t=' + Date.now(), { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : []; })
-        .catch(function () { return []; })
+        .catch(function () { return []; }),
+      KR && window.PopHome ? PopHome.load(ROOT) : 0
     ]).then(function (res) {
       data = res[0];
       PRODUCTS = data.products.slice().sort(function (a, b) { return a.order - b.order; });
