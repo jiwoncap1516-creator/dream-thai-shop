@@ -19,7 +19,7 @@
 <script>
 /* 한국샵 전용 주소 (앱으로 설치할 때 태국샵과 겹치지 않게). index.html 과 같은 화면을 연다 */
 if (!/[?&]mode=kr(&|$)/.test(location.search)) history.replaceState(null, '', location.pathname + '?lang=ko&mode=kr' + location.hash);
-var SHOP = 'shop-kr', SHOP_V = '5';
+var SHOP = 'shop-kr', SHOP_V = '6';
 if (SHOP === 'shop-kr') {
   document.documentElement.lang = 'ko';
   document.title = '드림스튜디오빈티지 · DREAM STUDIO VINTAGE';
@@ -29,7 +29,8 @@ if (SHOP === 'shop-kr') {
 document.write('<link rel="apple-touch-icon" sizes="180x180" href="' + SHOP + '/img/icon-180.png">' +
   '<link rel="icon" type="image/png" href="' + SHOP + '/img/icon-180.png">' +
   '<link rel="manifest" href="' + SHOP + '/manifest.json?v=app1">' +
-  '<link rel="stylesheet" href="' + SHOP + '/style.css?v=' + SHOP_V + '">');
+  '<link rel="stylesheet" href="' + SHOP + '/style.css?v=' + SHOP_V + '">' +
+  (SHOP === 'shop-kr' ? '<link rel="stylesheet" href="shop-kr/pop.css?v=' + SHOP_V + '">' : ''));
 </script>
 </head>
 <body>
@@ -38,6 +39,6 @@ document.write('<link rel="apple-touch-icon" sizes="180x180" href="' + SHOP + '/
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <div id="adminRoot"></div>
 </div>
-<script>document.write('<script src="' + SHOP + '/app.js?v=' + SHOP_V + '"><\/script>');</script>
+<script>document.write((SHOP === 'shop-kr' ? '<script src="shop-kr/pop-home.js?v=' + SHOP_V + '"><\/script>' : '') + '<script src="' + SHOP + '/app.js?v=' + SHOP_V + '"><\/script>');</script>
 </body>
 </html>

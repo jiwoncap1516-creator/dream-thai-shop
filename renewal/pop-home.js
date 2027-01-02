@@ -34,10 +34,10 @@
     if (!hit) return { a: [], say: '잘 못 알아들었어요. 색, 브랜드, 가격으로 물어봐 주세요.' };
     return a.length ? { a: a, say: a.length + '벌 있어요.' } : { a: [], say: '그건 지금 없어요. 다른 걸로 물어봐 주세요.' };
   }
-  var ASK = ['입은 사진 보여 주세요', '롱패딩 보여 주세요', '3만원 밑으로요', '뽀글이요', '노스페이스 있어요?', '키즈 있어요?', '조끼 찾아요', '아무거나 골라 주세요'];
+  var ASK = ['3만원 밑으로요', '롱패딩이요', '뽀글이요', '입은 사진이요'];
   function d1() {
-    var hot = pick(['C055', 'B119', 'C059', 'C063', 'C042', 'C066', 'C047', 'B128', 'C036', 'C078']), pk = find('핑크').a; if (hot.length < 5) hot = vivid(X.list).slice(0, 10);
-    if (!S.log) S.log = '<p class="p-you">어서 오세요. 지금 ' + X.list.length + '벌 걸려 있어요.</p>' + row1(hot, 10) + (pk.length ? '<p class="p-me">핑크 있어요?</p><p class="p-you">' + pk.length + '벌 있어요.</p>' + row1(pk, 8, 1) : '');
+    var hot = pick(['C055', 'B119', 'C059', 'C063', 'C042', 'C066', 'C047', 'B128', 'C036', 'C078']);  if (hot.length < 5) hot = vivid(X.list).slice(0, 10);
+    if (!S.log) S.log = '<p class="p-you">어서 오세요. 지금 ' + X.list.length + '벌 걸려 있어요.</p>' + row1(hot, 10);
     return '<h1>뭐 찾아요?</h1><div class="p-log" id="pLog" aria-live="polite">' + S.log + '</div><div class="p-ask"><div class="p-chips">' + ASK.map(function (x) { return '<button type="button" data-ask="' + x + '">' + x + '</button>'; }).join('') + '</div><form id="pF"><input id="pQ" autocomplete="off" enterkeyhint="send" placeholder="검정 롱패딩 4만원 이하" aria-label="찾는 옷"><button>묻기</button></form></div>';
   }
   function keep() { var l = el && el.querySelector('#pLog'); if (l && !busy) S.log = l.innerHTML; }

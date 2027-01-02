@@ -22,7 +22,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <script>
 /* 주소에 mode=kr 이 있으면 한국샵(shop-kr), 없으면 태국샵(shop-th). 예전 화면은 classic.html */
-var SHOP = /[?&]mode=kr(&|$)/.test(location.search) ? 'shop-kr' : 'shop-th', SHOP_V = '5';
+var SHOP = /[?&]mode=kr(&|$)/.test(location.search) ? 'shop-kr' : 'shop-th', SHOP_V = '6';
 if (SHOP === 'shop-kr') {
   document.documentElement.lang = 'ko';
   document.title = '드림스튜디오빈티지 · DREAM STUDIO VINTAGE';
@@ -32,7 +32,8 @@ if (SHOP === 'shop-kr') {
 document.write('<link rel="apple-touch-icon" sizes="180x180" href="' + SHOP + '/img/icon-180.png">' +
   '<link rel="icon" type="image/png" href="' + SHOP + '/img/icon-180.png">' +
   '<link rel="manifest" href="' + SHOP + '/manifest.json?v=app1">' +
-  '<link rel="stylesheet" href="' + SHOP + '/style.css?v=' + SHOP_V + '">');
+  '<link rel="stylesheet" href="' + SHOP + '/style.css?v=' + SHOP_V + '">' +
+  (SHOP === 'shop-kr' ? '<link rel="stylesheet" href="shop-kr/pop.css?v=' + SHOP_V + '">' : ''));
 </script>
 </head>
 <body>
@@ -41,6 +42,6 @@ document.write('<link rel="apple-touch-icon" sizes="180x180" href="' + SHOP + '/
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <div id="adminRoot"></div>
 </div>
-<script>document.write('<script src="' + SHOP + '/app.js?v=' + SHOP_V + '"><\/script>');</script>
+<script>document.write((SHOP === 'shop-kr' ? '<script src="shop-kr/pop-home.js?v=' + SHOP_V + '"><\/script>' : '') + '<script src="' + SHOP + '/app.js?v=' + SHOP_V + '"><\/script>');</script>
 </body>
 </html>
