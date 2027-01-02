@@ -366,7 +366,8 @@
   var tryCode = '', sex = 'w';   /* w 채널 주인 · m 남자 모델 */
   function tryItems() {
     var first = PICK_CODES.map(function (c) { return BY_CODE[c]; });
-    return first.concat(PRODUCTS).filter(function (p, i, a) { return p && a.indexOf(p) === i && !sold[p.code] && ownerFit(p); });
+    var a = first.concat(PRODUCTS).filter(function (p, i, a) { return p && a.indexOf(p) === i && !sold[p.code] && ownerFit(p); });
+    return window.ShopFun ? ShopFun.daily(a, PRODUCTS) : a;
   }
   /* C069 는 다른 모델 사진이라 뺀다 */
   function fitOf(p, x) {
@@ -402,7 +403,7 @@
     var cur = items.filter(function (p) { return p.code === tryCode; })[0] || items[0];
     tryCode = cur.code;
     return '<section class="picks" aria-label="' + esc(L().tryHead) + '">' +
-      '<div class="room' + (sex === 'm' ? ' man' : '') + '" id="room"><img class="room-i on" src="' + ownerFit(cur) + '" alt="' + esc(cur.code + ' ' + cur.brand + ' ' + pname(cur)) + '" width="823" height="1000"></div>' + sexHtml() +
+      '<div class="room' + (sex === 'm' ? ' man' : '') + '" id="room"><img class="room-i on" src="' + ownerFit(cur) + '" alt="' + esc(cur.code + ' ' + cur.brand + ' ' + pname(cur)) + '" width="823" height="1000"></div>' + sexHtml() + (window.ShopFun && items.length > 3 ? ShopFun.randHtml(lang) : '') +
       '<div class="tag" id="tag" aria-live="polite">' + tagHtml(cur) + '</div>' +
       '<h1>' + esc(L().tryHead) + '</h1>' +
       '<div class="picks-scroll"><div class="rail">' + items.map(function (p) {
@@ -432,7 +433,10 @@
     };
     im.src = ownerFit(p);
   }
+  /* 재미 기능(fun.js)에 넘겨 주는 것 */
+  function funCtx() { return { lang: lang, list: PRODUCTS, by: BY_CODE, sold: sold, esc: esc, name: pname, price: priceHtml, open: openDetail }; }
   function wearStep(d) {
+    if (window.ShopFun && ShopFun.busy()) return;
     var it = tryItems(), i = it.map(function (p) { return p.code; }).indexOf(tryCode);
     if (it.length) wear(it[(i + d + it.length) % it.length].code);
   }
@@ -542,6 +546,7 @@
     var sc = $('admSoldChip');
     if (sc) sc.textContent = '품절만 (' + admSoldCount() + ')';
     bindGrid();
+    if (window.ShopFun) ShopFun.refresh(funCtx());
     paintNotice();
   }
   function bindHomePicks() {
@@ -549,6 +554,8 @@
     viewEl.querySelectorAll('[data-sex]').forEach(function (b) { b.addEventListener('click', function () { setSex(b.dataset.sex); }); });
     var go = viewEl.querySelector('#tag [data-open]');
     if (go) go.addEventListener('click', onOpenClick);
+    var rd = $('rand');
+    if (rd) rd.addEventListener('click', function () { ShopFun.spin(tryItems().map(function (p) { return p.code; }), tryCode, function (c) { return ownerFit(BY_CODE[c]); }, wear); });
     var room = $('room'), x0 = null, y0 = 0;
     if (room) {
       room.addEventListener('pointerdown', function (e) { x0 = e.clientX; y0 = e.clientY; });
@@ -615,6 +622,7 @@
         adminBarHtml() +
         pickHtml() +
         tilesHtml() +
+        (window.ShopFun && !adminMode ? ShopFun.html(funCtx()) : '') +
         '<div class="allhead" id="all"><h2>' + esc(L().allHead) + '</h2><p id="availN">' + esc(L().left(availCount())) + '</p></div>' +
         '<div class="search">' + SVG.search +
           '<input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="' + esc(L().searchPh) + '" aria-label="' + esc(L().searchPh) + '" value="' + esc(query) + '">' +
@@ -669,6 +677,7 @@
       });
     });
     bindHomePicks();
+    if (window.ShopFun) ShopFun.bind(funCtx());
     var br = viewEl.querySelector('.brand');
     if (br) br.addEventListener('click', onBrandTap);
     bindCommon();
@@ -1464,6 +1473,46 @@
     }
   }
 
+  /* ── 뒤로 가기 지킴이 ─────────────────────────
+     첫 화면에서 뒤로 가기를 한 번 누르면 안내만 하고 그대로 있는다. 이어서 한 번 더 누르면 나간다(가두지 않는다).
+     상품 링크로 바로 들어온 손님은 뒤로 가기를 누르면 첫 화면으로 간다.
+     기록 순서 : 바닥(dg 0) → 첫 화면(dg 1) → 상품·장바구니 */
+  var BG = { t: 0, skip: false };
+  function bgState() { var s = history.state; return s && typeof s.dg === 'number' ? s.dg : -1; }
+  function bgArm() { clearTimeout(BG.t); if (bgState() === 0) { try { history.pushState({ dg: 1 }, '', '#/'); } catch (e) {} } }
+  function bgStart() {
+    try {
+      var h = location.hash, s = bgState();
+      if (s === 0) { bgArm(); return; }
+      var n = (performance.getEntriesByType('navigation')[0] || {}).type;
+      if (s === 1 || n === 'reload' || n === 'back_forward') return;   /* 새로고침 : 기록은 이미 쌓여 있다 */
+      history.replaceState({ dg: 0 }, '', '#/');
+      history.pushState({ dg: 1 }, '', '#/');
+      if (h && h !== '#/' && h !== '#') history.pushState(null, '', h);
+    } catch (e) {}
+  }
+  function bgPop() {
+    if (bgState() !== 0) return;
+    if (bgModal()) { bgArm(); return; }
+    if ((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true) {   /* 설치한 앱은 뒤로 가기로 꺼지지 않는다 */
+      showToast(lang === 'th' ? 'กดปุ่มโฮมเพื่อออกจากแอป' : lang === 'en' ? 'Use the home button to leave' : '앱을 닫으려면 홈 버튼을 눌러 주세요'); bgArm(); return;
+    }
+    showToast(lang === 'th' ? 'กดย้อนกลับอีกครั้งเพื่อออก' : lang === 'en' ? 'Press back again to leave' : '한 번 더 누르면 샵이 닫혀요');
+    clearTimeout(BG.t); BG.t = setTimeout(bgArm, 1800);
+  }
+  /* 창이 떠 있을 때의 뒤로 가기는 그 창만 닫는다 */
+  function bgModal() {
+    var q = $('qrModal'), a = $('adminRoot');
+    if (q && !q.hidden) { q.hidden = true; return true; }
+    if (a && a.firstElementChild) { closeAdminRoot(); return true; }
+    return false;
+  }
+  function onHash() {
+    if (BG.skip) { BG.skip = false; return; }
+    if (bgModal()) { BG.skip = true; history.forward(); return; }
+    route();
+  }
+
   /* ── 시작 ─────────────────────────────────── */
   function init() {
     viewEl = $('view');
@@ -1483,7 +1532,8 @@
         .catch(function () { return []; }),
       !KR ? [] : fetch(MODEL_DIR + 'list.json?t=' + Date.now(), { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : []; })
-        .catch(function () { return []; })
+        .catch(function () { return []; }),
+      window.ShopFun ? ShopFun.load(ROOT) : 0
     ]).then(function (res) {
       data = res[0];
       PRODUCTS = data.products.slice().sort(function (a, b) { return a.order - b.order; });
@@ -1518,7 +1568,10 @@
     }).catch(function (e) {
       viewEl.innerHTML = '<div class="emptymsg"><div class="et">Loading error</div><div class="es">' + esc(String(e)) + '</div></div>';
     });
-    window.addEventListener('hashchange', route);
+    window.addEventListener('hashchange', onHash);
+    window.addEventListener('popstate', bgPop);
+    document.addEventListener('pointerdown', bgArm, true);
+    bgStart();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

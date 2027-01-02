@@ -1,0 +1,15 @@
+/* 아무거나 입혀 보기 */
+.rand{position:absolute;z-index:2;right:12px;top:36px;min-height:48px;padding:0 17px;border-radius:25px;background:var(--gold);color:var(--ink);font-size:15px;font-weight:700}
+.rand:active{transform:scale(.95)}.room-i.spin{transition:none}
+.room.flash:after{content:"";position:absolute;inset:0;background:#fff;animation:fl .42s ease-out both}@keyframes fl{from{opacity:.9}to{opacity:0}}
+/* 둘 중에 고르기 */
+.vs{margin:30px 0 0;padding:24px var(--g) 22px;background:var(--gold);text-align:center}.vs h2{font:400 25px/1.5 var(--serif)}.vs-s{font-size:15px;margin:2px 0 14px}
+.vs-pair{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:760px;margin:auto}
+.vs-c{min-width:0;padding:14px 8px 12px;border-radius:20px;background:#fff;text-align:center;transition:transform .2s}.vs-c img{display:block;margin:auto;height:190px;width:100%;object-fit:contain}.vs-c b,.vs-c span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vs-c b{margin-top:8px;font-size:15.5px}.vs-c span{font:400 21px/1.4 var(--serif);color:var(--pink)}
+.vs-c.yes{transform:scale(1.05);background:var(--pink);color:#fff;z-index:1}.vs-c.yes span{color:#fff}
+.vs-pair i{position:absolute;left:50%;top:42%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:400 17px/1 var(--serif);z-index:2;pointer-events:none}
+.vs-r{margin-top:12px;font-weight:700;font-size:15px}
+.vs-win{max-width:420px;margin:12px auto 0;padding:20px 16px 16px;border-radius:22px;background:#fff}.vs-win img{display:block;margin:auto;height:250px;width:100%;object-fit:contain;animation:wn .5s cubic-bezier(.2,1.6,.4,1)}@keyframes wn{from{transform:scale(.6) rotate(-8deg)}}.vs-win b{display:block;margin-top:10px;font-size:17px}.vs-p{font-size:20px;font-weight:700;margin:4px 0 12px}
+.vs-go,.vs-re{display:block;width:100%;min-height:54px;border-radius:27px;font-weight:700;font-size:17px}.vs-go{background:var(--pink);color:#fff}.vs-re{margin-top:4px;color:var(--pink)}
+@media(min-width:760px){.vs-c img{height:300px}}
+@media(prefers-reduced-motion:reduce){.vs-win img,.room.flash:after{animation:none}.room.flash:after{opacity:0}}
