@@ -1,0 +1,11 @@
+# 클라우드플레어 전용. 사진 · 글씨체를 폰이 기억하게 해서 두 번째부터 바로 뜨게 한다 (깃허브에서는 안 쓰인다)
+/img/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
+/pop/cut/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
+/shop-th/fonts/*
+  Cache-Control: public, max-age=31536000
+/shop-kr/fonts/*
+  Cache-Control: public, max-age=31536000
+/twin/*
+  Cache-Control: public, max-age=86400

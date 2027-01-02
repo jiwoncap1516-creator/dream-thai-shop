@@ -12,3 +12,4 @@
 .hg .bare{position:absolute;left:var(--cx);top:31px;width:104px;margin-left:-52px;opacity:0}
 .hg.on img,.hg.off img{opacity:0}.hg.on .bare,.hg.off .bare{opacity:1}.hg.on b{opacity:0}
 .flyc{position:fixed;z-index:60;pointer-events:none;filter:drop-shadow(0 8px 8px rgba(43,16,32,.35))}
+.rack.mv .hg[style*="--a"]{will-change:transform}

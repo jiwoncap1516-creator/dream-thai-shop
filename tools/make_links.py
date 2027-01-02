@@ -53,8 +53,8 @@ for kr, dr in ((True, 's'), (False, 't')):
 <title>%s</title><meta name="description" content="%s"><meta name="robots" content="noindex">
 <meta property="og:type" content="website"><meta property="og:site_name" content="%s"><meta property="og:title" content="%s"><meta property="og:description" content="%s">
 <meta property="og:url" content="%s"><meta property="og:image" content="%s"><meta property="og:image:width" content="%d"><meta property="og:image:height" content="%d"><meta name="twitter:card" content="summary_large_image">
-<script>location.replace(%s);</script></head>
+<script>location.replace(/\\.github\\.io$/.test(location.hostname) ? %s : %s);</script></head>
 <body><p><a href="%s">%s</a></p></body></html>
-''' % ('ko' if kr else 'th', e(name), e(desc), e(site), e(name), e(desc), URL + pg, URL + pic + '?v=' + v, W, H, json.dumps(go), e(go), e(name))
+''' % ('ko' if kr else 'th', e(name), e(desc), e(site), e(name), e(desc), URL + pg, URL + pic + '?v=' + v, W, H, json.dumps(go), json.dumps(go.replace('kr.html', 'kr').replace('index.html', '')), e(go), e(name))   # 새 주소에서는 .html 없이 바로 가야 한 번 덜 돌아간다
         if not os.path.exists(pg) or open(pg, encoding='utf-8').read() != t: open(pg, 'w', encoding='utf-8').write(t)
 print('상품', len(d), '새로 만든 그림', made)

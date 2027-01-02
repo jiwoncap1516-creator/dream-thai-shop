@@ -21,7 +21,7 @@
 if (!/[?&]mode=kr(&|$)/.test(location.search)) history.replaceState(null, '', location.pathname + '?lang=ko&mode=kr' + location.hash);
 var SHOP = 'shop-kr', SHOP_V = '8';
 /* 한국샵 = 쌍둥이 샵(twin) + 차분한 옷(calm.css). 태국샵 = shop-th */
-var TV = '33';
+var TV = '34';
 /* 설치한 앱은 끄지 않고 다시 여는 일이 많다. 켤 때와 다시 볼 때 새 버전이 있으면 스스로 새로 연다. 글을 쓰는 중에는 안 한다 */
 (function () {
   var last = 0, k = 'dreamshop-tv';
@@ -35,7 +35,13 @@ var TV = '33';
   }
   document.addEventListener('visibilitychange', chk); addEventListener('pageshow', function () { setTimeout(chk, 1500); });
 })();
-function twinCss() { return ['twin/style.css', 'doll/rack.css', 'twin/fun.css', 'twin/pages.css', 'twin/calm.css'].map(function (f) { return '<link rel="stylesheet" href="' + f + '?v=' + TV + '">'; }).join(''); }
+/* 화면 파일을 받는 동안 상품 자료도 같이 받기 시작한다(기다리는 시간 줄이기). getj 는 받아 둔 것이 있으면 그것을 준다 */
+var PRE = {}, T5 = Math.floor(Date.now() / 300000);
+['data/products.json?t=' + T5, 'pop/size.json?t=' + T5, 'doll/hang.json?t=' + T5, 'doll/fit.json?v=4'].forEach(function (u) { PRE[u] = fetch(u); PRE[u].catch(function () {}); });
+PRE.sold = fetch('data/sold.json?t=' + Date.now(), { cache: 'no-store' }); PRE.fit = fetch('img/fit_kr/list.json?t=' + Date.now(), { cache: 'no-store' }); PRE.sold.catch(function () {}); PRE.fit.catch(function () {});
+window.getj = function (u) { return PRE[u] ? PRE[u].then(function (r) { if (!r.ok) throw 0; return r.clone(); }).catch(function () { return fetch(u); }) : fetch(u); };
+function preFont() { return (SHOP === 'shop-kr' ? ['shop-kr/fonts/pre-1', 'shop-th/fonts/chonburi-latin-400-normal', 'shop-th/fonts/anuphan-latin-wght-normal'] : ['shop-th/fonts/chonburi-thai-400-normal', 'shop-th/fonts/chonburi-latin-400-normal', 'shop-th/fonts/anuphan-thai-wght-normal', 'shop-th/fonts/anuphan-latin-wght-normal']).map(function (f) { return '<link rel="preload" as="font" type="font/woff2" crossorigin href="' + f + '.woff2">'; }).join(''); }
+function twinCss() { return preFont() + ['twin/font.css', 'twin/style.css', 'doll/rack.css', 'twin/fun.css', 'twin/pages.css', 'twin/calm.css'].map(function (f) { return '<link rel="stylesheet" href="' + f + '?v=' + TV + '">'; }).join(''); }
 function twinJs() { return ['doll/doll.js', 'doll/rack.js', 'twin/fun.js', 'twin/pages.js', 'twin/app.js'].map(function (f) { return '<script src="' + f + '?v=' + TV + '"><\/script>'; }).join(''); }
 if (SHOP === 'shop-kr') {
   document.documentElement.lang = 'ko';
@@ -55,6 +61,9 @@ document.write('<link rel="apple-touch-icon" sizes="180x180" href="' + SHOP + '/
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <div id="adminRoot"></div>
 </div>
+<script>/* 상품이 뜨기 전 잠깐 보이는 자리. 흰 화면 대신 진짜 화면과 같은 색 · 같은 높이로 */
+(function () { var k = SHOP === 'shop-kr', d = /^#\/p\//.test(location.hash), hd = k ? '#fff' : '#4B2F23', bx = k ? '#F3F3F2' : '#F6EFE6';
+  document.getElementById('view').innerHTML = '<div aria-hidden="true" style="min-height:100vh"><div style="height:' + (d ? 56 : k ? 107 : 112) + 'px;background:' + hd + (k ? ';border-bottom:1px solid #e8e8e8' : '') + '"></div><div style="aspect-ratio:' + (d ? '3/4' : k ? '1/1' : '1/.84') + ';max-height:80vh;background:' + bx + '"></div></div>'; })();</script>
 <script>document.write(SHOP === 'shop-kr' ? twinJs() : '<script src="' + SHOP + '/app.js?v=' + SHOP_V + '"><\/script>');</script>
 </body>
 </html>

@@ -96,6 +96,6 @@
   window.Pages = {
     tabs: function (x) { X = x; return t('tabs'); }, html: function (x, n) { X = x; return '<div class="pop d' + (n - 1) + ' l-' + X.lang + '">' + (n === 2 ? talk() : flyer()) + '</div>'; }, bind: bind, refresh: refresh,
     fresh: function () { if (used || window.scrollY > 200) return false; S.log = ''; return true; }, chatting: function () { return !!used; },
-    load: function (root) { return fetch(root + 'pop/size.json?t=' + Math.floor(Date.now() / 300000)).then(function (r) { return r.json(); }).then(function (z) { Z = z; }).catch(function () {}); }
+    load: function (root) { return (window.getj || fetch)(root + 'pop/size.json?t=' + Math.floor(Date.now() / 300000)).then(function (r) { return r.json(); }).then(function (z) { Z = z; }).catch(function () {}); }
   };
 })();

@@ -380,7 +380,7 @@
   function dollHtml(p) { if (!Doll.kid(p)) return hungHtml(p);   /* 오려 붙인 모델은 어느 샵에서도 안 쓴다 */ return Doll.svg(p, 'k', p.brand + ' ' + pname(p), 1); }
   function cash(p) { return '₩' + fmt(p.price); }
   /* 입은 모습 한 겹 : 사진이 있으면 사진, 없으면 매장에 선 종이인형 */
-  function layerHtml(p) { var f = ownerFit(p); return f ? '<img class="room-i' + fitKind(p, f) + ' on" src="' + f + '" alt="' + esc(p.code + ' ' + p.brand + ' ' + pname(p)) + '" width="823" height="1000">' : '<div class="room-i dl on">' + dollHtml(p) + '</div>'; }
+  function layerHtml(p) { var f = ownerFit(p); return f ? '<img fetchpriority="high" class="room-i' + fitKind(p, f) + ' on" src="' + f + '" alt="' + esc(p.code + ' ' + p.brand + ' ' + pname(p)) + '" width="823" height="1000">' : '<div class="room-i dl on">' + dollHtml(p) + '</div>'; }
   var krFit = {};
   var tryCode = '', sex = 'w';   /* w 여자(태국샵은 채널 주인) · m 남자 · k 키즈 */
   /* 단추 셋 : 여자 · 남자 · 키즈(남녀를 안 나눈다). 그 모델이 입은 사진이 있는 옷이 앞, 아직 사진이 없는 옷은 여자 · 남자 뒤쪽에 걸어 둔다.
@@ -798,14 +798,14 @@
           '<button type="button" class="mini-cart" data-go="cart" aria-label="' + esc(L().cart) + '">' + esc(L().cart) + ' <b>' + cart.length + '</b></button>' +
         '</div>' +
         '<div class="photo' + (isSold ? ' sold' : '') + '" id="photo" role="button" tabindex="0" aria-label="' + esc(p.code) + '">' +
-          '<img id="mainimg"' + fitCls(g) + ' src="' + g.src + '" data-fb="' + (gal.length === 1 ? esc(p.imageUrl) : '') + '" alt="' + esc(p.code + ' ' + p.brand + ' ' + pname(p)) + '">' +
+          '<img id="mainimg" fetchpriority="high"' + fitCls(g) + ' src="' + g.src + '" data-fb="' + (gal.length === 1 ? esc(p.imageUrl) : '') + '" alt="' + esc(p.code + ' ' + p.brand + ' ' + pname(p)) + '">' +
           '<span class="ov code">' + esc(p.code) + '</span>' +
           (gal.length > 1 ? '<span class="ov slide">' + (galleryIdx + 1) + '<i>/</i>' + gal.length + '</span>' : '') +
           (isSold ? '<span class="ov sold">' + esc(L().sold) + '</span>' : '') +
-          (showLook ? '<div class="lookcard" data-idx="' + fitIdx + '" role="button" tabindex="0"><img' + fitCls(gal[fitIdx]) + ' src="' + gal[fitIdx].src + '" alt="' + esc(L().tryOn) + '"><span class="lt">' + esc(L().tryOn) + '</span></div>' : '') +
+          (showLook ? '<div class="lookcard" data-idx="' + fitIdx + '" role="button" tabindex="0"><img fetchpriority="low"' + fitCls(gal[fitIdx]) + ' src="' + gal[fitIdx].src + '" alt="' + esc(L().tryOn) + '"><span class="lt">' + esc(L().tryOn) + '</span></div>' : '') +
         '</div>' +
         (gal.length > 1 ? '<div class="thumbwrap"><div class="thumbs">' + gal.map(function (gg, i) {
-          return '<div class="th' + (i === galleryIdx ? ' on' : '') + (gg.kind === 'fit' ? ' fit' : '') + '" data-idx="' + i + '" role="button" tabindex="0" aria-label="' + (i + 1) + '"><img' + fitCls(gg) + ' src="' + gg.src + '" loading="lazy" alt=""></div>';
+          return '<div class="th' + (i === galleryIdx ? ' on' : '') + (gg.kind === 'fit' ? ' fit' : '') + '" data-idx="' + i + '" role="button" tabindex="0" aria-label="' + (i + 1) + '"><img fetchpriority="low"' + fitCls(gg) + ' src="' + gg.src + '" loading="lazy" alt=""></div>';
         }).join('') + '</div></div>' : '') +
         '<div class="dinfo">' +
           '<div class="dbrand">' + esc(p.brand) + '</div>' +
@@ -1214,8 +1214,9 @@
     return false;
   }
   function applySoldChange() {
-    recomputeSold();
+    var was = sold; recomputeSold();
     var pruned = pruneCart();
+    if (!adminMode && !pruned && sameMap(was, sold)) return;   /* 팔린 옷이 그대로면 다시 그리지 않는다(연결될 때마다 첫 화면이 깜빡이던 것) */
     if (pruned) showToast(L().removedToast);
     if (currentView.name === 'home') updateHomeGrid();
     else if (currentView.name === 'detail') {
@@ -1602,6 +1603,12 @@
   }
 
   /* ── 시작 ─────────────────────────────────── */
+  /* 상품 자료 : 인터넷이 잠깐 끊겨 못 받으면 오류를 띄우지 않고 1 · 2 · 4 · 8초 뒤에 다시 받는다 */
+  function getGoods(n) {
+    var u = ROOT + 'data/products.json?t=' + Math.floor(Date.now() / 300000);
+    return (n ? fetch(u + '&r=' + n) : (window.getj || fetch)(u)).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .catch(function (e) { if (n > 3) throw e; return new Promise(function (ok) { setTimeout(ok, 1000 << n); }).then(function () { return getGoods(n + 1); }); });
+  }
   function init() {
     viewEl = $('view');
     toastEl = $('toast');
@@ -1614,8 +1621,8 @@
     loadState();
     document.documentElement.lang = lang;
     Promise.all([
-      fetch(ROOT + 'data/products.json?t=' + Math.floor(Date.now() / 300000)).then(function (r) { return r.json(); }),
-      fetch(ROOT + 'data/sold.json?t=' + Date.now(), { cache: 'no-store' })
+      getGoods(0),
+      ((window.PRE && !ROOT && PRE.sold) || fetch(ROOT + 'data/sold.json?t=' + Date.now(), { cache: 'no-store' }))
         .then(function (r) { return r.ok ? r.json() : []; })
         .catch(function () { return []; }),
       !KR ? [] : fetch(MODEL_DIR + 'list.json?t=' + Date.now(), { cache: 'no-store' })
@@ -1623,7 +1630,7 @@
         .catch(function () { return []; }),
       window.ShopFun ? ShopFun.load(ROOT) : 0,
       window.Pages ? Pages.load(ROOT) : 0,
-      fetch(ROOT + 'img/fit_kr/list.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+      ((window.PRE && !ROOT && PRE.fit) || fetch(ROOT + 'img/fit_kr/list.json?t=' + Date.now(), { cache: 'no-store' })).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
     ]).then(function (res) {
       krFit = res[5] || {};
       data = res[0];

@@ -16,9 +16,12 @@
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function sway(sc) {
     if (!sc || !sc.classList.contains('rack') || still) return;
-    var r = sc.firstElementChild, a = 0, v = 0, last = sc.scrollLeft, on = 0;
-    function step() { v += -a * .055; v *= .955; a += v; if (!sc.isConnected || (Math.abs(a) < .12 && Math.abs(v) < .05)) { a = v = 0; on = 0; r.style.setProperty('--a', 0); return; } r.style.setProperty('--a', a.toFixed(2)); requestAnimationFrame(step); }
-    function push(f) { v = Math.max(-1.6, Math.min(1.6, v + f)); if (!on) { on = 1; requestAnimationFrame(step); } }
+    /* 보이는 옷만 흔든다. 백 벌 넘는 옷을 다 움직이면 폰에서 끊긴다 */
+    var vis = new Set(), all = sc.querySelectorAll('.hg'), a = 0, v = 0, last = sc.scrollLeft, on = 0;
+    if (window.IntersectionObserver) { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) vis.add(e.target); else { vis.delete(e.target); e.target.style.removeProperty('--a'); } }); }, { root: sc, rootMargin: '0px 60px' }); all.forEach(function (b) { io.observe(b); }); } else all.forEach(function (b) { vis.add(b); });
+    function set(x) { vis.forEach(function (b) { if (x) b.style.setProperty('--a', x); else b.style.removeProperty('--a'); }); }
+    function step() { v += -a * .055; v *= .955; a += v; if (!sc.isConnected || (Math.abs(a) < .12 && Math.abs(v) < .05)) { a = v = 0; on = 0; set(0); sc.classList.remove('mv'); return; } set(a.toFixed(2)); requestAnimationFrame(step); }
+    function push(f) { v = Math.max(-1.6, Math.min(1.6, v + f)); if (!on) { on = 1; sc.classList.add('mv'); requestAnimationFrame(step); } }
     sc.addEventListener('scroll', function () { var d = sc.scrollLeft - last; last = sc.scrollLeft; push(d * .03); }, { passive: true });
     sc.__push = push; if (!sway.hi) { sway.hi = 1; setTimeout(function () { push(1.3); }, 500); }
   }
@@ -33,6 +36,6 @@
   }
   /* 사람 없이 옷 한 벌을 크게 건다 */
   function big(p, lb) { var z = Z[p.code], h = H[p.code], k = Math.min(300 / z[3], 300 / z[2]), w = z[2] * k, t = z[3] * k; return '<svg class="doll real hung" viewBox="0 0 390 398" preserveAspectRatio="xMidYMin slice" role="img" aria-label="' + esc(lb) + '"><path d="M-10 38H400" stroke="#2B1020" stroke-width="9"/><path d="M195 70V56c0-5 8-7 8-15a8 8 0 0 0-16 0" fill="none" stroke="#2B1020" stroke-width="3.4" stroke-linecap="round"/><g class="cloth"><image href="' + root + 'pop/cut/' + encodeURIComponent(p.code) + '.webp" x="' + (195 - w * h[0]) + '" y="62" width="' + w + '" height="' + t + '"/></g></svg>'; }
-  function J(u) { return fetch(u).then(function (x) { return x.json(); }).catch(function () { return {}; }); }
+  function J(u) { return (window.getj || fetch)(u).then(function (x) { return x.json(); }).catch(function () { return {}; }); }
   window.Rack = { html: html, big: big, sway: sway, fly: fly, has: function (p) { return !!(Z[p.code] && H[p.code]); }, busy: function () { return !!busy; }, load: function (r) { root = r; return Promise.all([J(r + 'pop/size.json?t=' + Math.floor(Date.now() / 300000)), J(r + 'doll/hang.json?t=' + Math.floor(Date.now() / 300000))]).then(function (a) { Z = a[0]; H = a[1]; }); } };
 })();

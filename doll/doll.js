@@ -67,7 +67,7 @@
       + '<g stroke="#fff" stroke-width="5" stroke-linejoin="round"><path transform="translate(0 -5) scale(.8) translate(0 5)" d="' + BACK[who] + '" fill="#fff"/><path d="' + pathBody(q) + '" fill="#fff"/></g><path transform="translate(0 -5) scale(.8) translate(0 5)" d="' + BACK[who] + '" fill="' + HR + '"/><path d="' + pathBody(q) + '" fill="' + SK + '"/>' + base(q) + edge(p, -5, 1) + cloth(p, -5, 1) + '<g transform="translate(0 -5) scale(.8) translate(0 5)">' + face(who) + FRONT[who] + '</g></svg>';
   }
   window.Doll = {
-    load: function (root) { R = root; return fetch(root + 'doll/fit.json?v=4').then(function (r) { return r.json(); }).then(function (f) { F = f; }).catch(function () {}); },
+    load: function (root) { R = root; return (window.getj || fetch)(root + 'doll/fit.json?v=4').then(function (r) { return r.json(); }).then(function (f) { F = f; }).catch(function () {}); },
     has: function (p) { return !!F[p.code]; }, kid: function (p) { return !!(F[p.code] || [])[7]; }, cm: function (p) { return (F[p.code] || [])[5]; }, man: function () { return !!M.m; }, svg: doll
   };
 })();
