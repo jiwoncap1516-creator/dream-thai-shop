@@ -126,3 +126,4 @@ body { font-size: 15px; line-height: 1.55; }
   .pgs { grid-template-columns: repeat(3, 150px); }
   .grid { gap: 38px 14px; } .d2 .p-it img, .d2 .p-big img { height: 260px; } .d2 .p-hero > img { height: 400px; }
 }
+.dshare { border-radius: 2px; border-width: 1px; border-color: #ccc; color: #111; }

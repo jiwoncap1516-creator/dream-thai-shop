@@ -799,6 +799,7 @@
           '<h1 class="dname">' + esc(pname(p)) + '</h1>' +
           '<div class="dprice"><b class="krw">₩' + fmt(p.price) + '</b>' + (KR ? '' : '<b class="thb">฿' + fmt(p.thb) + '</b>') + '</div>' +
           (adminMode ? '<button type="button" class="pedit dedit" data-adm-price="' + p.code + '"><em>가격 수정</em></button>' : '') +
+          '<button type="button" class="dshare" id="dshare">' + shareTx(0) + '</button>' +
           (p.down ? '<div class="ddown"><span>' + esc(L().downBig) + '</span><b>' + esc(downLabel(p)) + '</b><em>' + esc(L().downNote) + '</em></div>' : '') +
           '<h2>' + esc(L().measTitle) + '</h2><div class="dspecs">' + measRows(p) + '</div>' +
           '<h2>' + esc(L().infoTitle) + '</h2>' + descHtml(p) +
@@ -810,6 +811,7 @@
         '</div>' +
       '</section>';
 
+    $('dshare').addEventListener('click', function () { shareItem(p); });
     var tOn = viewEl.querySelector('.th.on');
     var twrap = viewEl.querySelector('.thumbwrap');
     if (tOn && twrap) {
@@ -1069,6 +1071,15 @@
       qrModal.addEventListener('click', function () { qrModal.hidden = true; });
     }
     bindCommon();
+  }
+
+  /* 링크 보내기 : 받는 사람에게 그 옷 사진이 뜨는 주소(한국 s/품번 · 태국 t/품번, tools/make_links.py 가 만든다) */
+  function shareTx(i) { return ({ ko: ['링크 보내기', '링크를 복사했어요', '복사하지 못했어요'], en: ['Share link', 'Link copied', 'Could not copy the link'] }[lang] || ['ส่งลิงก์', 'คัดลอกลิงก์แล้ว', 'คัดลอกลิงก์ไม่สำเร็จ'])[i]; }
+  function shareItem(p) {
+    var url = new URL(ROOT + (KR ? 's/' : 't/') + encodeURIComponent(p.code) + '.html', location.href.split(/[?#]/)[0]).href;
+    var copy = function () { copyText(url).then(function (ok) { showToast(shareTx(ok ? 1 : 2)); }); };
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) navigator.share({ title: p.brand + ' ' + pname(p), url: url }).catch(function (e) { if (!e || e.name !== 'AbortError') copy(); });
+    else copy();
   }
 
   function copyText(text) {

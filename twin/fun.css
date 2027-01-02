@@ -42,3 +42,5 @@
 @media(max-width:759px){.sex button{min-width:0;padding:0 clamp(9px,3.1vw,13px)}.rand{padding:0 clamp(10px,3.2vw,17px)}}@media(max-width:380px){.sex button,.rand{font-size:13px}}
 /* 아무거나 : 부드럽게 겹치며 바뀐다 */
 #room .spin .sl{position:absolute;inset:0;overflow:hidden;animation:sl .3s ease-out both}@keyframes sl{from{opacity:0}to{opacity:1}}#room .spin{z-index:1}
+/* 상세 : 링크 보내기 */
+.dshare{display:block;min-height:44px;margin:10px 0 0;padding:0 18px;border:1.5px solid currentColor;border-radius:22px;background:none;color:var(--pink);font:600 15px/1 var(--sans);cursor:pointer}
