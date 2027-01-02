@@ -9,15 +9,15 @@
   "markup": 1.1,
   "rounding": 10
  },
- "builtAt": "2027-01-01 23:00 KST",
- "total": 129,
+ "builtAt": "2027-01-02 16:15 KST",
+ "total": 159,
  "chips": [
   {
    "key": "all",
    "labelEn": "All",
    "labelKo": "전체",
    "labelTh": "ทั้งหมด",
-   "count": 129
+   "count": 159
   },
   {
    "key": "노스페이스",
@@ -31,14 +31,14 @@
    "labelEn": "Adidas",
    "labelKo": "아디다스",
    "labelTh": "Adidas",
-   "count": 16
+   "count": 17
   },
   {
    "key": "나이키·조던",
    "labelEn": "Nike·Jordan",
    "labelKo": "나이키·조던",
    "labelTh": "Nike·Jordan",
-   "count": 8
+   "count": 9
   },
   {
    "key": "코닥",
@@ -52,28 +52,28 @@
    "labelEn": "Polo",
    "labelKo": "폴로",
    "labelTh": "Polo",
-   "count": 2
+   "count": 4
   },
   {
    "key": "뉴발란스",
    "labelEn": "New Balance",
    "labelKo": "뉴발란스",
    "labelTh": "New Balance",
-   "count": 7
+   "count": 8
   },
   {
    "key": "아이더",
    "labelEn": "Eider",
    "labelKo": "아이더",
    "labelTh": "Eider",
-   "count": 8
+   "count": 9
   },
   {
    "key": "디스커버리",
    "labelEn": "Discovery",
    "labelKo": "디스커버리",
    "labelTh": "Discovery",
-   "count": 4
+   "count": 6
   },
   {
    "key": "MLB",
@@ -94,14 +94,14 @@
    "labelEn": "NBA",
    "labelKo": "NBA",
    "labelTh": "NBA",
-   "count": 4
+   "count": 5
   },
   {
    "key": "타미",
    "labelEn": "Tommy Hilfiger",
    "labelKo": "타미힐피거",
    "labelTh": "Tommy Hilfiger",
-   "count": 4
+   "count": 6
   },
   {
    "key": "뉴에라",
@@ -122,7 +122,7 @@
    "labelEn": "COVERNAT",
    "labelKo": "커버낫",
    "labelTh": "COVERNAT",
-   "count": 3
+   "count": 4
   },
   {
    "key": "게스",
@@ -143,7 +143,7 @@
    "labelEn": "BLACKYAK",
    "labelKo": "블랙야크",
    "labelTh": "BLACKYAK",
-   "count": 2
+   "count": 3
   },
   {
    "key": "라코스테",
@@ -164,7 +164,7 @@
    "labelEn": "KANGOL",
    "labelKo": "캉골",
    "labelTh": "KANGOL",
-   "count": 1
+   "count": 3
   },
   {
    "key": "컬럼비아",
@@ -178,7 +178,7 @@
    "labelEn": "Levi's",
    "labelKo": "리바이스",
    "labelTh": "Levi's",
-   "count": 1
+   "count": 2
   },
   {
    "key": "세터",
@@ -192,7 +192,7 @@
    "labelEn": "Calvin Klein",
    "labelKo": "캘빈클라인",
    "labelTh": "Calvin Klein",
-   "count": 1
+   "count": 2
   },
   {
    "key": "팀버랜드",
@@ -227,14 +227,14 @@
    "labelEn": "Carhartt WIP",
    "labelKo": "칼하트",
    "labelTh": "Carhartt WIP",
-   "count": 1
+   "count": 2
   },
   {
    "key": "빈폴",
    "labelEn": "Beanpole",
    "labelKo": "빈폴",
    "labelTh": "Beanpole",
-   "count": 3
+   "count": 4
   },
   {
    "key": "네파",
@@ -248,7 +248,7 @@
    "labelEn": "Other",
    "labelKo": "기타 브랜드",
    "labelTh": "Other",
-   "count": 28
+   "count": 39
   }
  ],
  "products": [
@@ -10592,6 +10592,2277 @@
    "mKind": "top",
    "mChestTxt": "60 cm (23.6\")",
    "mLenTxt": "93 cm (36.6\")"
+  },
+  {
+   "seq": 694,
+   "seqLabel": "#694",
+   "code": "B133",
+   "brand": "DEMOO",
+   "brandKo": "데무",
+   "group": "기타",
+   "nameKo": "그레이 여우털 자켓",
+   "nameTh": "เสื้อแจ็คเก็ตขนสุนัขจิ้งจอก สีเทา",
+   "nameEn": "Fox Fur Jacket, Gray",
+   "colorKo": "그레이 배색",
+   "colorTh": "สีเทา",
+   "colorEn": "Gray",
+   "size": "82-90-160",
+   "sizeRaw": "82-90-160",
+   "sizeMsg": "82-90-160",
+   "realSize": "50×56cm",
+   "price": 200000,
+   "thb": 5640,
+   "img": "img/p/694.jpg",
+   "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798863816329/orig_1_1798863816330_39476943.jpg",
+   "gallery": [
+    {
+     "src": "img/p/694.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/fit/B133.jpg",
+     "kind": "fit",
+     "who": "w"
+    },
+    {
+     "src": "img/d/694/02.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/694/03.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/694/04.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/694/05.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/694/06.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/694/07.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/694/08.jpg",
+     "kind": "real"
+    }
+   ],
+   "hasFit": true,
+   "descKo": "품번: B133 (#694) · 사이즈: 82-90-160\n가단(가슴단면): 50 cm (19.7\")\n총장: 56 cm (22.0\")\n소재: 겉감: 여우털 100%, 안감: 폴리에스터 100%\n컨디션: 사용감 적음\n\n그레이 배색의 풍성한 여우털 소재가 돋보이는 DEMOO 여우털 자켓입니다. 부드럽고 도톰한 여우털 100% 겉감에 폴리에스터 안감을 덧댄 크롭 기장(총장 56cm) 아우터입니다. 그레이 톤의 레트로한 무드로 겨울 포인트 아우터로 활용하기 좋습니다.",
+   "descTh": "รหัส: B133 (#694) · ไซส์: 82-90-160\nอก (หน้าผ้า): 50 cm (19.7\")\nยาว: 56 cm (22.0\")\nวัสดุ: ผ้าด้านนอก: ขนสุนัขจิ้งจอก 100%, ผ้าซับใน: โพลีเอสเตอร์ 100%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อแจ็คเก็ตขนสุนัขจิ้งจอก DEMOO โทนสีเทาลายธรรมชาติ เนื้อขนฟูหนาจากขนสุนัขจิ้งจอก 100% ซับในโพลีเอสเตอร์ ทรงสั้นยาว 56 ซม. ให้ลุคเรโทรและเป็นไอเท็มเด่นช่วงฤดูหนาว",
+   "descEn": "Code: B133 (#694) · Size: 82-90-160\nChest (flat): 50 cm (19.7\")\nLength: 56 cm (22.0\")\nMaterial: Shell: 100% fox fur, Lining: 100% polyester\nCondition: Pre-owned, light wear\n\nA DEMOO fox fur jacket in a rich grey tone. The plush 100% fox fur shell over a polyester lining gives a warm retro look in a 56 cm cropped length.",
+   "order": 129,
+   "mChestCm": 50,
+   "mChestIn": "19.7",
+   "mLenCm": 56,
+   "mLenIn": "22.0",
+   "mKind": "top",
+   "mChestTxt": "50 cm (19.7\")",
+   "mLenTxt": "56 cm (22.0\")"
+  },
+  {
+   "seq": 695,
+   "seqLabel": "#695",
+   "code": "B134",
+   "brand": "Izzat Baba",
+   "brandKo": "잇잱바바",
+   "group": "기타",
+   "nameKo": "브라운 알파카 롱 코트",
+   "nameTh": "เสื้อโค้ท롱อัลปากาผสมขนสัตว์ สีน้ำตาล",
+   "nameEn": "Alpaca Wool Blend Long Coat, Brown",
+   "colorKo": "브라운",
+   "colorTh": "สีน้ำตาล",
+   "colorEn": "Brown",
+   "size": "94-94-165",
+   "sizeRaw": "94-94-165",
+   "sizeMsg": "94-94-165",
+   "realSize": "63×99cm",
+   "price": 40000,
+   "thb": 1130,
+   "img": "img/p/695.jpg",
+   "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798864111553/orig_1_1798864111554_6710cf66.jpg",
+   "gallery": [
+    {
+     "src": "img/p/695.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/fit/B134.jpg",
+     "kind": "fit",
+     "who": "w"
+    },
+    {
+     "src": "img/d/695/02.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/695/03.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/695/04.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/695/05.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/695/06.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/695/07.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/695/08.jpg",
+     "kind": "real"
+    }
+   ],
+   "hasFit": true,
+   "descKo": "품번: B134 (#695) · 사이즈: 94-94-165\n가단(가슴단면): 63 cm (24.8\")\n총장: 99 cm (39.0\")\n소재: 겉감 알파카 74% 모 26%, 안감 폴리에스터 100%\n컨디션: 사용감 적음\n\n부드러운 브라운 컬러의 잇잱바바 알파카 모 혼방 롱 코트입니다. 알파카 74%와 모 26% 혼방 겉감으로 포근한 터치감과 보온성을 갖추었으며, 여유 있는 실루엣과 롱 기장(총장 99cm)으로 겨울 아우터로 좋습니다. 안감 전체 폴리에스터 처리로 착용감이 매끄럽습니다.",
+   "descTh": "รหัส: B134 (#695) · ไซส์: 94-94-165\nอก (หน้าผ้า): 63 cm (24.8\")\nยาว: 99 cm (39.0\")\nวัสดุ: ผ้าด้านนอก: อัลปากา 74% ขนสัตว์ 26%, ผ้าซับใน: โพลีเอสเตอร์ 100%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อโค้ททรงยาว Izzat Baba สีน้ำตาล ผ้าผสมอัลปากา 74% และขนสัตว์ 26% ให้สัมผัสนุ่มและอบอุ่น ทรงหลวมยาว 99 ซม. ซับในโพลีเอสเตอร์เต็มตัว สวมใส่ง่ายในฤดูหนาว",
+   "descEn": "Code: B134 (#695) · Size: 94-94-165\nChest (flat): 63 cm (24.8\")\nLength: 99 cm (39.0\")\nMaterial: Shell: 74% alpaca 26% wool, Lining: 100% polyester\nCondition: Pre-owned, light wear\n\nAn Izzat Baba brown long coat in an alpaca-wool blend (74% alpaca, 26% wool) for a soft, warm feel. Its relaxed silhouette and 99 cm length make it a strong winter outer, fully lined in polyester.",
+   "order": 130,
+   "mChestCm": 63,
+   "mChestIn": "24.8",
+   "mLenCm": 99,
+   "mLenIn": "39.0",
+   "mKind": "top",
+   "mChestTxt": "63 cm (24.8\")",
+   "mLenTxt": "99 cm (39.0\")"
+  },
+  {
+   "seq": 696,
+   "seqLabel": "#696",
+   "code": "B135",
+   "brand": "Tomboy",
+   "brandKo": "톰보이",
+   "group": "기타",
+   "nameKo": "카키 울 벨티드 코트",
+   "nameTh": "เสื้อโค้ทวูลมีเข็มขัด สีคากิ",
+   "nameEn": "Wool Belted Coat, Khaki",
+   "colorKo": "카키",
+   "colorTh": "สีคากิ",
+   "colorEn": "Khaki",
+   "size": "80-90-150",
+   "sizeRaw": "80-90-150",
+   "sizeMsg": "80-90-150",
+   "realSize": "62×98cm",
+   "price": 45000,
+   "thb": 1270,
+   "img": "img/p/696.jpg",
+   "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798864595354/orig_1_1798864595355_a9d6a50a.jpg",
+   "gallery": [
+    {
+     "src": "img/p/696.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/fit/B135.jpg",
+     "kind": "fit",
+     "who": "w"
+    },
+    {
+     "src": "img/d/696/02.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/696/03.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/696/04.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/696/05.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/696/06.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/696/07.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/696/08.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/696/09.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/696/10.jpg",
+     "kind": "real"
+    }
+   ],
+   "hasFit": true,
+   "descKo": "품번: B135 (#696) · 사이즈: 80-90-150\n가단(가슴단면): 62 cm (24.4\")\n총장: 98 cm (38.6\")\n소재: 모 68%, 나일론 32%\n컨디션: 사용감 적음\n\n톰보이의 카키 컬러 울 벨티드 코트입니다. 모 68%·나일론 32% 혼방 소재로 탄탄하고 보온성 있는 겉감이며, 스탠드 칼라와 앞 단추 여밈, 허리 벨트로 깔끔한 실루엣을 잡아 주는 롱 코트(총장 98cm)입니다.",
+   "descTh": "รหัส: B135 (#696) · ไซส์: 80-90-150\nอก (หน้าผ้า): 62 cm (24.4\")\nยาว: 98 cm (38.6\")\nวัสดุ: ขนสัตว์ 68%, ไนลอน 32%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อโค้ทวูล TOMBOY สีคากิ ผ้าขนสัตว์ 68% ไนลอน 32% เนื้อแน่นให้ความอบอุ่น ทรงยาว 98 ซม. คอตั้ง กระดุมหน้า และเข็มขัดเอวช่วยเก็บทรงให้ดูเรียบร้อย",
+   "descEn": "Code: B135 (#696) · Size: 80-90-150\nChest (flat): 62 cm (24.4\")\nLength: 98 cm (38.6\")\nMaterial: 68% wool, 32% nylon\nCondition: Pre-owned, light wear\n\nA Tomboy khaki wool belted coat in a 68% wool, 32% nylon blend. A stand collar, front buttons and a waist belt define a clean long silhouette (98 cm).",
+   "order": 131,
+   "mChestCm": 62,
+   "mChestIn": "24.4",
+   "mLenCm": 98,
+   "mLenIn": "38.6",
+   "mKind": "top",
+   "mChestTxt": "62 cm (24.4\")",
+   "mLenTxt": "98 cm (38.6\")"
+  },
+  {
+   "seq": 697,
+   "seqLabel": "#697",
+   "code": "B136",
+   "brand": "Levi's",
+   "brandKo": "리바이스",
+   "group": "리바이스",
+   "nameKo": "블랙 양가죽 라이더 자켓",
+   "nameTh": "เสื้อแจ็คเก็ตหนังแกะทรงไรเดอร์ สีดำ",
+   "nameEn": "Lambskin Rider Jacket, Black",
+   "colorKo": "블랙",
+   "colorTh": "สีดำ",
+   "colorEn": "Black",
+   "size": "90",
+   "sizeRaw": "90",
+   "sizeMsg": "90",
+   "realSize": "48×51cm",
+   "price": 100000,
+   "thb": 2820,
+   "img": "img/p/697.jpg",
+   "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798864770330/orig_1_1798864770330_e5234e53.jpg",
+   "gallery": [
+    {
+     "src": "img/p/697.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/fit/B136.jpg",
+     "kind": "fit",
+     "who": "w"
+    },
+    {
+     "src": "img/d/697/02.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/697/03.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/697/04.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/697/05.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/697/06.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/697/07.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/697/08.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/697/09.jpg",
+     "kind": "real"
+    }
+   ],
+   "hasFit": true,
+   "descKo": "품번: B136 (#697) · 사이즈: 90\n가단(가슴단면): 48 cm (18.9\")\n총장: 51 cm (20.1\")\n소재: 겉감: 양가죽 100%, 안감: 폴리에스터 100%\n컨디션: 사용감 적음\n\n부드러운 양가죽 100%로 제작된 리바이스 블랙 라이더 자켓입니다. 앞면 두 개의 플랩 포켓과 스냅 칼라, 지퍼 여밈으로 클래식한 라이더 무드를 살렸으며, 폴리에스터 안감을 덧대 착용감이 편합니다. 크롭 기장(총장 51cm)으로 다양한 스타일링에 매치하기 좋습니다.",
+   "descTh": "รหัส: B136 (#697) · ไซส์: 90\nอก (หน้าผ้า): 48 cm (18.9\")\nยาว: 51 cm (20.1\")\nวัสดุ: ผ้าด้านนอก: หนังแกะ 100%, ผ้าซับใน: โพลีเอสเตอร์ 100%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อแจ็คเก็ตหนังแกะ Levi's สีดำ หนังแท้ 100% ทรงไรเดอร์คลาสสิก มีกระเป๋าฝาปิดสองข้าง คอสแนป และซิปหน้า ซับในโพลีเอสเตอร์ ทรงสั้นยาว 51 ซม. เข้ากับหลายลุค",
+   "descEn": "Code: B136 (#697) · Size: 90\nChest (flat): 48 cm (18.9\")\nLength: 51 cm (20.1\")\nMaterial: Shell: 100% lambskin leather, Lining: 100% polyester\nCondition: Pre-owned, light wear\n\nA Levi's black rider jacket in supple 100% lambskin leather. Dual flap chest pockets, a snap collar and zip front give the classic biker look, with a polyester lining and a 51 cm cropped length.",
+   "order": 132,
+   "mChestCm": 48,
+   "mChestIn": "18.9",
+   "mLenCm": 51,
+   "mLenIn": "20.1",
+   "mKind": "top",
+   "mChestTxt": "48 cm (18.9\")",
+   "mLenTxt": "51 cm (20.1\")"
+  },
+  {
+   "seq": 698,
+   "seqLabel": "#698",
+   "code": "B137",
+   "brand": "NBA",
+   "brandKo": "NBA",
+   "group": "NBA",
+   "nameKo": "블랙 페이크퍼 후드집업",
+   "nameTh": "เสื้อฮู้ดซิปเฟคเฟอร์ สีดำ",
+   "nameEn": "Fake Fur Hooded Zip-Up, Black",
+   "colorKo": "블랙",
+   "colorTh": "สีดำ",
+   "colorEn": "Black",
+   "size": "XL",
+   "sizeRaw": "XL",
+   "sizeMsg": "XL",
+   "realSize": "71×74cm",
+   "price": 25000,
+   "thb": 700,
+   "img": "img/p/698.jpg",
+   "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798864955771/orig_1_1798864955771_57c2272c.jpg",
+   "gallery": [
+    {
+     "src": "img/p/698.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/fit_m/B137.jpg",
+     "kind": "fit",
+     "who": "m"
+    },
+    {
+     "src": "img/d/698/02.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/698/03.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/698/04.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/698/05.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/698/06.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/698/07.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/698/08.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/698/09.jpg",
+     "kind": "real"
+    }
+   ],
+   "hasFit": true,
+   "descKo": "품번: B137 (#698) · 사이즈: XL\n가단(가슴단면): 71 cm (28.0\")\n총장: 74 cm (29.1\")\n소재: 폴리에스터 100%\n컨디션: 사용감 적음\n\n부드러운 페이크퍼 소재의 NBA 블랙 후드집업입니다. 도톰한 털 안감이 포근한 겨울용 후드집업으로, 가슴의 NBA 로고 패치와 앞 지퍼 여밈이 포인트입니다. 여유 있는 XL 사이즈로 레이어드에도 부담 없습니다.",
+   "descTh": "รหัส: B137 (#698) · ไซส์: XL\nอก (หน้าผ้า): 71 cm (28.0\")\nยาว: 74 cm (29.1\")\nวัสดุ: โพลีเอสเตอร์ 100%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อฮู้ดซิปเฟคเฟอร์ NBA สีดำ เนื้อขนนุ่มฟูให้ความอบอุ่นช่วงฤดูหนาว มีป้ายโลโก้ NBA ที่อก ซิปหน้า ไซส์ XL ทรงหลวม ใส่ซ้อนได้สบาย",
+   "descEn": "Code: B137 (#698) · Size: XL\nChest (flat): 71 cm (28.0\")\nLength: 74 cm (29.1\")\nMaterial: 100% polyester\nCondition: Pre-owned, light wear\n\nAn NBA black hooded zip-up in soft fake fur. The plush pile keeps it warm, with an NBA logo patch on the chest and a full front zip in a roomy XL fit.",
+   "order": 133,
+   "mChestCm": 71,
+   "mChestIn": "28.0",
+   "mLenCm": 74,
+   "mLenIn": "29.1",
+   "mKind": "top",
+   "mChestTxt": "71 cm (28.0\")",
+   "mLenTxt": "74 cm (29.1\")"
+  },
+  {
+   "seq": 699,
+   "seqLabel": "#699",
+   "code": "B138",
+   "brand": "Discovery",
+   "brandKo": "디스커버리",
+   "group": "디스커버리",
+   "nameKo": "그레이 플리스 후드 자켓",
+   "nameTh": "เสื้อแจ็คเก็ตฟลีซมีฮู้ด สีเทา",
+   "nameEn": "Fleece Hooded Jacket, Gray",
+   "colorKo": "그레이",
+   "colorTh": "สีเทา",
+   "colorEn": "Gray",
+   "size": "95",
+   "sizeRaw": "95",
+   "sizeMsg": "95",
+   "realSize": "60×68cm",
+   "price": 30000,
+   "thb": 850,
+   "img": "img/p/699.jpg",
+   "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798865156606/orig_1_1798865156606_1143c50c.jpg",
+   "gallery": [
+    {
+     "src": "img/p/699.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/fit/B138.jpg",
+     "kind": "fit",
+     "who": "w"
+    },
+    {
+     "src": "img/d/699/02.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/699/03.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/699/04.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/699/05.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/699/06.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/699/07.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/699/08.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/699/09.jpg",
+     "kind": "real"
+    }
+   ],
+   "hasFit": true,
+   "descKo": "품번: B138 (#699) · 사이즈: 95\n가단(가슴단면): 60 cm (23.6\")\n총장: 68 cm (26.8\")\n소재: 폴리에스터 혼방\n컨디션: 사용감 적음\n\n디스커버리 익스페디션의 그레이 플리스 후드 자켓입니다. 폴리에스터 혼방 플리스 소재로 가볍고 포근하며, 가슴 로고 패치와 후드 디자인으로 아웃도어·데일리 모두 활용하기 좋습니다. 95 사이즈로 단독 또는 이너 레이어드에 적당합니다.",
+   "descTh": "รหัส: B138 (#699) · ไซส์: 95\nอก (หน้าผ้า): 60 cm (23.6\")\nยาว: 68 cm (26.8\")\nวัสดุ: ผสมโพลีเอสเตอร์\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อแจ็คเก็ตฟลีซมีฮู้ด Discovery Expedition สีเทา ผสมโพลีเอสเตอร์ น้ำหนักเบาและนุ่มอุ่น มีป้ายโลโก้ที่อก ไซส์ 95 ใส่เดี่ยวหรือซ้อนก็ได้",
+   "descEn": "Code: B138 (#699) · Size: 95\nChest (flat): 60 cm (23.6\")\nLength: 68 cm (26.8\")\nMaterial: Polyester blend\nCondition: Pre-owned, light wear\n\nA Discovery Expedition grey fleece hooded jacket in a polyester blend — light and cozy, with a chest logo patch. Size 95 works alone or as a layering piece.",
+   "order": 134,
+   "mChestCm": 60,
+   "mChestIn": "23.6",
+   "mLenCm": 68,
+   "mLenIn": "26.8",
+   "mKind": "top",
+   "mChestTxt": "60 cm (23.6\")",
+   "mLenTxt": "68 cm (26.8\")"
+  },
+  {
+   "seq": 700,
+   "seqLabel": "#700",
+   "code": "B139",
+   "brand": "Calvin Klein Jeans",
+   "brandKo": "캘빈클라인 진",
+   "group": "캘빈클라인",
+   "nameKo": "차콜 다운 패딩 점퍼",
+   "nameTh": "เสื้อแจ็คเก็ตดาวน์กันหนาว สีชาร์โคล",
+   "nameEn": "Down Puffer Jacket, Charcoal",
+   "colorKo": "차콜 그레이",
+   "colorTh": "สีชาร์โคล",
+   "colorEn": "Charcoal Gray",
+   "size": "M",
+   "sizeRaw": "M",
+   "sizeMsg": "M",
+   "realSize": "53×65cm",
+   "price": 30000,
+   "thb": 850,
+   "img": "img/p/700.jpg",
+   "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798865354073/orig_1_1798865354073_b7570c56.jpg",
+   "gallery": [
+    {
+     "src": "img/p/700.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/fit/B139.jpg",
+     "kind": "fit",
+     "who": "w"
+    },
+    {
+     "src": "img/d/700/02.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/700/03.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/700/04.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/700/05.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/700/06.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/700/07.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/700/08.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/700/09.jpg",
+     "kind": "real"
+    }
+   ],
+   "hasFit": true,
+   "descKo": "품번: B139 (#700) · 사이즈: M\n가단(가슴단면): 53 cm (20.9\")\n총장: 65 cm (25.6\")\n소재: 솜털(다운) 및 깃털(페더) 혼합제품\n컨디션: 사용감 적음\n\n캘빈클라인 진의 차콜 그레이 다운 패딩 점퍼입니다. 솜털·깃털 혼합 충전재로 보온성을 갖추었고, 스탠드 칼라와 앞 지퍼, 가슴 지퍼 포켓으로 깔끔하게 마무리한 데일리 패딩입니다. M 사이즈(가슴단면 53cm·총장 65cm)입니다.",
+   "descTh": "รหัส: B139 (#700) · ไซส์: M\nอก (หน้าผ้า): 53 cm (20.9\")\nยาว: 65 cm (25.6\")\nวัสดุ: ไส้ใน: ขนอ่อนและขนนก (ดาวน์-เฟเดอร์) ผสม\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อแจ็คเก็ตดาวน์ Calvin Klein Jeans สีชาร์โคล ไส้ในขนอ่อนและขนนกให้ความอบอุ่น คอตั้ง ซิปหน้า และกระเป๋าซิปที่อก ดีไซน์เรียบง่าย ไซส์ M (อก 53 ซม. / ยาว 65 ซม.)",
+   "descEn": "Code: B139 (#700) · Size: M\nChest (flat): 53 cm (20.9\")\nLength: 65 cm (25.6\")\nMaterial: Filling: down and feather blend\nCondition: Pre-owned, light wear\n\nA Calvin Klein Jeans charcoal down puffer with down-and-feather fill, stand collar, front zip and a chest zip pocket. A clean everyday puffer in size M (chest 53 cm, length 65 cm).",
+   "order": 135,
+   "mChestCm": 53,
+   "mChestIn": "20.9",
+   "mLenCm": 65,
+   "mLenIn": "25.6",
+   "mKind": "top",
+   "mChestTxt": "53 cm (20.9\")",
+   "mLenTxt": "65 cm (25.6\")"
+  },
+  {
+   "seq": 701,
+   "seqLabel": "#701",
+   "code": "B140",
+   "brand": "Eider",
+   "brandKo": "아이더",
+   "group": "아이더",
+   "nameKo": "네이비 고어텍스 인피니움 플리스",
+   "nameTh": "เสื้อฟลีซซิป GORE-TEX INFINIUM สีเนวี",
+   "nameEn": "Gore-Tex Infinium Fleece Zip-Up, Navy",
+   "colorKo": "네이비",
+   "colorTh": "สีเนวี",
+   "colorEn": "Navy",
+   "size": "XXL",
+   "sizeRaw": "XXL",
+   "sizeMsg": "XXL",
+   "realSize": "63×72cm",
+   "price": 30000,
+   "thb": 850,
+   "img": "img/p/701.jpg",
+   "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798865547143/orig_1_1798865547143_7099bd34.jpg",
+   "gallery": [
+    {
+     "src": "img/p/701.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/fit_m/B140.jpg",
+     "kind": "fit",
+     "who": "m"
+    },
+    {
+     "src": "img/d/701/02.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/701/03.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/701/04.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/701/05.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/701/06.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/701/07.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/701/08.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/701/09.jpg",
+     "kind": "real"
+    }
+   ],
+   "hasFit": true,
+   "descKo": "품번: B140 (#701) · 사이즈: XXL\n가단(가슴단면): 63 cm (24.8\")\n총장: 72 cm (28.3\")\n소재: 겉감 폴리에스터 100%, 배색 나일론 100%, 안감 폴리에스터 100%, 충전재 폴리에스터 100%\n컨디션: 사용감 적음\n\n아이더의 네이비 고어텍스 인피니움 플리스 짚업 자켓입니다. 보온성 좋은 플리스에 GORE-TEX INFINIUM 기능성 원단을 적용해 바람을 막아 주며, 소매 로고 프린트와 가슴 로고 패치가 포인트입니다. 여유 있는 XXL 사이즈입니다.",
+   "descTh": "รหัส: B140 (#701) · ไซส์: XXL\nอก (หน้าผ้า): 63 cm (24.8\")\nยาว: 72 cm (28.3\")\nวัสดุ: ผ้าด้านนอก: โพลีเอสเตอร์ 100%, ผ้าแทรก: ไนลอน 100%, ผ้าซับใน: โพลีเอสเตอร์ 100%, ไส้ใน: โพลีเอสเตอร์ 100%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อฟลีซซิป Eider สีเนวี ใช้ผ้า GORE-TEX INFINIUM กันลมพร้อมความอบอุ่นจากฟลีซ มีโลโก้ที่แขนและที่อก ไซส์ XXL ทรงหลวม",
+   "descEn": "Code: B140 (#701) · Size: XXL\nChest (flat): 63 cm (24.8\")\nLength: 72 cm (28.3\")\nMaterial: Shell: 100% polyester, Contrast: 100% nylon, Lining: 100% polyester, Filling: 100% polyester\nCondition: Pre-owned, light wear\n\nAn Eider navy GORE-TEX INFINIUM fleece zip-up — warm fleece with wind-blocking fabric, sleeve print and chest logo. Roomy XXL.",
+   "order": 136,
+   "mChestCm": 63,
+   "mChestIn": "24.8",
+   "mLenCm": 72,
+   "mLenIn": "28.3",
+   "mKind": "top",
+   "mChestTxt": "63 cm (24.8\")",
+   "mLenTxt": "72 cm (28.3\")"
+  },
+  {
+   "seq": 702,
+   "seqLabel": "#702",
+   "code": "B141",
+   "brand": "Discovery",
+   "brandKo": "디스커버리",
+   "group": "디스커버리",
+   "nameKo": "아이보리 써모라이트 플리스 후드집업",
+   "nameTh": "เสื้อฟลีซมีฮู้ดซิป Thermolite สีไอวอรี่",
+   "nameEn": "Thermolite Fleece Hooded Zip-Up, Ivory",
+   "colorKo": "아이보리",
+   "colorTh": "สีไอวอรี่",
+   "colorEn": "Ivory",
+   "size": "95",
+   "sizeRaw": "95",
+   "sizeMsg": "95",
+   "realSize": "56×63cm",
+   "price": 30000,
+   "thb": 850,
+   "img": "img/p/702.jpg",
+   "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798865681326/orig_1_1798865681326_30b54dfe.jpg",
+   "gallery": [
+    {
+     "src": "img/p/702.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/fit/B141.jpg",
+     "kind": "fit",
+     "who": "w"
+    },
+    {
+     "src": "img/d/702/02.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/702/03.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/702/04.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/702/05.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/702/06.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/702/07.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/702/08.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/702/09.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/702/10.jpg",
+     "kind": "real"
+    }
+   ],
+   "hasFit": true,
+   "descKo": "품번: B141 (#702) · 사이즈: 95\n가단(가슴단면): 56 cm (22.0\")\n총장: 63 cm (24.8\")\n소재: 폴리에스터 혼방\n컨디션: 사용감 적음\n\n디스커버리 익스페디션의 아이보리 써모라이트 플리스 후드 집업입니다. 보온성이 우수한 써모라이트 소재와 폴리에스터 혼방 플리스로 포근하며, 가슴 포켓과 후드로 실용성을 더했습니다. 95 사이즈(가슴단면 56cm·총장 63cm)입니다.",
+   "descTh": "รหัส: B141 (#702) · ไซส์: 95\nอก (หน้าผ้า): 56 cm (22.0\")\nยาว: 63 cm (24.8\")\nวัสดุ: ผสมโพลีเอสเตอร์\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อฟลีซมีฮู้ดซิป Thermolite Discovery Expedition สีไอวอรี่ เนื้อฟลีซผสมโพลีเอสเตอร์อุ่นสบาย มีกระเป๋าที่อกและฮู้ด ไซส์ 95 (อก 56 ซม. / ยาว 63 ซม.)",
+   "descEn": "Code: B141 (#702) · Size: 95\nChest (flat): 56 cm (22.0\")\nLength: 63 cm (24.8\")\nMaterial: Polyester blend\nCondition: Pre-owned, light wear\n\nA Discovery Expedition ivory Thermolite fleece hooded zip-up in a warm polyester-blend fleece, with a chest pocket and hood. Size 95 (chest 56 cm, length 63 cm).",
+   "order": 137,
+   "mChestCm": 56,
+   "mChestIn": "22.0",
+   "mLenCm": 63,
+   "mLenIn": "24.8",
+   "mKind": "top",
+   "mChestTxt": "56 cm (22.0\")",
+   "mLenTxt": "63 cm (24.8\")"
+  },
+  {
+   "seq": 703,
+   "seqLabel": "#703",
+   "code": "B142",
+   "brand": "Polo Ralph Lauren",
+   "brandKo": "폴로 랄프로렌",
+   "group": "폴로",
+   "nameKo": "차콜 그레이 퀼팅 자켓",
+   "nameTh": "เสื้อแจ็คเก็ตควิลต์ สีชาร์โคล",
+   "nameEn": "Quilted Jacket, Charcoal Gray",
+   "colorKo": "차콜 그레이",
+   "colorTh": "สีชาร์โคล",
+   "colorEn": "Charcoal Gray",
+   "size": "L",
+   "sizeRaw": "L",
+   "sizeMsg": "L",
+   "realSize": "63×64cm",
+   "price": 99000,
+   "thb": 2790,
+   "img": "img/p/703.jpg",
+   "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798865849156/orig_1_1798865849156_bc66c029.jpg",
+   "gallery": [
+    {
+     "src": "img/p/703.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/fit_m/B142.jpg",
+     "kind": "fit",
+     "who": "m"
+    },
+    {
+     "src": "img/d/703/02.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/703/03.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/703/04.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/703/05.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/703/06.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/703/07.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/703/08.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/703/09.jpg",
+     "kind": "real"
+    }
+   ],
+   "hasFit": true,
+   "descKo": "품번: B142 (#703) · 사이즈: L\n가단(가슴단면): 63 cm (24.8\")\n총장: 64 cm (25.2\")\n소재: 나일론 혼방\n컨디션: 사용감 적음\n\n폴로 랄프 로렌의 차콜 그레이 퀼팅 자켓입니다. 나일론 혼방 소재에 잔잔한 퀼팅 스티치를 넣은 클래식한 아우터로, 칼라와 앞 여밈, 가슴 포켓 디테일이 깔끔합니다. L 사이즈(가슴단면 63cm·총장 64cm)로 남성분들께 잘 맞습니다.",
+   "descTh": "รหัส: B142 (#703) · ไซส์: L\nอก (หน้าผ้า): 63 cm (24.8\")\nยาว: 64 cm (25.2\")\nวัสดุ: ผสมไนลอน\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อแจ็คเก็ตควิลต์ Polo Ralph Lauren สีชาร์โคล ผสมไนลอน พร้อมลายควิลต์และปกคอแบบคลาสสิก มีกระเป๋าที่อก ไซส์ L (อก 63 ซม. / ยาว 64 ซม.)",
+   "descEn": "Code: B142 (#703) · Size: L\nChest (flat): 63 cm (24.8\")\nLength: 64 cm (25.2\")\nMaterial: Nylon blend\nCondition: Pre-owned, light wear\n\nA Polo Ralph Lauren charcoal-grey quilted jacket in a nylon blend, with neat quilting, a classic collar and chest pocket. Size L (chest 63 cm, length 64 cm).",
+   "order": 138,
+   "mChestCm": 63,
+   "mChestIn": "24.8",
+   "mLenCm": 64,
+   "mLenIn": "25.2",
+   "mKind": "top",
+   "mChestTxt": "63 cm (24.8\")",
+   "mLenTxt": "64 cm (25.2\")",
+   "thOnly": true
+  },
+  {
+   "seq": 704,
+   "seqLabel": "#704",
+   "code": "B143",
+   "brand": "KANGOL",
+   "brandKo": "캉골",
+   "group": "캉골",
+   "nameKo": "블랙 와펜 스타디움 자켓",
+   "nameTh": "เสื้อแจ็คเก็ตสเตเดียม สีดำ",
+   "nameEn": "Stadium Jacket, Black",
+   "colorKo": "블랙",
+   "colorTh": "สีดำ",
+   "colorEn": "Black",
+   "size": "M",
+   "sizeRaw": "M",
+   "sizeMsg": "M",
+   "realSize": "52×64cm",
+   "price": 30000,
+   "thb": 850,
+   "img": "img/p/704.jpg",
+   "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798866019380/orig_1_1798866019380_bfd428a3.jpg",
+   "gallery": [
+    {
+     "src": "img/p/704.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/fit/B143.jpg",
+     "kind": "fit",
+     "who": "w"
+    },
+    {
+     "src": "img/d/704/02.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/704/03.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/704/04.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/704/05.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/704/06.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/704/07.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/704/08.jpg",
+     "kind": "real"
+    }
+   ],
+   "hasFit": true,
+   "descKo": "품번: B143 (#704) · 사이즈: M\n가단(가슴단면): 52 cm (20.5\")\n총장: 64 cm (25.2\")\n소재: 겉감 모 53%, 폴리에스터 30%, 아크릴 7%, 나일론 4%, 레이온 4%, 면 2% / 배색 폴리우레탄 57%, 레이온 36% 등\n컨디션: 사용감 적음\n\n캉골의 블랙 와펜 스타디움 자켓입니다. 모 혼방 바디에 스냅 버튼 앞여밈, 소매 배색과 가슴 와펜 패치로 스타디움 자켓 특유의 캐주얼한 무드를 살렸습니다. 데일리로 입기 좋은 M 사이즈(가슴단면 52cm·총장 64cm)입니다.",
+   "descTh": "รหัส: B143 (#704) · ไซส์: M\nอก (หน้าผ้า): 52 cm (20.5\")\nยาว: 64 cm (25.2\")\nวัสดุ: ผ้าด้านนอก: ขนสัตว์ 53%, โพลีเอสเตอร์ 30%, อะคริลิก 7%, ไนลอน 4%, เรยอน 4%, ฝ้าย 2% / ผ้าแทรก: โพลียูรีเทน 57%, เรยอน 36% ฯลฯ\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อแจ็คเก็ตสเตเดียม KANGOL สีดำ ตัวเสื้อผสมขนสัตว์ กระดุมสแนปหน้า แขนตัดสีตัด และป้ายสัญลักษณ์ที่อก ไซส์ M (อก 52 ซม. / ยาว 64 ซม.)",
+   "descEn": "Code: B143 (#704) · Size: M\nChest (flat): 52 cm (20.5\")\nLength: 64 cm (25.2\")\nMaterial: Shell: 53% wool, 30% polyester, 7% acrylic, 4% nylon, 4% rayon, 2% cotton / Contrast: 57% polyurethane, 36% rayon, etc.\nCondition: Pre-owned, light wear\n\nA KANGOL black stadium jacket in a wool-blend body with snap front, contrast sleeves and a chest patch for a casual varsity mood. Size M (chest 52 cm, length 64 cm).",
+   "order": 139,
+   "mChestCm": 52,
+   "mChestIn": "20.5",
+   "mLenCm": 64,
+   "mLenIn": "25.2",
+   "mKind": "top",
+   "mChestTxt": "52 cm (20.5\")",
+   "mLenTxt": "64 cm (25.2\")"
+  },
+  {
+   "seq": 705,
+   "seqLabel": "#705",
+   "code": "B144",
+   "brand": "Mark Gonzales",
+   "brandKo": "마크곤잘레스",
+   "group": "기타",
+   "nameKo": "아이보리 플리스 짚업 자켓",
+   "nameTh": "เสื้อแจ็คเก็ตฟลีซซิป สีไอวอรี่",
+   "nameEn": "Fleece Zip-Up Jacket, Ivory",
+   "colorKo": "아이보리",
+   "colorTh": "สีไอวอรี่",
+   "colorEn": "Ivory",
+   "size": "M",
+   "sizeRaw": "M",
+   "sizeMsg": "M",
+   "realSize": "66×72cm",
+   "price": 20000,
+   "thb": 560,
+   "img": "img/p/705.jpg",
+   "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798866180988/orig_1_1798866180988_b2f65117.jpg",
+   "gallery": [
+    {
+     "src": "img/p/705.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/fit/B144.jpg",
+     "kind": "fit",
+     "who": "w"
+    },
+    {
+     "src": "img/d/705/02.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/705/03.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/705/04.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/705/05.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/705/06.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/705/07.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/705/08.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/705/09.jpg",
+     "kind": "real"
+    }
+   ],
+   "hasFit": true,
+   "descKo": "품번: B144 (#705) · 사이즈: M\n가단(가슴단면): 66 cm (26.0\")\n총장: 72 cm (28.3\")\n소재: 폴리에스터 100%\n컨디션: 사용감 적음\n\n마크곤잘레스의 아이보리 플리스 짚업 자켓입니다. 폴리에스터 100% 플리스 소재로 가볍고 포근하며, 작은 로고 자수가 은은한 포인트입니다. 스탠드 칼라와 앞 지퍼로 간절기 아우터로 활용하기 좋은 M 사이즈(가슴단면 66cm·총장 72cm)입니다.",
+   "descTh": "รหัส: B144 (#705) · ไซส์: M\nอก (หน้าผ้า): 66 cm (26.0\")\nยาว: 72 cm (28.3\")\nวัสดุ: โพลีเอสเตอร์ 100%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อแจ็คเก็ตฟลีซซิป Mark Gonzales สีไอวอรี่ โพลีเอสเตอร์ 100% เบาและอุ่น มีปักโลโก้เล็กที่อก คอตั้งซิปหน้า ไซส์ M (อก 66 ซม. / ยาว 72 ซม.)",
+   "descEn": "Code: B144 (#705) · Size: M\nChest (flat): 66 cm (26.0\")\nLength: 72 cm (28.3\")\nMaterial: 100% polyester\nCondition: Pre-owned, light wear\n\nA Mark Gonzales ivory fleece zip-up in 100% polyester — light and warm with a subtle embroidered logo, stand collar and front zip. Size M (chest 66 cm, length 72 cm).",
+   "order": 140,
+   "mChestCm": 66,
+   "mChestIn": "26.0",
+   "mLenCm": 72,
+   "mLenIn": "28.3",
+   "mKind": "top",
+   "mChestTxt": "66 cm (26.0\")",
+   "mLenTxt": "72 cm (28.3\")"
+  },
+  {
+   "seq": 706,
+   "seqLabel": "#706",
+   "code": "B145",
+   "brand": "KANGOL",
+   "brandKo": "캉골",
+   "group": "캉골",
+   "nameKo": "아이보리/카키 플리스 집업 자켓",
+   "nameTh": "เสื้อแจ็คเก็ตฟลีซซิป สีไอวอรี่/คากิ",
+   "nameEn": "Fleece Zip-Up Jacket, Ivory/Khaki",
+   "colorKo": "아이보리 / 카키 배색",
+   "colorTh": "สีไอวอรี่/คากิ",
+   "colorEn": "Ivory/Khaki",
+   "size": "XL",
+   "sizeRaw": "XL",
+   "sizeMsg": "XL",
+   "realSize": "66×71cm",
+   "price": 30000,
+   "thb": 850,
+   "img": "img/p/706.jpg",
+   "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798866280935/orig_1_1798866280936_13183781.jpg",
+   "gallery": [
+    {
+     "src": "img/p/706.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/fit_m/B145.jpg",
+     "kind": "fit",
+     "who": "m"
+    },
+    {
+     "src": "img/d/706/02.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/706/03.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/706/04.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/706/05.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/706/06.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/706/07.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/706/08.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/706/09.jpg",
+     "kind": "real"
+    }
+   ],
+   "hasFit": true,
+   "descKo": "품번: B145 (#706) · 사이즈: XL\n가단(가슴단면): 66 cm (26.0\")\n총장: 71 cm (28.0\")\n소재: 겉감: 폴리에스터 100%, 안감: 폴리에스터 100%, 배색: 면 70% 나일론 30%\n컨디션: 사용감 적음\n\n캉골의 아이보리·카키 배색 플리스 뽀글이 집업 자켓입니다. 폴리에스터 100% 플리스 소재로 도톰하고 포근하며, 앞 지퍼와 가슴 포켓 2개로 실용적입니다. 여유 있는 XL 사이즈(가슴단면 66cm·총장 71cm)입니다.",
+   "descTh": "รหัส: B145 (#706) · ไซส์: XL\nอก (หน้าผ้า): 66 cm (26.0\")\nยาว: 71 cm (28.0\")\nวัสดุ: ผ้าด้านนอก: โพลีเอสเตอร์ 100%, ผ้าซับใน: โพลีเอสเตอร์ 100%, ผ้าแทรก: ฝ้าย 70% ไนลอน 30%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อแจ็คเก็ตฟลีซซิป KANGOL สีไอวอรี่ตัดคากิ เนื้อฟลีซโพลีเอสเตอร์ 100% หนานุ่ม มีซิปหน้าและกระเป๋าที่อกสองข้าง ไซส์ XL (อก 66 ซม. / ยาว 71 ซม.)",
+   "descEn": "Code: B145 (#706) · Size: XL\nChest (flat): 66 cm (26.0\")\nLength: 71 cm (28.0\")\nMaterial: Shell: 100% polyester, Lining: 100% polyester, Contrast: 70% cotton 30% nylon\nCondition: Pre-owned, light wear\n\nA KANGOL two-tone ivory/khaki fleece zip-up jacket in plush 100% polyester, with a front zip and two chest pockets. Size XL (chest 66 cm, length 71 cm).",
+   "order": 141,
+   "mChestCm": 66,
+   "mChestIn": "26.0",
+   "mLenCm": 71,
+   "mLenIn": "28.0",
+   "mKind": "top",
+   "mChestTxt": "66 cm (26.0\")",
+   "mLenTxt": "71 cm (28.0\")"
+  },
+  {
+   "seq": 707,
+   "seqLabel": "#707",
+   "code": "B146",
+   "brand": "Beanpole",
+   "brandKo": "빈폴",
+   "group": "빈폴",
+   "nameKo": "네이비 울 혼방 패딩 코트",
+   "nameTh": "เสื้อโค้ทผ้าขนสัตว์ผสมมีไส้ สีเนวี",
+   "nameEn": "Wool Blend Padded Coat, Navy",
+   "colorKo": "네이비",
+   "colorTh": "สีเนวี",
+   "colorEn": "Navy",
+   "size": "100",
+   "sizeRaw": "100",
+   "sizeMsg": "100",
+   "realSize": "55×87cm",
+   "price": 45000,
+   "thb": 1270,
+   "img": "img/p/707.jpg",
+   "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798866710632/orig_1_1798866710632_1fe3f393.jpg",
+   "gallery": [
+    {
+     "src": "img/p/707.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/fit_m/B146.jpg",
+     "kind": "fit",
+     "who": "m"
+    },
+    {
+     "src": "img/d/707/02.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/707/03.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/707/04.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/707/05.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/707/06.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/707/07.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/707/08.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/707/09.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/707/10.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/707/11.jpg",
+     "kind": "real"
+    }
+   ],
+   "hasFit": true,
+   "descKo": "품번: B146 (#707) · 사이즈: 100\n가단(가슴단면): 55 cm (21.7\")\n총장: 87 cm (34.3\")\n소재: 겉감 모 100%, 안감 폴리에스터 100%, 충전재 폴리에스터 100%\n컨디션: 사용감 적음\n\n빈폴의 네이비 울 혼방 패딩 코트입니다. 모 100% 겉감에 폴리에스터 충전재를 넣어 보온성을 갖춘 겨울 코트로, 단추 여밈과 깔끔한 칼라가 클래식한 무드를 줍니다. 100 사이즈(가슴단면 55cm·총장 87cm)입니다.",
+   "descTh": "รหัส: B146 (#707) · ไซส์: 100\nอก (หน้าผ้า): 55 cm (21.7\")\nยาว: 87 cm (34.3\")\nวัสดุ: ผ้าด้านนอก: ขนสัตว์ 100%, ผ้าซับใน: โพลีเอสเตอร์ 100%, ไส้ใน: โพลีเอสเตอร์ 100%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อโค้ทกันหนาว Beanpole สีเนวี ผ้าด้านนอกขนสัตว์ 100% ไส้ในโพลีเอสเตอร์ให้ความอบอุ่น กระดุมหน้าและปกคอเรียบคลาสสิก ไซส์ 100 (อก 55 ซม. / ยาว 87 ซม.)",
+   "descEn": "Code: B146 (#707) · Size: 100\nChest (flat): 55 cm (21.7\")\nLength: 87 cm (34.3\")\nMaterial: Shell: 100% wool, Lining: 100% polyester, Filling: 100% polyester\nCondition: Pre-owned, light wear\n\nA Beanpole navy wool-blend padded coat — 100% wool shell with polyester fill for warmth, button front and a clean collar. Size 100 (chest 55 cm, length 87 cm).",
+   "order": 142,
+   "mChestCm": 55,
+   "mChestIn": "21.7",
+   "mLenCm": 87,
+   "mLenIn": "34.3",
+   "mKind": "top",
+   "mChestTxt": "55 cm (21.7\")",
+   "mLenTxt": "87 cm (34.3\")"
+  },
+  {
+   "seq": 708,
+   "seqLabel": "#708",
+   "code": "D001",
+   "brand": "Saturdays New York City",
+   "brandKo": "써커스 뉴욕시티",
+   "group": "기타",
+   "nameKo": "카키 뉴욕시티 로고 스웨트셔츠",
+   "nameTh": "เสื้อสเวตเตอร์ Saturdays New York City สีคากิ",
+   "nameEn": "Logo Sweatshirt, Khaki",
+   "colorKo": "카키",
+   "colorTh": "สีคากิ",
+   "colorEn": "Khaki",
+   "size": "M",
+   "sizeRaw": "M",
+   "sizeMsg": "M",
+   "realSize": "54×68cm",
+   "price": 40000,
+   "thb": 1130,
+   "img": "img/p/708.jpg",
+   "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798866886434/orig_1_1798866886434_b388c23c.jpg",
+   "gallery": [
+    {
+     "src": "img/p/708.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/fit/D001.jpg",
+     "kind": "fit",
+     "who": "w"
+    },
+    {
+     "src": "img/d/708/02.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/708/03.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/708/04.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/708/05.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/708/06.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/708/07.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/708/08.jpg",
+     "kind": "real"
+    }
+   ],
+   "hasFit": true,
+   "descKo": "품번: D001 (#708) · 사이즈: M\n가단(가슴단면): 54 cm (21.3\")\n총장: 68 cm (26.8\")\n소재: 면 100%\n컨디션: 사용감 적음\n\n써커스 뉴욕시티(새터데이즈 NYC)의 카키 컬러 스웨트셔츠입니다. 면 100% 소재로 전면 'Saturdays New York City' 레터링 자수가 돋보입니다. M 사이즈(가슴단면 54cm·총장 68cm)로 데일리 맨투맨으로 좋습니다.",
+   "descTh": "รหัส: D001 (#708) · ไซส์: M\nอก (หน้าผ้า): 54 cm (21.3\")\nยาว: 68 cm (26.8\")\nวัสดุ: ฝ้าย 100%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อสเวตเตอร์ Saturdays New York City สีคากิ ฝ้าย 100% ปักตัวอักษร Saturdays New York City ด้านหน้า ไซส์ M (อก 54 ซม. / ยาว 68 ซม.)",
+   "descEn": "Code: D001 (#708) · Size: M\nChest (flat): 54 cm (21.3\")\nLength: 68 cm (26.8\")\nMaterial: 100% cotton\nCondition: Pre-owned, light wear\n\nA Saturdays New York City khaki sweatshirt in 100% cotton with front 'Saturdays New York City' lettering embroidery. Size M (chest 54 cm, length 68 cm).",
+   "order": 143,
+   "mChestCm": 54,
+   "mChestIn": "21.3",
+   "mLenCm": 68,
+   "mLenIn": "26.8",
+   "mKind": "top",
+   "mChestTxt": "54 cm (21.3\")",
+   "mLenTxt": "68 cm (26.8\")"
+  },
+  {
+   "seq": 709,
+   "seqLabel": "#709",
+   "code": "D002",
+   "brand": "Jean-Michel Basquiat x Frank Stone",
+   "brandKo": "바스키아 x 프랭크 스톤",
+   "group": "기타",
+   "nameKo": "아이보리 자수 맨투맨",
+   "nameTh": "เสื้อสเวตเตอร์ปักลาย Basquiat x Frank Stone สีไอวอรี่",
+   "nameEn": "Embroidered Sweatshirt, Ivory",
+   "colorKo": "아이보리",
+   "colorTh": "สีไอวอรี่",
+   "colorEn": "Ivory",
+   "size": "95",
+   "sizeRaw": "95",
+   "sizeMsg": "95",
+   "realSize": "59×66cm",
+   "price": 12000,
+   "thb": 340,
+   "img": "img/p/709.jpg",
+   "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798867022093/orig_1_1798867022093_3c0836a5.jpg",
+   "gallery": [
+    {
+     "src": "img/p/709.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/fit/D002.jpg",
+     "kind": "fit",
+     "who": "w"
+    },
+    {
+     "src": "img/d/709/02.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/709/03.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/709/04.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/709/05.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/709/06.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/709/07.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/709/08.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/709/09.jpg",
+     "kind": "real"
+    }
+   ],
+   "hasFit": true,
+   "descKo": "품번: D002 (#709) · 사이즈: 95\n가단(가슴단면): 59 cm (23.2\")\n총장: 66 cm (26.0\")\n소재: 면 60%, 폴리에스터 40%\n컨디션: 사용감 적음\n\n바스키아와 프랭크 스톤의 콜라보레이션 자수 맨투맨입니다. 아이보리 컬러에 면 60%·폴리에스터 40% 소재로 부드럽고, 가슴 한쪽의 자수 디테일이 포인트입니다. 95 사이즈(가슴단면 59cm·총장 66cm)입니다.",
+   "descTh": "รหัส: D002 (#709) · ไซส์: 95\nอก (หน้าผ้า): 59 cm (23.2\")\nยาว: 66 cm (26.0\")\nวัสดุ: ฝ้าย 60%, โพลีเอสเตอร์ 40%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อสเวตเตอร์ปักลายคอลแลบ Basquiat x Frank Stone สีไอวอรี่ ฝ้าย 60% โพลีเอสเตอร์ 40% นุ่มสบาย มีปักลายที่อก ไซส์ 95 (อก 59 ซม. / ยาว 66 ซม.)",
+   "descEn": "Code: D002 (#709) · Size: 95\nChest (flat): 59 cm (23.2\")\nLength: 66 cm (26.0\")\nMaterial: 60% cotton, 40% polyester\nCondition: Pre-owned, light wear\n\nA Basquiat x Frank Stone collab embroidered sweatshirt in ivory, 60% cotton 40% polyester, with a subtle chest embroidery. Size 95 (chest 59 cm, length 66 cm).",
+   "order": 144,
+   "mChestCm": 59,
+   "mChestIn": "23.2",
+   "mLenCm": 66,
+   "mLenIn": "26.0",
+   "mKind": "top",
+   "mChestTxt": "59 cm (23.2\")",
+   "mLenTxt": "66 cm (26.0\")"
+  },
+  {
+   "seq": 710,
+   "seqLabel": "#710",
+   "code": "D003",
+   "brand": "Abercrombie & Fitch",
+   "brandKo": "아베크롬비 앤 피치",
+   "group": "기타",
+   "nameKo": "레드 머슬핏 풀집업 후드티",
+   "nameTh": "เสื้อฮู้ดซิปเต็ม สีแดง",
+   "nameEn": "Muscle Fit Full-Zip Hoodie, Red",
+   "colorKo": "레드",
+   "colorTh": "สีแดง",
+   "colorEn": "Red",
+   "size": "S",
+   "sizeRaw": "S",
+   "sizeMsg": "S",
+   "realSize": "53×67cm",
+   "price": 30000,
+   "thb": 850,
+   "img": "img/p/710.jpg",
+   "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798867236026/orig_1_1798867236026_f22f837e.jpg",
+   "gallery": [
+    {
+     "src": "img/p/710.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/fit/D003.jpg",
+     "kind": "fit",
+     "who": "w"
+    },
+    {
+     "src": "img/d/710/02.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/710/03.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/710/04.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/710/05.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/710/06.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/710/07.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/710/08.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/710/09.jpg",
+     "kind": "real"
+    }
+   ],
+   "hasFit": true,
+   "descKo": "품번: D003 (#710) · 사이즈: S\n가단(가슴단면): 53 cm (20.9\")\n총장: 67 cm (26.4\")\n소재: 면 70%, 폴리에스터 30%\n컨디션: 사용감 적음\n\n아베크롬비 앤 피치의 레드 컬러 풀집업 후드티입니다. 면 70%·폴리에스터 30% 소재로 앞면 'Abercrombie & Fitch' 자수가 포인트입니다. 머슬 핏으로 슬림한 S 사이즈(가슴단면 53cm·총장 67cm)입니다.",
+   "descTh": "รหัส: D003 (#710) · ไซส์: S\nอก (หน้าผ้า): 53 cm (20.9\")\nยาว: 67 cm (26.4\")\nวัสดุ: ฝ้าย 70%, โพลีเอสเตอร์ 30%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อฮู้ดซิปเต็ม Abercrombie & Fitch สีแดง ฝ้าย 70% โพลีเอสเตอร์ 30% ปักคำว่า Abercrombie & Fitch ด้านหน้า ทรง머슬ฟิต ไซส์ S (อก 53 ซม. / ยาว 67 ซม.)",
+   "descEn": "Code: D003 (#710) · Size: S\nChest (flat): 53 cm (20.9\")\nLength: 67 cm (26.4\")\nMaterial: 70% cotton, 30% polyester\nCondition: Pre-owned, light wear\n\nAn Abercrombie & Fitch red full-zip hoodie in 70% cotton 30% polyester, with 'Abercrombie & Fitch' embroidery and a muscle fit. Size S (chest 53 cm, length 67 cm).",
+   "order": 145,
+   "mChestCm": 53,
+   "mChestIn": "20.9",
+   "mLenCm": 67,
+   "mLenIn": "26.4",
+   "mKind": "top",
+   "mChestTxt": "53 cm (20.9\")",
+   "mLenTxt": "67 cm (26.4\")"
+  },
+  {
+   "seq": 711,
+   "seqLabel": "#711",
+   "code": "D004",
+   "brand": "Polo Ralph Lauren",
+   "brandKo": "폴로 랄프로렌",
+   "group": "폴로",
+   "nameKo": "그린 포니 로고 키즈 맨투맨",
+   "nameTh": "เสื้อสเวตเตอร์เด็ก ปักโลโก้โพนี่ สีเขียว",
+   "nameEn": "Kids Pony Logo Sweatshirt, Green",
+   "colorKo": "그린",
+   "colorTh": "สีเขียว",
+   "colorEn": "Green",
+   "size": "6",
+   "sizeRaw": "6",
+   "sizeMsg": "6",
+   "realSize": "42×45cm",
+   "price": 15000,
+   "thb": 420,
+   "img": "img/p/711.jpg",
+   "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798867895889/orig_1_1798867895889_9b644a5e.jpg",
+   "gallery": [
+    {
+     "src": "img/p/711.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/fit/D004.jpg",
+     "kind": "fit",
+     "who": "k"
+    },
+    {
+     "src": "img/d/711/02.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/711/03.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/711/04.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/711/05.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/711/06.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/711/07.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/711/08.jpg",
+     "kind": "real"
+    }
+   ],
+   "hasFit": true,
+   "descKo": "품번: D004 (#711) · 사이즈: 6\n가단(가슴단면): 42 cm (16.5\")\n총장: 45 cm (17.7\")\n소재: 면 84%, 폴리에스터 16%\n컨디션: 사용감 적음\n\n폴로 랄프 로렌 키즈의 그린 컬러 맨투맨입니다. 면 84%·폴리에스터 16% 소재로 가슴의 포니 로고 자수가 포인트입니다. 6 사이즈(가슴단면 42cm·총장 45cm)의 아동용입니다.",
+   "descTh": "รหัส: D004 (#711) · ไซส์: 6\nอก (หน้าผ้า): 42 cm (16.5\")\nยาว: 45 cm (17.7\")\nวัสดุ: ฝ้าย 84%, โพลีเอสเตอร์ 16%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อสเวตเตอร์เด็ก Polo Ralph Lauren สีเขียว ฝ้าย 84% โพลีเอสเตอร์ 16% ปักโลโก้โพนี่ที่อก ไซส์ 6 (อก 42 ซม. / ยาว 45 ซม.)",
+   "descEn": "Code: D004 (#711) · Size: 6\nChest (flat): 42 cm (16.5\")\nLength: 45 cm (17.7\")\nMaterial: 84% cotton, 16% polyester\nCondition: Pre-owned, light wear\n\nA kids' Polo Ralph Lauren green sweatshirt in 84% cotton 16% polyester with the pony logo embroidered on the chest. Size 6 (chest 42 cm, length 45 cm).",
+   "order": 146,
+   "mChestCm": 42,
+   "mChestIn": "16.5",
+   "mLenCm": 45,
+   "mLenIn": "17.7",
+   "mKind": "top",
+   "mChestTxt": "42 cm (16.5\")",
+   "mLenTxt": "45 cm (17.7\")"
+  },
+  {
+   "seq": 712,
+   "seqLabel": "#712",
+   "code": "D005",
+   "brand": "Champion",
+   "brandKo": "챔피온",
+   "group": "기타",
+   "nameKo": "그레이 스웨트셔츠",
+   "nameTh": "เสื้อสเวตเตอร์ Champion สีเทา",
+   "nameEn": "Sweatshirt, Gray",
+   "colorKo": "그레이",
+   "colorTh": "สีเทา",
+   "colorEn": "Gray",
+   "size": "M",
+   "sizeRaw": "M",
+   "sizeMsg": "M",
+   "realSize": "54×65cm",
+   "price": 12000,
+   "thb": 340,
+   "img": "img/p/712.jpg",
+   "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798868027579/orig_1_1798868027579_e6096419.jpg",
+   "gallery": [
+    {
+     "src": "img/p/712.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/fit/D005.jpg",
+     "kind": "fit",
+     "who": "w"
+    },
+    {
+     "src": "img/d/712/02.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/712/03.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/712/04.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/712/05.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/712/06.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/712/07.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/712/08.jpg",
+     "kind": "real"
+    }
+   ],
+   "hasFit": true,
+   "descKo": "품번: D005 (#712) · 사이즈: M\n가단(가슴단면): 54 cm (21.3\")\n총장: 65 cm (25.6\")\n소재: 면 90%, 폴리에스터 10%\n컨디션: 사용감 적음\n\n챔피온의 그레이 컬러 스웨트셔츠입니다. 면 90%·폴리에스터 10% 소재로 부드럽고, 가슴의 작은 C 로고 패치가 포인트인 베이직 맨투맨입니다. M 사이즈(가슴단면 54cm·총장 65cm)입니다.",
+   "descTh": "รหัส: D005 (#712) · ไซส์: M\nอก (หน้าผ้า): 54 cm (21.3\")\nยาว: 65 cm (25.6\")\nวัสดุ: ฝ้าย 90%, โพลีเอสเตอร์ 10%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อสเวตเตอร์ Champion สีเทา ฝ้าย 90% โพลีเอสเตอร์ 10% นุ่มสบาย มีป้ายโลโก้ C เล็กที่อก ไซส์ M (อก 54 ซม. / ยาว 65 ซม.)",
+   "descEn": "Code: D005 (#712) · Size: M\nChest (flat): 54 cm (21.3\")\nLength: 65 cm (25.6\")\nMaterial: 90% cotton, 10% polyester\nCondition: Pre-owned, light wear\n\nA Champion grey sweatshirt in 90% cotton 10% polyester, soft and basic with a small C logo patch on the chest. Size M (chest 54 cm, length 65 cm).",
+   "order": 147,
+   "mChestCm": 54,
+   "mChestIn": "21.3",
+   "mLenCm": 65,
+   "mLenIn": "25.6",
+   "mKind": "top",
+   "mChestTxt": "54 cm (21.3\")",
+   "mLenTxt": "65 cm (25.6\")"
+  },
+  {
+   "seq": 713,
+   "seqLabel": "#713",
+   "code": "D006",
+   "brand": "JEEP",
+   "brandKo": "JEEP",
+   "group": "기타",
+   "nameKo": "블랙 키즈 캠핑 그래픽 맨투맨",
+   "nameTh": "เสื้อสเวตเตอร์เด็ก ลายแคมป์ปิ้ง สีดำ",
+   "nameEn": "Kids Camping Graphic Sweatshirt, Black",
+   "colorKo": "블랙",
+   "colorTh": "สีดำ",
+   "colorEn": "Black",
+   "size": "155",
+   "sizeRaw": "155",
+   "sizeMsg": "155",
+   "realSize": "52×58cm",
+   "price": 10000,
+   "thb": 280,
+   "img": "img/p/713.jpg",
+   "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798868157864/orig_1_1798868157864_ab446a3d.jpg",
+   "gallery": [
+    {
+     "src": "img/p/713.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/fit/D006.jpg",
+     "kind": "fit",
+     "who": "k"
+    },
+    {
+     "src": "img/d/713/02.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/713/03.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/713/04.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/713/05.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/713/06.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/713/07.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/713/08.jpg",
+     "kind": "real"
+    }
+   ],
+   "hasFit": true,
+   "descKo": "품번: D006 (#713) · 사이즈: 155\n가단(가슴단면): 52 cm (20.5\")\n총장: 58 cm (22.8\")\n소재: 겉감 면 70% 폴리에스터 30%, 배색 면 95% 폴리우레탄 5%\n컨디션: 사용감 적음\n\nJEEP 키즈의 블랙 컬러 맨투맨입니다. 겉감 면 70%·폴리에스터 30% 소재로 전면 'Jeep' 레터링과 캠핑 그래픽 프린트가 포인트입니다. 155 사이즈(가슴단면 52cm·총장 58cm)의 아동용입니다.",
+   "descTh": "รหัส: D006 (#713) · ไซส์: 155\nอก (หน้าผ้า): 52 cm (20.5\")\nยาว: 58 cm (22.8\")\nวัสดุ: ผ้าด้านนอก: ฝ้าย 70% โพลีเอสเตอร์ 30%, ผ้าแทรก: ฝ้าย 95% โพลียูรีเทน 5%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อสเวตเตอร์เด็ก JEEP สีดำ ฝ้าย 70% โพลีเอสเตอร์ 30% พิมพ์คำว่า Jeep และลายแคมป์ปิ้งด้านหน้า ไซส์ 155 (อก 52 ซม. / ยาว 58 ซม.)",
+   "descEn": "Code: D006 (#713) · Size: 155\nChest (flat): 52 cm (20.5\")\nLength: 58 cm (22.8\")\nMaterial: Shell: 70% cotton 30% polyester, Contrast: 95% cotton 5% polyurethane\nCondition: Pre-owned, light wear\n\nA JEEP kids' black sweatshirt in 70% cotton 30% polyester with a 'Jeep' lettering and camping graphic print. Size 155 (chest 52 cm, length 58 cm).",
+   "order": 148,
+   "mChestCm": 52,
+   "mChestIn": "20.5",
+   "mLenCm": 58,
+   "mLenIn": "22.8",
+   "mKind": "top",
+   "mChestTxt": "52 cm (20.5\")",
+   "mLenTxt": "58 cm (22.8\")"
+  },
+  {
+   "seq": 714,
+   "seqLabel": "#714",
+   "code": "D007",
+   "brand": "Tommy Jeans",
+   "brandKo": "타미진스",
+   "group": "타미",
+   "nameKo": "스카이 블루 플리스 스웨트셔츠",
+   "nameTh": "เสื้อฟลีซสเวตเตอร์ Tommy Jeans สีฟ้า",
+   "nameEn": "Fleece Sweatshirt, Sky Blue",
+   "colorKo": "스카이 블루",
+   "colorTh": "สีฟ้า",
+   "colorEn": "Sky Blue",
+   "size": "S",
+   "sizeRaw": "S",
+   "sizeMsg": "S",
+   "realSize": "60×68cm",
+   "price": 15000,
+   "thb": 420,
+   "img": "img/p/714.jpg",
+   "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798868322423/orig_1_1798868322423_d59bb896.jpg",
+   "gallery": [
+    {
+     "src": "img/p/714.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/fit/D007.jpg",
+     "kind": "fit",
+     "who": "w"
+    },
+    {
+     "src": "img/d/714/02.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/714/03.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/714/04.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/714/05.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/714/06.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/714/07.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/714/08.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/714/09.jpg",
+     "kind": "real"
+    }
+   ],
+   "hasFit": true,
+   "descKo": "품번: D007 (#714) · 사이즈: S\n가단(가슴단면): 60 cm (23.6\")\n총장: 68 cm (26.8\")\n소재: 폴리에스터 100%\n컨디션: 사용감 적음\n\n타미진스의 스카이 블루 플리스 스웨트셔츠입니다. 폴리에스터 100% 플리스 소재로 가볍고 포근하며, 가슴의 타미 로고 패치가 포인트입니다. S 사이즈(가슴단면 60cm·총장 68cm)입니다.",
+   "descTh": "รหัส: D007 (#714) · ไซส์: S\nอก (หน้าผ้า): 60 cm (23.6\")\nยาว: 68 cm (26.8\")\nวัสดุ: โพลีเอสเตอร์ 100%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อฟลีซสเวตเตอร์ Tommy Jeans สีฟ้า โพลีเอสเตอร์ 100% เบาและอุ่น มีป้ายโลโก้ Tommy ที่อก ไซส์ S (อก 60 ซม. / ยาว 68 ซม.)",
+   "descEn": "Code: D007 (#714) · Size: S\nChest (flat): 60 cm (23.6\")\nLength: 68 cm (26.8\")\nMaterial: 100% polyester\nCondition: Pre-owned, light wear\n\nA Tommy Jeans sky-blue fleece sweatshirt in 100% polyester — light and warm with a Tommy logo patch on the chest. Size S (chest 60 cm, length 68 cm).",
+   "order": 149,
+   "mChestCm": 60,
+   "mChestIn": "23.6",
+   "mLenCm": 68,
+   "mLenIn": "26.8",
+   "mKind": "top",
+   "mChestTxt": "60 cm (23.6\")",
+   "mLenTxt": "68 cm (26.8\")"
+  },
+  {
+   "seq": 715,
+   "seqLabel": "#715",
+   "code": "D008",
+   "brand": "Adidas",
+   "brandKo": "아디다스",
+   "group": "아디다스",
+   "nameKo": "핑크 스웨트셔츠",
+   "nameTh": "เสื้อสเวตเตอร์ Adidas สีชมพู",
+   "nameEn": "Sweatshirt, Pink",
+   "colorKo": "핑크",
+   "colorTh": "สีชมพู",
+   "colorEn": "Pink",
+   "size": "S",
+   "sizeRaw": "S",
+   "sizeMsg": "S",
+   "realSize": "68×52cm",
+   "price": 15000,
+   "thb": 420,
+   "img": "img/p/715.jpg",
+   "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798868517562/orig_1_1798868517562_f9b63377.jpg",
+   "gallery": [
+    {
+     "src": "img/p/715.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/fit/D008.jpg",
+     "kind": "fit",
+     "who": "w"
+    },
+    {
+     "src": "img/d/715/02.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/715/03.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/715/04.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/715/05.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/715/06.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/715/07.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/715/08.jpg",
+     "kind": "real"
+    }
+   ],
+   "hasFit": true,
+   "descKo": "품번: D008 (#715) · 사이즈: S\n가단(가슴단면): 68 cm (26.8\")\n총장: 52 cm (20.5\")\n소재: 면 70% 폴리에스터 30% (리브: 면 95% 폴리우레탄 5%)\n컨디션: 사용감 적음\n\n아디다스의 핑크 컬러 스웨트셔츠입니다. 면 70%·폴리에스터 30% 소재에 리브 배색 마감으로 깔끔하며, 가슴의 작은 로고 자수가 은은한 포인트입니다. S 사이즈(가슴단면 68cm·총장 52cm)의 크롭 기장입니다.",
+   "descTh": "รหัส: D008 (#715) · ไซส์: S\nอก (หน้าผ้า): 68 cm (26.8\")\nยาว: 52 cm (20.5\")\nวัสดุ: ฝ้าย 70% โพลีเอสเตอร์ 30% (ริบ: ฝ้าย 95% โพลียูรีเทน 5%)\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อสเวตเตอร์ Adidas สีชมพู ฝ้าย 70% โพลีเอสเตอร์ 30% ขอบริบผสม ทรงสั้นยาว 52 ซม. มีปักโลโก้เล็กที่อก ไซส์ S (อก 68 ซม.)",
+   "descEn": "Code: D008 (#715) · Size: S\nChest (flat): 68 cm (26.8\")\nLength: 52 cm (20.5\")\nMaterial: 70% cotton 30% polyester (Rib: 95% cotton 5% polyurethane)\nCondition: Pre-owned, light wear\n\nAn Adidas pink sweatshirt in 70% cotton 30% polyester with rib trim and a small embroidered logo on the chest. Size S, cropped at 52 cm (chest 68 cm).",
+   "order": 150,
+   "mChestCm": 68,
+   "mChestIn": "26.8",
+   "mLenCm": 52,
+   "mLenIn": "20.5",
+   "mKind": "top",
+   "mChestTxt": "68 cm (26.8\")",
+   "mLenTxt": "52 cm (20.5\")"
+  },
+  {
+   "seq": 716,
+   "seqLabel": "#716",
+   "code": "D009",
+   "brand": "COVERNAT",
+   "brandKo": "커버낫",
+   "group": "커버낫",
+   "nameKo": "네이비 아치 로고 맨투맨",
+   "nameTh": "เสื้อสเวตเตอร์ COVERNAT อาร์ชโลโก้ สีเนวี",
+   "nameEn": "Arch Logo Sweatshirt, Navy",
+   "colorKo": "네이비",
+   "colorTh": "สีเนวี",
+   "colorEn": "Navy",
+   "size": "S",
+   "sizeRaw": "S",
+   "sizeMsg": "S",
+   "realSize": "62×63cm",
+   "price": 10000,
+   "thb": 280,
+   "img": "img/p/716.jpg",
+   "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798868952877/orig_1_1798868952877_d9ce9868.jpg",
+   "gallery": [
+    {
+     "src": "img/p/716.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/fit/D009.jpg",
+     "kind": "fit",
+     "who": "w"
+    },
+    {
+     "src": "img/d/716/02.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/716/03.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/716/04.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/716/05.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/716/06.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/716/07.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/716/08.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/716/09.jpg",
+     "kind": "real"
+    }
+   ],
+   "hasFit": true,
+   "descKo": "품번: D009 (#716) · 사이즈: S\n가단(가슴단면): 62 cm (24.4\")\n총장: 63 cm (24.8\")\n소재: 면 100%\n컨디션: 사용감 적음\n\n커버낫의 네이비 컬러 아치 로고 맨투맨입니다. 면 100% 소재로 가슴 전면의 'COVERNAT' 아치 레터링 자수가 포인트입니다. S 사이즈(가슴단면 62cm·총장 63cm)로 여유 있는 핏입니다.",
+   "descTh": "รหัส: D009 (#716) · ไซส์: S\nอก (หน้าผ้า): 62 cm (24.4\")\nยาว: 63 cm (24.8\")\nวัสดุ: ฝ้าย 100%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อสเวตเตอร์ COVERNAT สีเนวี ฝ้าย 100% ปักตัวอักษร COVERNAT แบบอาร์ชที่อก ไซส์ S (อก 62 ซม. / ยาว 63 ซม.)",
+   "descEn": "Code: D009 (#716) · Size: S\nChest (flat): 62 cm (24.4\")\nLength: 63 cm (24.8\")\nMaterial: 100% cotton\nCondition: Pre-owned, light wear\n\nA COVERNAT navy sweatshirt in 100% cotton with arched COVERNAT lettering embroidery across the chest. Size S (chest 62 cm, length 63 cm).",
+   "order": 151,
+   "mChestCm": 62,
+   "mChestIn": "24.4",
+   "mLenCm": 63,
+   "mLenIn": "24.8",
+   "mKind": "top",
+   "mChestTxt": "62 cm (24.4\")",
+   "mLenTxt": "63 cm (24.8\")"
+  },
+  {
+   "seq": 717,
+   "seqLabel": "#717",
+   "code": "D010",
+   "brand": "BLACKYAK",
+   "brandKo": "블랙야크",
+   "group": "블랙야크",
+   "nameKo": "멜란지 그레이 플리스 자켓",
+   "nameTh": "เสื้อแจ็คเก็ตฟลีซ สีเทาเมลันจ์",
+   "nameEn": "Comfort Fleece Jacket, Melange Gray",
+   "colorKo": "멜란지 그레이",
+   "colorTh": "สีเทาเมลันจ์",
+   "colorEn": "Melange Gray",
+   "size": "105",
+   "sizeRaw": "105",
+   "sizeMsg": "105",
+   "realSize": "60×70cm",
+   "price": 12000,
+   "thb": 340,
+   "img": "img/p/717.jpg",
+   "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798869077833/orig_1_1798869077833_21abac6c.jpg",
+   "gallery": [
+    {
+     "src": "img/p/717.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/fit_m/D010.jpg",
+     "kind": "fit",
+     "who": "m"
+    },
+    {
+     "src": "img/d/717/02.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/717/03.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/717/04.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/717/05.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/717/06.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/717/07.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/717/08.jpg",
+     "kind": "real"
+    }
+   ],
+   "hasFit": true,
+   "descKo": "품번: D010 (#717) · 사이즈: 105\n가단(가슴단면): 60 cm (23.6\")\n총장: 70 cm (27.6\")\n소재: 폴리에스터 100%\n컨디션: 사용감 적음\n\n블랙야크의 멜란지 그레이 컴포트 플리스 자켓입니다. 폴리에스터 100% 플리스 소재로 도톰하고 포근하며, 스탠드 칼라와 앞 지퍼로 간절기 아우터로 좋습니다. 105 사이즈(가슴단면 60cm·총장 70cm)입니다.",
+   "descTh": "รหัส: D010 (#717) · ไซส์: 105\nอก (หน้าผ้า): 60 cm (23.6\")\nยาว: 70 cm (27.6\")\nวัสดุ: โพลีเอสเตอร์ 100%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อแจ็คเก็ตฟลีซ Black Yak สีเทาเมลันจ์ โพลีเอสเตอร์ 100% หนานุ่ม คอตั้งซิปหน้า ไซส์ 105 (อก 60 ซม. / ยาว 70 ซม.)",
+   "descEn": "Code: D010 (#717) · Size: 105\nChest (flat): 60 cm (23.6\")\nLength: 70 cm (27.6\")\nMaterial: 100% polyester\nCondition: Pre-owned, light wear\n\nA Black Yak melange-grey comfort fleece jacket in 100% polyester with stand collar and front zip. Size 105 (chest 60 cm, length 70 cm).",
+   "order": 152,
+   "mChestCm": 60,
+   "mChestIn": "23.6",
+   "mLenCm": 70,
+   "mLenIn": "27.6",
+   "mKind": "top",
+   "mChestTxt": "60 cm (23.6\")",
+   "mLenTxt": "70 cm (27.6\")"
+  },
+  {
+   "seq": 718,
+   "seqLabel": "#718",
+   "code": "D011",
+   "brand": "Cleveland Golf",
+   "brandKo": "클리블랜드 골프",
+   "group": "기타",
+   "nameKo": "화이트 플리스 후드 자켓",
+   "nameTh": "เสื้อแจ็คเก็ตฟลีซมีฮู้ด สีขาว",
+   "nameEn": "Fleece Hooded Jacket, White",
+   "colorKo": "화이트",
+   "colorTh": "สีขาว",
+   "colorEn": "White",
+   "size": "L",
+   "sizeRaw": "L",
+   "sizeMsg": "L",
+   "realSize": "59×61cm",
+   "price": 12000,
+   "thb": 340,
+   "img": "img/p/718.jpg",
+   "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798869209282/orig_1_1798869209282_10e649fc.jpg",
+   "gallery": [
+    {
+     "src": "img/p/718.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/fit/D011.jpg",
+     "kind": "fit",
+     "who": "w"
+    },
+    {
+     "src": "img/d/718/02.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/718/03.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/718/04.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/718/05.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/718/06.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/718/07.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/718/08.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/718/09.jpg",
+     "kind": "real"
+    }
+   ],
+   "hasFit": true,
+   "descKo": "품번: D011 (#718) · 사이즈: L\n가단(가슴단면): 59 cm (23.2\")\n총장: 61 cm (24.0\")\n소재: 폴리에스터 100%\n컨디션: 사용감 적음\n\n클리블랜드 골프의 화이트 플리스 후드 자켓입니다. 폴리에스터 100% 플리스 소재로 가볍고 포근하며, 후드와 앞 지퍼로 편하게 입기 좋습니다. L 사이즈(가슴단면 59cm·총장 61cm)입니다.",
+   "descTh": "รหัส: D011 (#718) · ไซส์: L\nอก (หน้าผ้า): 59 cm (23.2\")\nยาว: 61 cm (24.0\")\nวัสดุ: โพลีเอสเตอร์ 100%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อแจ็คเก็ตฟลีซมีฮู้ด Cleveland Golf สีขาว โพลีเอสเตอร์ 100% เบาและอุ่น มีฮู้ดและซิปหน้า ไซส์ L (อก 59 ซม. / ยาว 61 ซม.)",
+   "descEn": "Code: D011 (#718) · Size: L\nChest (flat): 59 cm (23.2\")\nLength: 61 cm (24.0\")\nMaterial: 100% polyester\nCondition: Pre-owned, light wear\n\nA Cleveland Golf white fleece hooded jacket in 100% polyester — light, warm and easy to wear with hood and front zip. Size L (chest 59 cm, length 61 cm).",
+   "order": 153,
+   "mChestCm": 59,
+   "mChestIn": "23.2",
+   "mLenCm": 61,
+   "mLenIn": "24.0",
+   "mKind": "top",
+   "mChestTxt": "59 cm (23.2\")",
+   "mLenTxt": "61 cm (24.0\")"
+  },
+  {
+   "seq": 719,
+   "seqLabel": "#719",
+   "code": "D012",
+   "brand": "New Balance",
+   "brandKo": "뉴발란스",
+   "group": "뉴발란스",
+   "nameKo": "레드 로고 맨투맨",
+   "nameTh": "เสื้อสเวตเตอร์ New Balance โลโก้แดง",
+   "nameEn": "Red Logo Sweatshirt",
+   "colorKo": "레드",
+   "colorTh": "สีแดง",
+   "colorEn": "Red",
+   "size": "95 (M)",
+   "sizeRaw": "95(M)",
+   "sizeMsg": "95 M",
+   "realSize": "56×69cm",
+   "price": 10000,
+   "thb": 280,
+   "img": "img/p/719.jpg",
+   "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798870434180/orig_1_1798870434180_5b37f512.jpg",
+   "gallery": [
+    {
+     "src": "img/p/719.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/fit/D012.jpg",
+     "kind": "fit",
+     "who": "w"
+    },
+    {
+     "src": "img/d/719/02.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/719/03.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/719/04.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/719/05.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/719/06.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/719/07.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/719/08.jpg",
+     "kind": "real"
+    }
+   ],
+   "hasFit": true,
+   "descKo": "품번: D012 (#719) · 사이즈: 95 (M)\n가단(가슴단면): 56 cm (22.0\")\n총장: 69 cm (27.2\")\n소재: 면 68%, 폴리에스터 32%\n컨디션: 사용감 적음\n\n뉴발란스의 레드 컬러 로고 맨투맨입니다. 면 68%·폴리에스터 32% 소재로 전면의 NB 로고와 'new balance' 프린트가 포인트입니다. 95(M) 사이즈(가슴단면 56cm·총장 69cm)입니다.",
+   "descTh": "รหัส: D012 (#719) · ไซส์: 95 (M)\nอก (หน้าผ้า): 56 cm (22.0\")\nยาว: 69 cm (27.2\")\nวัสดุ: ฝ้าย 68%, โพลีเอสเตอร์ 32%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อสเวตเตอร์ New Balance สีแดง ฝ้าย 68% โพลีเอสเตอร์ 32% พิมพ์โลโก้ NB และคำว่า new balance ด้านหน้า ไซส์ 95(M) (อก 56 ซม. / ยาว 69 ซม.)",
+   "descEn": "Code: D012 (#719) · Size: 95 (M)\nChest (flat): 56 cm (22.0\")\nLength: 69 cm (27.2\")\nMaterial: 68% cotton, 32% polyester\nCondition: Pre-owned, light wear\n\nA New Balance red logo sweatshirt in 68% cotton 32% polyester with a front NB logo and 'new balance' print. Size 95(M) (chest 56 cm, length 69 cm).",
+   "order": 154,
+   "mChestCm": 56,
+   "mChestIn": "22.0",
+   "mLenCm": 69,
+   "mLenIn": "27.2",
+   "mKind": "top",
+   "mChestTxt": "56 cm (22.0\")",
+   "mLenTxt": "69 cm (27.2\")"
+  },
+  {
+   "seq": 720,
+   "seqLabel": "#720",
+   "code": "D013",
+   "brand": "Tommy Jeans",
+   "brandKo": "타미진스",
+   "group": "타미",
+   "nameKo": "블랙 로고 스웨트셔츠",
+   "nameTh": "เสื้อสเวตเตอร์ Tommy Jeans โลโก้ สีดำ",
+   "nameEn": "Logo Sweatshirt, Black",
+   "colorKo": "블랙",
+   "colorTh": "สีดำ",
+   "colorEn": "Black",
+   "size": "XL",
+   "sizeRaw": "XL",
+   "sizeMsg": "XL",
+   "realSize": "63×73cm",
+   "price": 12000,
+   "thb": 340,
+   "img": "img/p/720.jpg",
+   "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798870719556/orig_1_1798870719556_e746fed0.jpg",
+   "gallery": [
+    {
+     "src": "img/p/720.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/fit_m/D013.jpg",
+     "kind": "fit",
+     "who": "m"
+    },
+    {
+     "src": "img/d/720/02.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/720/03.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/720/04.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/720/05.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/720/06.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/720/07.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/720/08.jpg",
+     "kind": "real"
+    }
+   ],
+   "hasFit": true,
+   "descKo": "품번: D013 (#720) · 사이즈: XL\n가단(가슴단면): 63 cm (24.8\")\n총장: 73 cm (28.7\")\n소재: 면 55%, 폴리에스터 45%\n컨디션: 사용감 적음\n\n타미진스의 블랙 컬러 스웨트셔츠입니다. 면 55%·폴리에스터 45% 소재로 가슴의 작은 타미 로고 패치가 포인트입니다. XL 사이즈(가슴단면 63cm·총장 73cm)로 여유 있게 입기 좋습니다.",
+   "descTh": "รหัส: D013 (#720) · ไซส์: XL\nอก (หน้าผ้า): 63 cm (24.8\")\nยาว: 73 cm (28.7\")\nวัสดุ: ฝ้าย 55%, โพลีเอสเตอร์ 45%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อสเวตเตอร์ Tommy Jeans สีดำ ฝ้าย 55% โพลีเอสเตอร์ 45% มีป้ายโลโก้ Tommy เล็กที่อก ไซส์ XL (อก 63 ซม. / ยาว 73 ซม.)",
+   "descEn": "Code: D013 (#720) · Size: XL\nChest (flat): 63 cm (24.8\")\nLength: 73 cm (28.7\")\nMaterial: 55% cotton, 45% polyester\nCondition: Pre-owned, light wear\n\nA Tommy Jeans black sweatshirt in 55% cotton 45% polyester with a small Tommy logo patch on the chest. Size XL (chest 63 cm, length 73 cm).",
+   "order": 155,
+   "mChestCm": 63,
+   "mChestIn": "24.8",
+   "mLenCm": 73,
+   "mLenIn": "28.7",
+   "mKind": "top",
+   "mChestTxt": "63 cm (24.8\")",
+   "mLenTxt": "73 cm (28.7\")"
+  },
+  {
+   "seq": 721,
+   "seqLabel": "#721",
+   "code": "D014",
+   "brand": "Carhartt WIP",
+   "brandKo": "칼하트",
+   "group": "칼하트",
+   "nameKo": "차콜 오리지널핏 스웨트셔츠",
+   "nameTh": "เสื้อสเวตเตอร์ Carhartt Original Fit สีชาร์โคล",
+   "nameEn": "Original Fit Sweatshirt, Charcoal",
+   "colorKo": "차콜",
+   "colorTh": "สีชาร์โคล",
+   "colorEn": "Charcoal",
+   "size": "XL",
+   "sizeRaw": "XL",
+   "sizeMsg": "XL",
+   "realSize": "72×80cm",
+   "price": 23000,
+   "thb": 650,
+   "img": "img/p/721.jpg",
+   "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798870984375/orig_1_1798870984376_f4da5b6f.jpg",
+   "gallery": [
+    {
+     "src": "img/p/721.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/fit_m/D014.jpg",
+     "kind": "fit",
+     "who": "m"
+    },
+    {
+     "src": "img/d/721/02.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/721/03.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/721/04.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/721/05.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/721/06.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/721/07.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/721/08.jpg",
+     "kind": "real"
+    }
+   ],
+   "hasFit": true,
+   "descKo": "품번: D014 (#721) · 사이즈: XL\n가단(가슴단면): 72 cm (28.3\")\n총장: 80 cm (31.5\")\n소재: 면 혼방\n컨디션: 사용감 적음\n\n칼하트의 오리지널핏 차콜 스웨트셔츠입니다. 면 혼방 소재로 도톰하고, 가슴의 칼하트 로고 패치가 포인트인 오리지널핏 맨투맨입니다. XL 사이즈(가슴단면 72cm·총장 80cm)로 넉넉합니다.",
+   "descTh": "รหัส: D014 (#721) · ไซส์: XL\nอก (หน้าผ้า): 72 cm (28.3\")\nยาว: 80 cm (31.5\")\nวัสดุ: ผสมฝ้าย\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อสเวตเตอร์ Carhartt Original Fit สีชาร์โคล ผสมฝ้าย เนื้อหนา มีป้ายโลโก้ Carhartt ที่อก ไซส์ XL (อก 72 ซม. / ยาว 80 ซม.)",
+   "descEn": "Code: D014 (#721) · Size: XL\nChest (flat): 72 cm (28.3\")\nLength: 80 cm (31.5\")\nMaterial: Cotton blend\nCondition: Pre-owned, light wear\n\nA Carhartt Original Fit charcoal sweatshirt in a cotton blend with a Carhartt logo patch on the chest. Roomy XL (chest 72 cm, length 80 cm).",
+   "order": 156,
+   "mChestCm": 72,
+   "mChestIn": "28.3",
+   "mLenCm": 80,
+   "mLenIn": "31.5",
+   "mKind": "top",
+   "mChestTxt": "72 cm (28.3\")",
+   "mLenTxt": "80 cm (31.5\")"
+  },
+  {
+   "seq": 722,
+   "seqLabel": "#722",
+   "code": "D015",
+   "brand": "Nike",
+   "brandKo": "나이키·조던",
+   "group": "나이키·조던",
+   "nameKo": "블랙 써마핏 그래픽 스웨트셔츠",
+   "nameTh": "เสื้อสเวตเตอร์ Nike Therma-FIT พิมพ์ลาย สีดำ",
+   "nameEn": "Therma-FIT Graphic Sweatshirt, Black",
+   "colorKo": "블랙",
+   "colorTh": "สีดำ",
+   "colorEn": "Black",
+   "size": "XL",
+   "sizeRaw": "XL",
+   "sizeMsg": "XL",
+   "realSize": "60×76cm",
+   "price": 15000,
+   "thb": 420,
+   "img": "img/p/722.jpg",
+   "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798871112127/orig_1_1798871112128_2e5b5ab9.jpg",
+   "gallery": [
+    {
+     "src": "img/p/722.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/fit_m/D015.jpg",
+     "kind": "fit",
+     "who": "m"
+    },
+    {
+     "src": "img/d/722/02.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/722/03.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/722/04.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/722/05.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/722/06.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/722/07.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/722/08.jpg",
+     "kind": "real"
+    }
+   ],
+   "hasFit": true,
+   "descKo": "품번: D015 (#722) · 사이즈: XL\n가단(가슴단면): 60 cm (23.6\")\n총장: 76 cm (29.9\")\n소재: 폴리에스터 100%\n컨디션: 사용감 적음\n\n나이키 써마핏 소재로 제작된 블랙 컬러 그래픽 스웨트셔츠입니다. 폴리에스터 100%로 보온성이 좋으며, 가슴 그래픽 프린트와 앞 포켓이 포인트입니다. XL 사이즈(가슴단면 60cm·총장 76cm)입니다.",
+   "descTh": "รหัส: D015 (#722) · ไซส์: XL\nอก (หน้าผ้า): 60 cm (23.6\")\nยาว: 76 cm (29.9\")\nวัสดุ: โพลีเอสเตอร์ 100%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อสเวตเตอร์ Nike Therma-FIT สีดำ โพลีเอสเตอร์ 100% ให้ความอบอุ่นดี มีพิมพ์ลายกราฟิกที่อกและกระเป๋าหน้า ไซส์ XL (อก 60 ซม. / ยาว 76 ซม.)",
+   "descEn": "Code: D015 (#722) · Size: XL\nChest (flat): 60 cm (23.6\")\nLength: 76 cm (29.9\")\nMaterial: 100% polyester\nCondition: Pre-owned, light wear\n\nA Nike Therma-FIT black graphic sweatshirt in 100% polyester with a chest graphic print and front pocket. Size XL (chest 60 cm, length 76 cm).",
+   "order": 157,
+   "mChestCm": 60,
+   "mChestIn": "23.6",
+   "mLenCm": 76,
+   "mLenIn": "29.9",
+   "mKind": "top",
+   "mChestTxt": "60 cm (23.6\")",
+   "mLenTxt": "76 cm (29.9\")"
+  },
+  {
+   "seq": 723,
+   "seqLabel": "#723",
+   "code": "D016",
+   "brand": "Stüssy",
+   "brandKo": "스투시",
+   "group": "기타",
+   "nameKo": "옐로우 그래픽 스웨트셔츠",
+   "nameTh": "เสื้อสเวตเตอร์ Stüssy พิมพ์ลาย สีเหลือง",
+   "nameEn": "Graphic Sweatshirt, Yellow",
+   "colorKo": "옐로우",
+   "colorTh": "สีเหลือง",
+   "colorEn": "Yellow",
+   "size": "M",
+   "sizeRaw": "M",
+   "sizeMsg": "M",
+   "realSize": "62×70cm",
+   "price": 35000,
+   "thb": 990,
+   "img": "img/p/723.jpg",
+   "imageUrl": "https://img.gujefit.com/products/jiwoncap/item_1798871231586/orig_1_1798871231586_a5af9bd3.jpg",
+   "gallery": [
+    {
+     "src": "img/p/723.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/fit/D016.jpg",
+     "kind": "fit",
+     "who": "w"
+    },
+    {
+     "src": "img/d/723/02.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/723/03.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/723/04.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/723/05.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/723/06.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/723/07.jpg",
+     "kind": "real"
+    },
+    {
+     "src": "img/d/723/08.jpg",
+     "kind": "real"
+    }
+   ],
+   "hasFit": true,
+   "descKo": "품번: D016 (#723) · 사이즈: M\n가단(가슴단면): 62 cm (24.4\")\n총장: 70 cm (27.6\")\n소재: 면 80%, 폴리에스터 20%\n컨디션: 사용감 적음\n\n스투시의 옐로우 컬러 그래픽 프린팅 스웨트셔츠입니다. 면 80%·폴리에스터 20% 소재로 앞면 전면의 스투시 그래픽 프린트가 돋보입니다. M 사이즈(가슴단면 62cm·총장 70cm)입니다.",
+   "descTh": "รหัส: D016 (#723) · ไซส์: M\nอก (หน้าผ้า): 62 cm (24.4\")\nยาว: 70 cm (27.6\")\nวัสดุ: ฝ้าย 80%, โพลีเอสเตอร์ 20%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อสเวตเตอร์ Stüssy สีเหลือง ฝ้าย 80% โพลีเอสเตอร์ 20% พิมพ์ลายกราฟิก Stüssy เต็มหน้าอก ไซส์ M (อก 62 ซม. / ยาว 70 ซม.)",
+   "descEn": "Code: D016 (#723) · Size: M\nChest (flat): 62 cm (24.4\")\nLength: 70 cm (27.6\")\nMaterial: 80% cotton, 20% polyester\nCondition: Pre-owned, light wear\n\nA Stüssy yellow graphic-print sweatshirt in 80% cotton 20% polyester with a large Stüssy graphic print across the front. Size M (chest 62 cm, length 70 cm).",
+   "order": 158,
+   "mChestCm": 62,
+   "mChestIn": "24.4",
+   "mLenCm": 70,
+   "mLenIn": "27.6",
+   "mKind": "top",
+   "mChestTxt": "62 cm (24.4\")",
+   "mLenTxt": "70 cm (27.6\")"
   }
  ]
 }
