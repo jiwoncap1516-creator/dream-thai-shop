@@ -414,7 +414,7 @@
   /* 사진마다 찍은 자리가 달라 당기는 정도가 다르다 : kd 아이 · mm 남자 거울 · ms 남자 흰 배경 · wm 한국 여자 거울 */
   function fitKind(p, f) { return f === p.fitK ? ' kd' : /\/?fit_m\//.test(f) ? ' mm' : /fit_kr\//.test(f) ? '' : f === p.fitM ? ' ms' : f === p.fitW ? (/^P/.test(p.code) ? ' pt' : mirror(p) ? ' wm' : ' ws') : ''; }
   /* 어두운 거울 사진(지원님 "사납다"). 새 사진이 오면 list.json 의 mirror 에서 품번을 뺀다 */
-  function mirror(p) { return p.code === 'C069' || (krFit.mirror || []).indexOf(p.code) >= 0; }
+  function mirror(p) { return (krFit.mirror || []).indexOf(p.code) >= 0; }
   function hasSex(x) { if (KR) return x === 'w' || PRODUCTS.some(function (p) { return !sold[p.code] && fitOf(p, x); }); if (dollOn() && (x === 'w' || Doll.man())) return true; return PRODUCTS.some(function (p) { return !sold[p.code] && fitOf(p, x); }); }
   function sexHtml() {
     return '';   /* 2027-01-02 선택지를 없앴다. 다시 쓰려면 이 줄을 지운다 */
@@ -1602,7 +1602,7 @@
         .catch(function () { return []; }),
       window.ShopFun ? ShopFun.load(ROOT) : 0,
       window.Pages ? Pages.load(ROOT) : 0,
-      KR ? fetch(ROOT + 'img/fit_kr/list.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }) : {}
+      fetch(ROOT + 'img/fit_kr/list.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
     ]).then(function (res) {
       krFit = res[5] || {};
       data = res[0];
@@ -1611,6 +1611,8 @@
         BY_CODE[p.code] = p;
         p.img = ROOT + p.img;
         p.gallery.forEach(function (g) { g.src = ROOT + g.src; });
+        /* 보관만 하는 거울 샷(list.json 의 mirror) : 두 샵 어디에도 안 보인다. 새 샷으로 덮어쓰고 목록에서 품번을 빼면 나온다 */
+        if ((krFit.mirror || []).indexOf(p.code) >= 0) { p.gallery = p.gallery.filter(function (g) { return !(g.kind === 'fit' && /\/fit\//.test(g.src)); }); p.hasFit = p.gallery.some(function (g) { return g.kind === 'fit'; }); }
         var fk = p.gallery.filter(function (g) { return g.who === 'k'; })[0]; p.fitK = fk ? fk.src : '';
         var fw = p.gallery.filter(function (g) { return g.who === 'w'; })[0]; p.fitW = fw ? fw.src : '';   /* 여자 : 메인 모델 거울 사진(img/fit, who w) */
         var fm = p.gallery.filter(function (g) { return g.who === 'm'; })[0] || p.gallery.filter(function (g) { return g.kind === 'fit' && /fit_m\//.test(g.src); })[0]; p.fitM = fm ? fm.src : '';   /* 남자 : 흰 배경 전신 사진이 먼저, 없으면 거울 사진 */
