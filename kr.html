@@ -45,7 +45,7 @@ if (SHOP === 'shop-kr') {
 }
 document.write('<link rel="apple-touch-icon" sizes="180x180" href="' + SHOP + '/img/icon-180.png">' +
   '<link rel="icon" type="image/png" href="' + SHOP + '/img/icon-180.png">' +
-  '<link rel="manifest" href="' + SHOP + '/manifest.json?v=app1">' +
+  '<link rel="manifest" href="' + SHOP + (/\.github\.io$/.test(location.hostname) ? '/manifest.json?v=app1' : '/app.json?v=1') + '">' +
   (SHOP === 'shop-kr' ? twinCss() : '<link rel="stylesheet" href="' + SHOP + '/style.css?v=' + SHOP_V + '">'));
 </script>
 </head>

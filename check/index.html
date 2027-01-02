@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>샵 연결 확인</title>
+<style>body{font:17px/1.7 sans-serif;margin:24px;max-width:34em}b{font-weight:700}</style></head>
+<body><h1 style="font-size:22px">샵 연결 확인</h1><p>품절 · 가격 · 공지 실시간 연결이 이 주소에서 되는지 본다. 읽기만 한다.</p><div id="o">확인하는 중</div>
+<script type="module">
+/* 새 주소로 옮길 때 쓰는 확인 화면. 설정값은 twin/app.js 의 FB.conf 를 그대로 읽어 쓴다. 아무것도 쓰지 않는다 */
+const o = document.getElementById('o'), say = t => { const p = document.createElement('p'); p.textContent = t; o.append(p); };
+o.textContent = ''; say('주소: ' + location.host);
+try {
+  const src = await (await fetch('../twin/app.js')).text(), m = src.match(/conf: (\{[\s\S]*?\})/), conf = Function('return ' + m[1])();
+  const V = 'https://www.gstatic.com/firebasejs/11.6.1/firebase-';
+  const [A, U, F] = await Promise.all([import(V + 'app.js'), import(V + 'auth.js'), import(V + 'firestore.js')]);
+  const app = A.initializeApp(conf); await U.signInAnonymously(U.getAuth(app)); say('로그인(손님): 됨');
+  const db = F.getFirestore(app);
+  for (const [k, n] of [['sold', '품절 목록'], ['live', '가격 · 공지']]) F.onSnapshot(F.doc(db, 'shops', 'dream-thai-shop', 'config', k), s => { const d = s.data() || {}; say(n + ': 실시간 연결됨' + (k === 'sold' ? ' · 팔림 ' + (d.sold || []).length + ' · 되돌림 ' + (d.removed || []).length : ' · 항목 ' + Object.keys(d).length)); }, e => say(n + ': 안 됨 (' + e.code + ')'));
+} catch (e) { say('안 됨: ' + (e.code || e.message)); }
+</script></body></html>
