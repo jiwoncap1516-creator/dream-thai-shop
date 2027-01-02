@@ -243,11 +243,8 @@
   function pcolor(p) { return p['color' + cap(lang)]; }
   function pdesc(p) { return p['desc' + cap(lang)]; }
   function chipLabel(c) { return c.key === 'all' ? L().chipAll : c['label' + cap(lang)]; }
-  /* v14: 가격 표기. 한국 전용 모드(KR)는 원화(₩)만, 그 외에는 기존 ₩ / ฿ 그대로 */
-  function priceHtml(p) {
-    if (KR) return '₩' + fmt(p.price);
-    return '₩' + fmt(p.price) + '<i>/</i><span class="thb">฿' + fmt(p.thb) + '</span>';
-  }
+  /* 첫 화면 가격은 두 샵 모두 원(₩)만(지원님 2027-01-02: 태국 손님도 거의 다 한국에서 일한다). 바트는 상세 · 장바구니 · 주문서에만 같이 적는다 */
+  function priceHtml(p) { return '₩' + fmt(p.price); }
 
   /* ── 저장 ─────────────────────────────────── */
   function loadState() {
@@ -517,7 +514,7 @@
     return '<div class="cartwrap"><button type="button" class="cartpill" data-go="cart">' +
       '<span class="cico">' + SVG.bagDark + '</span>' +
       '<div class="ctxt"><div class="l1">' + esc(L().cartBar(cart.length)) + '</div>' +
-      '<div class="l2">' + (KR ? '₩' + fmt(t.krw) : '₩' + fmt(t.krw) + '<i>/</i><span class="thb">฿' + fmt(t.thb) + '</span>') + '</div></div>' +
+      '<div class="l2">' + '₩' + fmt(t.krw) + '</div></div>' +
       '<span class="go">' + esc(L().orderGo) + SVG.arrow + '</span></button></div>';
   }
   function updateHomeGrid() {

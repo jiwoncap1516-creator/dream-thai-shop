@@ -5,7 +5,7 @@
   /* 사진·상품 자료는 기존 미니샵 것을 그대로 쓴다 */
   /* 쌍둥이 샵 : 한국샵과 태국샵이 이 파일 하나를 같이 쓴다.
      한국샵(mode=kr) = 한국어 · 원 · 카카오뱅크 · 카톡 주문 · 한국 메인 모델(C069)
-     태국샵          = ไทย·한국어·EN · 바트 · 메신저 주문 · 채널 주인 사진 */
+     태국샵          = ไทย·한국어·EN · 첫 화면은 원, 상세부터 바트도 같이 · 메신저 주문 · 채널 주인 사진 */
   var ROOT = /\/renewal(-th)?\//.test(location.pathname) ? '../' : '';
 
   /* 한국샵 전용 모델 사진(img/model/품번.jpg + list.json). 태국샵은 채널 주인 사진을 그대로 쓴다 */
@@ -245,11 +245,8 @@
   function pcolor(p) { return p['color' + cap(lang)]; }
   function pdesc(p) { return p['desc' + cap(lang)]; }
   function chipLabel(c) { return c.key === 'all' ? L().chipAll : c['label' + cap(lang)]; }
-  /* v14: 가격 표기. 한국 전용 모드(KR)는 원화(₩)만, 그 외에는 기존 ₩ / ฿ 그대로 */
-  function priceHtml(p) {
-    if (KR) return '₩' + fmt(p.price);
-    return '₩' + fmt(p.price) + '<i>/</i><span class="thb">฿' + fmt(p.thb) + '</span>';
-  }
+  /* 첫 화면 가격은 두 샵 모두 원(₩)만(지원님 2027-01-02: 태국 손님도 거의 다 한국에서 일한다). 바트는 상세 · 장바구니 · 주문서에만 같이 적는다 */
+  function priceHtml(p) { return '₩' + fmt(p.price); }
 
   /* ── 저장 ─────────────────────────────────── */
   function loadState() {
@@ -377,7 +374,7 @@
      입은 사진이 없는 옷은 사람 없이 매장에 크게 걸어 보여 준다 */
   function hungHtml(p) { return Rack.big(p, p.brand + ' ' + pname(p)); }
   function dollHtml(p) { if ((KR || sex === 'w') && !Doll.kid(p)) return hungHtml(p); return Doll.svg(p, Doll.kid(p) ? 'k' : sex, p.brand + ' ' + pname(p), 1); }
-  function cash(p) { return KR ? '₩' + fmt(p.price) : '฿' + fmt(p.thb); }
+  function cash(p) { return '₩' + fmt(p.price); }
   /* 입은 모습 한 겹 : 사진이 있으면 사진, 없으면 매장에 선 종이인형 */
   function layerHtml(p) { var f = ownerFit(p); return f ? '<img class="room-i on" src="' + f + '" alt="' + esc(p.code + ' ' + p.brand + ' ' + pname(p)) + '" width="823" height="1000">' : '<div class="room-i dl on">' + dollHtml(p) + '</div>'; }
   var krFit = {};
@@ -557,7 +554,7 @@
     return '<div class="cartwrap"><button type="button" class="cartpill" data-go="cart">' +
       '<span class="cico">' + SVG.bagDark + '</span>' +
       '<div class="ctxt"><div class="l1">' + esc(L().cartBar(cart.length)) + '</div>' +
-      '<div class="l2">' + (KR ? '₩' + fmt(t.krw) : '₩' + fmt(t.krw) + '<i>/</i><span class="thb">฿' + fmt(t.thb) + '</span>') + '</div></div>' +
+      '<div class="l2">' + '₩' + fmt(t.krw) + '</div></div>' +
       '<span class="go">' + esc(L().orderGo) + SVG.arrow + '</span></button></div>';
   }
   function updateHomeGrid() {

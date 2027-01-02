@@ -1,19 +1,19 @@
-/* 쌍둥이 샵의 2 · 3번 화면 : 톡으로 찾기 · 오늘의 전단. 한국샵은 원, 태국샵은 바트. 말은 th · ko · en
+/* 쌍둥이 샵의 2 · 3번 화면 : 톡으로 찾기 · 오늘의 전단. 값은 두 샵 모두 원. 말은 th · ko · en
    app.js 가 상품 · 품절 · 장바구니 · 상세를 맡고 여기서는 화면만 그린다 */
 (function () {
   var Z = {}, X = null, el = null, S = { log: '', key: '' }, busy = 0, used = 0;
   var T = {
-    ko: { tabs: ['입어 보기', '톡으로 찾기', '오늘의 전단'], h: '뭐 찾아요?', hi: function (n) { return '어서 오세요. 지금 ' + n + '벌 걸려 있어요.'; }, ask: ['3만원 밑으로요', '롱패딩이요', '뽀글이요', '아이 옷이요'], askB: ['900바트 밑으로요', '롱패딩이요', '뽀글이요', '아이 옷이요'], ph: '검정 롱패딩 4만원 이하', phB: '검정 패딩 1000바트 이하', go: '묻기', lab: '찾는 옷', more: '더 보기', n: function (n) { return n + '벌'; }, has: function (n) { return n + '벌 있어요.'; }, no: '그건 지금 없어요. 다른 걸로 물어봐 주세요.', what: '잘 못 알아들었어요. 색, 브랜드, 가격으로 물어봐 주세요.', six: '제가 여섯 벌 골라 봤어요.', worn: '모델이 입은 사진이에요.', fly: '오늘의 전단', sold: '판매완료' },
-    th: { tabs: ['ลองใส่', 'ถามหาเสื้อ', 'ใบปลิววันนี้'], h: 'หาตัวไหนอยู่คะ', hi: function (n) { return 'ยินดีต้อนรับค่ะ ตอนนี้มีเสื้อ ' + n + ' ตัว'; }, askB: ['ไม่เกิน 900 บาท', 'เสื้อตัวยาว', 'เสื้อขนฟู', 'เสื้อเด็ก'], phB: 'เสื้อขนเป็ดสีดำ ไม่เกิน 1000', go: 'ถาม', lab: 'เสื้อที่หา', more: 'ดูเพิ่ม', n: function (n) { return n + ' ตัว'; }, has: function (n) { return 'มี ' + n + ' ตัวค่ะ'; }, no: 'ตอนนี้ไม่มีค่ะ ลองถามแบบอื่นดูนะคะ', what: 'ไม่ค่อยเข้าใจค่ะ ลองบอกสี แบรนด์ หรือราคาดูนะคะ', six: 'เลือกมาให้ 6 ตัวค่ะ', worn: 'รูปที่ใส่จริงค่ะ', fly: 'ใบปลิววันนี้', sold: 'ขายแล้ว' },
-    en: { tabs: ['Try on', 'Ask', 'Today’s flyer'], h: 'What are you after?', hi: function (n) { return 'Welcome. ' + n + ' pieces are on the rack.'; }, askB: ['Under 900 baht', 'Long coats', 'Fleece', 'Kids'], phB: 'black puffer under 1000', go: 'Ask', lab: 'What you want', more: 'more', n: function (n) { return n + ' pcs'; }, has: function (n) { return n + ' found.'; }, no: 'None right now. Try asking for something else.', what: 'Sorry, I missed that. Try a colour, brand or price.', six: 'Here are six picks.', worn: 'Photos of it being worn.', fly: 'Today’s flyer', sold: 'Sold' }
+    ko: { tabs: ['입어 보기', '톡으로 찾기', '오늘의 전단'], h: '뭐 찾아요?', hi: function (n) { return '어서 오세요. 지금 ' + n + '벌 걸려 있어요.'; }, ask: ['3만원 밑으로요', '롱패딩이요', '뽀글이요', '아이 옷이요'], ph: '검정 롱패딩 4만원 이하', go: '묻기', lab: '찾는 옷', more: '더 보기', n: function (n) { return n + '벌'; }, has: function (n) { return n + '벌 있어요.'; }, no: '그건 지금 없어요. 다른 걸로 물어봐 주세요.', what: '잘 못 알아들었어요. 색, 브랜드, 가격으로 물어봐 주세요.', six: '제가 여섯 벌 골라 봤어요.', worn: '모델이 입은 사진이에요.', fly: '오늘의 전단', sold: '판매완료' },
+    th: { tabs: ['ลองใส่', 'ถามหาเสื้อ', 'ใบปลิววันนี้'], h: 'หาตัวไหนอยู่คะ', hi: function (n) { return 'ยินดีต้อนรับค่ะ ตอนนี้มีเสื้อ ' + n + ' ตัว'; }, ask: ['ไม่เกิน 30,000 วอน', 'เสื้อตัวยาว', 'เสื้อขนฟู', 'เสื้อเด็ก'], ph: 'เสื้อขนเป็ดสีดำ ไม่เกิน 40,000', go: 'ถาม', lab: 'เสื้อที่หา', more: 'ดูเพิ่ม', n: function (n) { return n + ' ตัว'; }, has: function (n) { return 'มี ' + n + ' ตัวค่ะ'; }, no: 'ตอนนี้ไม่มีค่ะ ลองถามแบบอื่นดูนะคะ', what: 'ไม่ค่อยเข้าใจค่ะ ลองบอกสี แบรนด์ หรือราคาดูนะคะ', six: 'เลือกมาให้ 6 ตัวค่ะ', worn: 'รูปที่ใส่จริงค่ะ', fly: 'ใบปลิววันนี้', sold: 'ขายแล้ว' },
+    en: { tabs: ['Try on', 'Ask', 'Today’s flyer'], h: 'What are you after?', hi: function (n) { return 'Welcome. ' + n + ' pieces are on the rack.'; }, ask: ['Under ₩30,000', 'Long coats', 'Fleece', 'Kids'], ph: 'black puffer under 40,000', go: 'Ask', lab: 'What you want', more: 'more', n: function (n) { return n + ' pcs'; }, has: function (n) { return n + ' found.'; }, no: 'None right now. Try asking for something else.', what: 'Sorry, I missed that. Try a colour, brand or price.', six: 'Here are six picks.', worn: 'Photos of it being worn.', fly: 'Today’s flyer', sold: 'Sold' }
   };
   function t(k) { var o = T[X.lang] || T.th; return (!X.kr && o[k + 'B']) || o[k]; }
   function esc(s) { return X.esc(s); }
   function brand(p) { return X.lang === 'ko' ? p.brandKo : p.brand; }
   function len(p) { return +(String(p.realSize || '').match(/[\d.]+/g) || [])[1] || 0; }
   function num(n) { return Number(n).toLocaleString('en-US'); }
-  function val(p) { return X.kr ? p.price : p.thb; }
-  function price(p) { return X.kr ? num(p.price) + '<span class="p-won">원</span>' : '<span class="p-won">฿</span>' + num(p.thb); }
+  function val(p) { return p.price; }
+  function price(p) { return X.kr ? num(p.price) + '<span class="p-won">원</span>' : '<span class="p-won">₩</span>' + num(p.price); }
   function pic(p, lazy) { var z = Z[p.code], at = ' alt="' + esc(brand(p) + ' ' + X.name(p)) + '"' + (lazy ? ' loading="lazy"' : ''); return z ? '<img src="' + X.root + 'pop/cut/' + encodeURIComponent(p.code) + '.webp" width="' + z[2] + '" height="' + z[3] + '"' + at + '>' : '<img class="raw" src="' + esc(p.img) + '" data-fb="' + esc(p.imageUrl) + '" width="825" height="1100"' + at + '>'; }
   function tag(p) { return ' data-po="' + esc(p.code) + '"'; }
   function vivid(a) { return a.slice().sort(function (x, y) { return ((Z[y.code] || [])[4] || 0) - ((Z[x.code] || [])[4] || 0); }); }
@@ -36,8 +36,11 @@
     var a = X.list.slice(), hit = 0, m, left = q, up = /이상|ขึ้นไป|มากกว่า|over|above|more than/i.test(q);
     if (/입은|착용|착샷|모델|ใส่จริง|นางแบบ|worn|model/i.test(q)) return { look: 1, say: t('worn') };
     if (/아무|추천|골라|สุ่ม|แนะนำ|อะไรก็ได้|surprise|recommend|anything/i.test(q)) { a.sort(function () { return Math.random() - .5; }); return { a: a.slice(0, 6), say: t('six') }; }
-    if (!X.kr && ((m = /(\d[\d,]*)\s*(?:บาท|baht|thb|฿|바트)/i.exec(q)) || (X.lang !== 'ko' && (m = /(\d[\d,]{2,})/.exec(q))))) { var b = +m[1].replace(/,/g, ''); left = left.replace(m[0], ' '); hit++; a = a.filter(function (p) { return up ? p.thb >= b : p.thb <= b; }).sort(function (x, y) { return x.thb - y.thb; }); }
+    /* 태국말 3 หมื่น · สามหมื่น · 30k 도 원으로 읽는다. 바트라고 적거나 5,000 밑의 숫자면 바트로 본다 */
+    if (!X.kr) q = left = q.replace(/(\d+|หนึ่ง|สอง|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า)\s*หมื่น/g, function (s, n) { return (+n || ['', 'หนึ่ง', 'สอง', 'สาม', 'สี่', 'ห้า', 'หก', 'เจ็ด', 'แปด', 'เก้า'].indexOf(n)) + '만'; }).replace(/(\d+)\s*k(?![a-z])/gi, '$1,000');
+    if (!X.kr && ((m = /(\d[\d,]*)\s*(?:บาท|baht|thb|฿|바트)/i.exec(q)) || (X.lang !== 'ko' && (m = /(\d[\d,]{2,})/.exec(q)) && +m[1].replace(/,/g, '') >= 200 && +m[1].replace(/,/g, '') < 5000))) { var b = +m[1].replace(/,/g, ''); left = left.replace(m[0], ' '); hit++; a = a.filter(function (p) { return up ? p.thb >= b : p.thb <= b; }).sort(function (x, y) { return x.thb - y.thb; }); }
     else if ((m = /(\d+)\s*만\s*원?\s*(대|미만)?/.exec(q)) || (m = /(\d{2,3}),?000\s*원?\s*(대|미만)?/.exec(q))) { var n = (/만/.test(m[0]) ? +m[1] * 10 : +m[1]) * 1000; left = left.replace(m[0], ' '); hit++; a = a.filter(function (p) { return m[2] === '대' ? p.price >= n && p.price < n + 10000 : up ? p.price >= n : m[2] === '미만' ? p.price < n : p.price <= n; }).sort(function (x, y) { return x.price - y.price; }); }
+    else if (!X.kr && (m = /(\d[\d,]{3,})/.exec(q))) { var v = +m[1].replace(/,/g, ''); left = left.replace(m[0], ' '); hit++; a = a.filter(function (p) { return up ? p.price >= v : p.price <= v; }).sort(function (x, y) { return x.price - y.price; }); }
     COL.some(function (c) { if (!c[0].test(left)) return false; a = a.filter(function (p) { return c[1].test(p.colorKo); }); left = left.replace(c[0], ' '); return ++hit; });
     KIND.forEach(function (k) { if (!k[0].test(left)) return; a = a.filter(k[1]); left = left.replace(k[0], ' '); hit++; });
     var lo = left.toLowerCase(), w = X.list.reduce(function (r, p) { [p.brandKo, p.brand, String(p.brand).replace(/^The /i, ''), p.code].concat(String(p.brandKo).split('·'), String(p.brand).split('·')).forEach(function (v) { if (v && v.length > 1 && lo.indexOf(v.toLowerCase()) >= 0 && (!r || v.length > r.length)) r = v; }); return r; }, '');
@@ -61,7 +64,7 @@
   /* ── 오늘의 전단 ── */
   function groups(s) {
     var R = X.kr ? [[0, 20000, '만원대'], [20000, 30000, '2만원대'], [30000, 40000, '3만원대'], [40000, 50000, '4만원대'], [50000, 1e9, '5만원부터']]
-      : [[0, 800], [800, 1000], [1000, 1300], [1300, 1e9]].map(function (r) { return [r[0], r[1], !r[0] ? { th: 'ไม่ถึง ฿800', ko: '800바트 밑', en: 'Under ฿800' }[X.lang] : r[1] > 1e8 ? { th: '฿1,300 ขึ้นไป', ko: '1,300바트부터', en: '฿1,300 and up' }[X.lang] : '฿' + num(r[0]) + '–' + num(r[1] - 1)]; });
+      : [[0, 20000], [20000, 30000], [30000, 40000], [40000, 50000], [50000, 1e9]].map(function (r) { return [r[0], r[1], !r[0] ? { th: 'ไม่ถึง ₩20,000', ko: '1만원대', en: 'Under ₩20,000' }[X.lang] : r[1] > 1e8 ? { th: '₩50,000 ขึ้นไป', ko: '5만원부터', en: '₩50,000 and up' }[X.lang] : X.lang === 'ko' ? r[0] / 10000 + '만원대' : '₩' + num(r[0]) + '–' + num(r[1] - 1)]; });
     return R.map(function (r, i) { return { k: r[2], c: i % 2 ? '#0F7B6C' : '#C0105A', a: vivid(s.filter(function (p) { return val(p) >= r[0] && val(p) < r[1]; })) }; }).filter(function (g) { return g.a.length; });
   }
   function flyer() {
