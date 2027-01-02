@@ -1,3 +1,9 @@
+@font-face{font-family:'Bagel Fat One';src:url(fonts/bagel-fat-one-korean.woff2);font-display:swap}
+@font-face{font-family:'Bagel Fat One';src:url(fonts/bagel-fat-one-latin.woff2);font-display:swap;unicode-range:U+0020-007E}
+@font-face{font-family:'Black Han Sans';src:url(fonts/black-han-sans-korean.woff2);font-display:swap}
+@font-face{font-family:'Black Han Sans';src:url(fonts/black-han-sans-latin.woff2);font-display:swap;unicode-range:U+0020-007E}
+@font-face{font-family:'Gasoek One';src:url(fonts/gasoek-one-korean.woff2);font-display:swap}
+@font-face{font-family:'Gasoek One';src:url(fonts/gasoek-one-latin.woff2);font-display:swap;unicode-range:U+0020-007E}
 @font-face{font-family:Pre;src:url(../shop-kr/fonts/PretendardVariable.woff2);font-weight:100 900;font-display:swap}
 *{box-sizing:border-box;min-width:0;margin:0}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:110px}
