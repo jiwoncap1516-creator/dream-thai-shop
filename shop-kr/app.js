@@ -1390,6 +1390,43 @@
     }
   }
 
+  /* ── 뒤로 가기 지킴이 ─────────────────────────
+     첫 화면에서 뒤로 가기를 한 번 누르면 안내만 하고 그대로 있는다. 이어서 한 번 더 누르면 나간다(가두지 않는다).
+     상품 링크로 바로 들어온 손님은 뒤로 가기를 누르면 첫 화면으로 간다.
+     기록 순서 : 바닥(dg 0) → 첫 화면(dg 1) → 상품·장바구니 */
+  var BG = { t: 0, skip: false };
+  function bgState() { var s = history.state; return s && typeof s.dg === 'number' ? s.dg : -1; }
+  function bgArm() { clearTimeout(BG.t); if (bgState() === 0) { try { history.pushState({ dg: 1 }, '', '#/'); } catch (e) {} } }
+  function bgStart() {
+    try {
+      var h = location.hash, s = bgState();
+      if (s === 0) { bgArm(); return; }
+      var n = (performance.getEntriesByType('navigation')[0] || {}).type;
+      if (s === 1 || n === 'reload' || n === 'back_forward') return;   /* 새로고침 : 기록은 이미 쌓여 있다 */
+      history.replaceState({ dg: 0 }, '', '#/');
+      history.pushState({ dg: 1 }, '', '#/');
+      if (h && h !== '#/' && h !== '#') history.pushState(null, '', h);
+    } catch (e) {}
+  }
+  function bgPop() {
+    if (bgState() !== 0) return;
+    if (bgModal()) { bgArm(); return; }
+    showToast(lang === 'th' ? 'กดย้อนกลับอีกครั้งเพื่อออก' : lang === 'en' ? 'Press back again to leave' : '한 번 더 누르면 샵이 닫혀요');
+    clearTimeout(BG.t); BG.t = setTimeout(bgArm, 2500);
+  }
+  /* 창이 떠 있을 때의 뒤로 가기는 그 창만 닫는다 */
+  function bgModal() {
+    var q = $('qrModal'), a = $('adminRoot');
+    if (q && !q.hidden) { q.hidden = true; return true; }
+    if (a && a.firstElementChild) { closeAdminRoot(); return true; }
+    return false;
+  }
+  function onHash() {
+    if (BG.skip) { BG.skip = false; return; }
+    if (bgModal()) { BG.skip = true; history.forward(); return; }
+    route();
+  }
+
   /* ── 시작 ─────────────────────────────────── */
   function init() {
     viewEl = $('view');
@@ -1449,7 +1486,10 @@
     }).catch(function (e) {
       viewEl.innerHTML = '<div class="emptymsg"><div class="et">Loading error</div><div class="es">' + esc(String(e)) + '</div></div>';
     });
-    window.addEventListener('hashchange', route);
+    window.addEventListener('hashchange', onHash);
+    window.addEventListener('popstate', bgPop);
+    document.addEventListener('pointerdown', bgArm, true);
+    bgStart();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

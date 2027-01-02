@@ -19,7 +19,7 @@
 <script>
 /* 한국샵 전용 주소 (앱으로 설치할 때 태국샵과 겹치지 않게). index.html 과 같은 화면을 연다 */
 if (!/[?&]mode=kr(&|$)/.test(location.search)) history.replaceState(null, '', location.pathname + '?lang=ko&mode=kr' + location.hash);
-var SHOP = 'shop-kr', SHOP_V = '3';
+var SHOP = 'shop-kr', SHOP_V = '4';
 if (SHOP === 'shop-kr') {
   document.documentElement.lang = 'ko';
   document.title = '드림스튜디오빈티지 · DREAM STUDIO VINTAGE';
