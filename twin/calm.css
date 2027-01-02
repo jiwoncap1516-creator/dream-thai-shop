@@ -25,7 +25,7 @@ body { font-size: 15px; line-height: 1.55; }
 .room-i.dl { background: linear-gradient(#EFEFED 0 78%, #E4E4E1 78%); }
 .room-i.dl .real { filter: drop-shadow(0 4px 7px rgba(23,24,26,.16)); }
 .sex { top: 12px; padding: 0; border-radius: var(--r); overflow: hidden; }
-.sex button { min-width: 54px; min-height: 44px; border-radius: 0; font-size: 14px; }
+.sex button { min-width: 48px; min-height: 44px; border-radius: 0; font-size: 14px; }
 .rand { top: 12px; min-height: 44px; padding: 0 14px; border-radius: var(--r); background: #fff; font-size: 14px; }
 .tag { margin: 0; padding: 16px var(--g); background: #fff; border-radius: 0; border-bottom: 1px solid var(--line); }
 .tag-t b { font-size: 14px; } .tag-t span { font-size: 15px; } .tag-t em { font-size: 13px; font-weight: 500; color: var(--sub); }

@@ -26,7 +26,7 @@
       add: 'ใส่ตะกร้า', inCart: 'อยู่ในตะกร้า', sold: 'ขายแล้ว',
       detail: 'รายละเอียดสินค้า', used: 'มือสอง', tryOn: 'ลองสวม',
       size: 'ไซส์', real: 'ขนาดจริง',
-      orderGo: 'สั่งทางแชท', tryHead: 'แตะเสื้อตัวไหน ลองให้ดูตัวนั้น', sexW: 'ผู้หญิง', sexM: 'ผู้ชาย', sexLabel: 'เลือกนายแบบหรือนางแบบ', trySee: 'ดูรายละเอียด', shopBy: 'เลือกตามสไตล์', allHead: 'เสื้อทั้งหมด', tCrop: 'ตัวสั้น ไม่เกิน 65 ซม.',
+      orderGo: 'สั่งทางแชท', tryHead: 'แตะเสื้อตัวไหน ลองให้ดูตัวนั้น', sexW: 'ผู้หญิง', sexM: 'ผู้ชาย', sexK: 'เด็ก', sexLabel: 'เลือกนายแบบหรือนางแบบ', trySee: 'ดูรายละเอียด', shopBy: 'เลือกตามสไตล์', allHead: 'เสื้อทั้งหมด', tCrop: 'ตัวสั้น ไม่เกิน 65 ซม.',
       ntcT: 'แจ้งให้ทราบ', ntcX: 'ปิด', ntcEx: 'เช่น ค่าส่ง … วอน / ซื้อหลายตัวรวมกล่องเดียวกันได้',
       notice: 'สินค้ามือสองมีอย่างละ 1 ตัว · ให้สิทธิ์ตามลำดับการโอนเงินนะคะ',
       pickTitle: 'ลองสวม', pickHint: '', fitBadge: 'มีรูปสวม', heroA: 'เสื้อวินเทจ', heroB: 'มีแบบละตัวเดียว', left: function (n) { return 'พร้อมขาย ' + n + ' ตัว'; }, downBig: 'ไส้ขนเป็ด·ขนห่าน', downNote: 'ไส้ขนธรรมชาติ เบาและอุ่น', measTitle: 'ขนาดจริง', infoTitle: 'รายละเอียด', brandAll: 'ทุกแบรนด์',
@@ -58,7 +58,7 @@
       toastAcctCopyFail: 'คัดลอกไม่สำเร็จ กรุณาคัดลอกเลขที่บัญชีเอง'
     },
     ko: {
-      orderGo: '채팅으로 주문', tryHead: '옷을 누르면 입어 봐 드려요', sexW: '여자', sexM: '남자', sexLabel: '모델 고르기', trySee: '자세히 보기', shopBy: '스타일로 찾기', allHead: '전체 상품', tCrop: '짧은 기장 65cm 이하',
+      orderGo: '채팅으로 주문', tryHead: '옷을 누르면 입어 봐 드려요', sexW: '여자', sexM: '남자', sexK: '키즈', sexLabel: '모델 고르기', trySee: '자세히 보기', shopBy: '스타일로 찾기', allHead: '전체 상품', tCrop: '짧은 기장 65cm 이하',
       searchPh: '브랜드·상품명·품번 검색',
       chipAll: '전체',
       add: '장바구니 담기', inCart: '담았어요 · 보기', sold: '판매완료',
@@ -95,7 +95,7 @@
       toastAcctCopyFail: '복사에 실패했어요. 계좌번호를 직접 복사해 주세요'
     },
     en: {
-      orderGo: 'Order by chat', tryHead: 'Tap a jacket to see it on', sexW: 'Women', sexM: 'Men', sexLabel: 'Choose a model', trySee: 'See details', shopBy: 'Shop by style', allHead: 'All items', tCrop: 'Short, 65 cm or less',
+      orderGo: 'Order by chat', tryHead: 'Tap a jacket to see it on', sexW: 'Women', sexM: 'Men', sexK: 'Kids', sexLabel: 'Choose a model', trySee: 'See details', shopBy: 'Shop by style', allHead: 'All items', tCrop: 'Short, 65 cm or less',
       searchPh: 'Search brand or product code',
       chipAll: 'All',
       add: 'Add to cart', inCart: 'In cart', sold: 'Sold',
@@ -382,51 +382,47 @@
   /* 입은 모습 한 겹 : 사진이 있으면 사진, 없으면 매장에 선 종이인형 */
   function layerHtml(p) { var f = ownerFit(p); return f ? '<img class="room-i' + fitKind(p, f) + ' on" src="' + f + '" alt="' + esc(p.code + ' ' + p.brand + ' ' + pname(p)) + '" width="823" height="1000">' : '<div class="room-i dl on">' + dollHtml(p) + '</div>'; }
   var krFit = {};
-  var tryCode = '', sex = 'w';   /* w 채널 주인 · m 남자 모델 */
+  var tryCode = '', sex = 'w';   /* w 여자(태국샵은 채널 주인) · m 남자 · k 키즈 */
+  /* 단추 셋 : 여자 · 남자 · 키즈(남녀를 안 나눈다). 그 모델이 입은 사진이 있는 옷이 앞, 아직 사진이 없는 옷은 여자 · 남자 뒤쪽에 걸어 둔다.
+     다른 모델만 입은 옷은 그 모델 단추에서 나온다 */
   function tryItems() {
-    var first = PICK_CODES.map(function (c) { return BY_CODE[c]; });
-    var a = first.concat(PRODUCTS).filter(function (p, i, a) { return p && a.indexOf(p) === i && !sold[p.code] && ownerFit(p); });
+    var live = PICK_CODES.map(function (c) { return BY_CODE[c]; }).concat(PRODUCTS).filter(function (p, i, a) { return p && a.indexOf(p) === i && !sold[p.code] && isKid(p) === (sex === 'k'); });
+    var a = live.filter(ownerFit);
     if (!window.ShopFun) return a;
     a = ShopFun.daily(a, PRODUCTS);
-    /* 같은 자리에서 찍은 사진(img/fit)을 앞에, 첫 옷은 늘 메인 모델(한국 = list.json 의 first, 태국 = 채널 주인) */
-    var kids = a.filter(isKid), up = function (f) { a = a.filter(f).concat(a.filter(function (p) { return !f(p); })); };
-    a = a.filter(function (p) { return !isKid(p); });
-    if (KR) { up(function (p) { return !mirror(p); }); up(function (p) { return /\/?fit\//.test(ownerFit(p)) && !mirror(p); }); }
-    var head = a.filter(function (p) { return KR ? p.code === krFit.first : !!fitOf(p, 'w'); })[0]; if (head) up(function (p) { return p === head; });
-    /* 사진이 없는 옷은 사람 없이 걸어 둔다 */
-    if (dollOn()) a = a.concat(ShopFun.daily(PRODUCTS.filter(function (p) { return !sold[p.code] && !isKid(p) && a.indexOf(p) < 0 && Doll.has(p) && Rack.has(p); }), PRODUCTS));
-    /* 단추로 거르기 */
-    if (kind !== 'all') { var k2 = a.filter(function (p) { return kindF(p) === kind; }); if (k2.length) { a = k2; kids = kids.filter(function (p) { return kindF(p) === kind; }); } else kind = 'all'; }
-    /* 아이 옷은 어른 옷 여섯 벌마다 한 벌씩. 아이 다음은 늘 어른이다 */
-    var mix = []; a.forEach(function (p, n) { mix.push(p); if (n % 6 === 5 && kids.length) mix.push(kids.shift()); }); kids.forEach(function (p, n) { mix.splice(Math.min(mix.length, 2 + n * 2), 0, p); }); a = mix;
+    var up = function (f) { a = a.filter(f).concat(a.filter(function (p) { return !f(p); })); };
+    if (KR) up(function (p) { return /\/?fit\//.test(ownerFit(p)); });
+    if (KR && sex === 'w') up(function (p) { return p.code === krFit.first; });   /* 한국샵 첫 옷 */
+    if (dollOn()) a = a.concat(ShopFun.daily(live.filter(function (p) { return a.indexOf(p) < 0 && (sex === 'k' || !fitOf(p, sex === 'w' ? 'm' : 'w')) && Doll.has(p) && Rack.has(p); }), PRODUCTS));
+    if (kind !== 'all' && a.some(function (p) { return kindF(p) === kind; })) a = a.filter(function (p) { return kindF(p) === kind; }); else kind = 'all';
     return a;
   }
   /* 다른 데서 찍은 사진(C069 · C025 · B015)은 자리가 안 맞아 여기서만 뺀다. 상세에는 그대로 나온다 */
   function fitOf(p, x) {
-    if (p.fitK) return p.fitK;   /* 아이 옷 : 아이 모델 사진(who k). 여자 · 남자 어느 쪽을 골라도 같다 */
+    if (isKid(p) || x === 'k') return isKid(p) && p.fitK || '';   /* 아이 옷 : 아이 모델 사진(who k) */
     /* 한국샵 : 한국 모델이 입은 사진(img/fit_kr)만 쓴다. 목록은 img/fit_kr/list.json = {"w":[품번],"m":[품번]}. 오려 붙인 모델은 쓰지 않는다 */
     if (KR) return (krFit[x] || []).indexOf(p.code) < 0 ? ((krFit.hold || []).indexOf(p.code) >= 0 ? '' : (x === 'm' ? p.fitM : p.fitW) || '') : ROOT + 'img/fit_kr/' + x + '/' + encodeURIComponent(p.code) + '.jpg';
     var f = /^(C069|C025|B015)$/.test(p.code) ? null : p.gallery.filter(function (g) { return g.kind === 'fit' && !g.who && /fit_m\//.test(g.src) === (x === 'm'); })[0] || (x === 'm' ? p.gallery.filter(function (g) { return g.who === 'm'; })[0] : null);
     return f ? f.src : '';
   }
-  /* 남 · 여를 고르지 않는다. 그 옷의 입은 사진 하나를 쓴다 : 아이 > 여자 > 남자 */
-  function ownerFit(p) { return fitOf(p, 'w') || fitOf(p, 'm'); }
+  function ownerFit(p) { return fitOf(p, sex); }
   /* 사진마다 찍은 자리가 달라 당기는 정도가 다르다 : kd 아이 · mm 남자 거울 · ms 남자 흰 배경 · wm 한국 여자 거울 */
   function fitKind(p, f) { return f === p.fitK ? ' kd' : /\/?fit_m\//.test(f) ? ' mm' : /fit_kr\//.test(f) ? '' : f === p.fitM ? ' ms' : f === p.fitW ? (/^P/.test(p.code) ? ' pt' : mirror(p) ? ' wm' : ' ws') : ''; }
   /* 어두운 거울 사진(지원님 "사납다"). 새 사진이 오면 list.json 의 mirror 에서 품번을 뺀다 */
   function mirror(p) { return (krFit.mirror || []).indexOf(p.code) >= 0; }
-  function hasSex(x) { if (KR) return x === 'w' || PRODUCTS.some(function (p) { return !sold[p.code] && fitOf(p, x); }); if (dollOn() && (x === 'w' || Doll.man())) return true; return PRODUCTS.some(function (p) { return !sold[p.code] && fitOf(p, x); }); }
+  function hasSex(x) { return x === 'w' || PRODUCTS.some(function (p) { return !sold[p.code] && isKid(p) === (x === 'k') && fitOf(p, x); }); }
   function sexHtml() {
-    return '';   /* 2027-01-02 선택지를 없앴다. 다시 쓰려면 이 줄을 지운다 */
-    return '<div class="sex" role="group" aria-label="' + esc(L().sexLabel) + '">' + [['w', L().sexW], ['m', L().sexM]].map(function (x) {
+    var v = [['w', L().sexW], ['m', L().sexM], ['k', L().sexK]].filter(function (x) { return hasSex(x[0]); }); if (v.length < 2) return '';
+    return '<div class="sex" role="group" aria-label="' + esc(L().sexLabel) + '">' + v.map(function (x) {
       return '<button type="button" data-sex="' + x[0] + '" aria-pressed="' + (sex === x[0]) + '">' + esc(x[1]) + '</button>';
     }).join('') + '</div>';
   }
-  /* 모델을 바꿔도 그 모델 사진이 있는 옷이면 같은 옷을 그대로 입고 있다 */
+  /* 단추마다 마지막에 입은 옷을 기억한다 → 키즈를 보다 여자 · 남자를 누르면 보던 어른 옷으로 바로 돌아온다 */
+  var lastTry = {};
   function setSex(x) {
-    if (x === sex) return;
-    sex = x;
-    if (KR && !ownerFit(BY_CODE[tryCode] || {})) tryCode = '';   /* 그 모델 사진이 없는 옷이면 사진이 있는 옷부터 */
+    if (x === sex || (window.ShopFun && ShopFun.busy())) return;
+    lastTry[sex] = tryCode; var was = BY_CODE[tryCode]; sex = x; kind = 'all';
+    tryCode = lastTry[x] || (was && !isKid(was) && fitOf(was, x) ? was.code : '');
     viewEl.querySelector('.picks').outerHTML = pickHtml();
     bindHomePicks();
     var sc = viewEl.querySelector('.picks-scroll'), on = viewEl.querySelector('.hang.on');
@@ -438,8 +434,7 @@
       '<button type="button" class="tag-go" data-open="' + p.code + '">' + esc(L().trySee) + '</button>';
   }
   function pickHtml() {
-    if (tryCode && BY_CODE[tryCode] && isKid(BY_CODE[tryCode])) tryCode = '';   /* 아이 옷을 보다 돌아오면 바로 어른 모델 */
-    if (!hasSex(sex) && hasSex(sex === 'w' ? 'm' : 'w')) sex = sex === 'w' ? 'm' : 'w';
+    if (!hasSex(sex)) sex = 'w';
     var items = tryItems();
     if (!items.length) return '<section class="picks" hidden></section>';
     var cur = items.filter(function (p) { return p.code === tryCode; })[0] || items[0];
@@ -1593,7 +1588,7 @@
     loadState();
     document.documentElement.lang = lang;
     Promise.all([
-      fetch(ROOT + 'data/products.json?v=12').then(function (r) { return r.json(); }),
+      fetch(ROOT + 'data/products.json?v=13').then(function (r) { return r.json(); }),
       fetch(ROOT + 'data/sold.json?t=' + Date.now(), { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : []; })
         .catch(function () { return []; }),

@@ -1,0 +1,29 @@
+/* 태국샵 시안 : 옷걸이를 첫 화면 위로. 주소에 ?t=1 · 2 · 3 을 붙일 때만 쓴다. 정식과 상관없다 */
+@media (max-width: 759px) {
+  [class*=draft] .picks { display: flex; flex-direction: column; }
+  [class*=draft] .picks h1 { display: none; }
+  [class*=draft] .rack .rail { zoom: .74; min-height: 0; padding: 14px 18px 22px; }
+  [class*=draft] .rack .hg { margin-left: -5px; margin-right: -5px; }
+  [class*=draft] .rand { min-height: 42px; font-size: 14px; }
+  [class*=draft] .tag { padding: 9px 9px 9px 14px; gap: 0 10px; align-items: center; }
+  [class*=draft] .tag-t { line-height: 1.35; } [class*=draft] .tag-t b, [class*=draft] .tag-t span { font-size: 14px; }
+  [class*=draft] .tag-p { font-size: 19px; } [class*=draft] .tag-go { min-height: 44px; }
+
+  /* 1 사진 낮추고 카드 바로 밑에 옷걸이 */
+  .draft1 .room { aspect-ratio: 1 / .84; order: 1; }
+  .draft1 .tag { order: 2; margin: -44px 12px 0; }
+  .draft1 .picks-scroll.rack { order: 3; margin-top: 12px; }
+  .draft1 .kinds { order: 4; padding-top: 12px; }
+
+  /* 2 옷걸이가 맨 위, 모델이 그 아래 */
+  .draft2 .picks-scroll.rack { order: 1; } .draft2 .rack .rail { zoom: .62; padding-top: 52px; padding-bottom: 18px; } .draft2 .rack .rail:before { top: 52px; }
+  .draft2 .room { order: 2; aspect-ratio: 1 / .96; }
+  .draft2 .tag { order: 3; margin: -52px 12px 0; } .draft2 .kinds { order: 4; padding-top: 14px; }
+  .draft2 .rand, .draft2 .sex { margin-top: 176px; }
+
+  /* 3 옷걸이를 사진 위에 겹치기 : 모델이 행거 앞에 선 것처럼 */
+  .draft3 .room { order: 1; aspect-ratio: 1 / 1.02; }
+  .draft3 .picks-scroll.rack { order: 2; margin: -78px 10px 0; border-radius: 18px 18px 0 0; background: #fff; z-index: 2; }
+  .draft3 .rack .rail { zoom: .6; padding-bottom: 12px; }
+  .draft3 .tag { order: 3; margin: 0 10px; border-radius: 0 0 18px 18px; } .draft3 .kinds { order: 4; padding-top: 14px; }
+}

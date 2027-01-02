@@ -21,7 +21,7 @@
 if (!/[?&]mode=kr(&|$)/.test(location.search)) history.replaceState(null, '', location.pathname + '?lang=ko&mode=kr' + location.hash);
 var SHOP = 'shop-kr', SHOP_V = '8';
 /* 한국샵 = 쌍둥이 샵(twin) + 차분한 옷(calm.css). 태국샵 = shop-th */
-var TV = '24';
+var TV = '25';
 function twinCss() { return ['twin/style.css', 'doll/rack.css', 'twin/fun.css', 'twin/pages.css', 'twin/calm.css'].map(function (f) { return '<link rel="stylesheet" href="' + f + '?v=' + TV + '">'; }).join(''); }
 function twinJs() { return ['doll/doll.js', 'doll/rack.js', 'twin/fun.js', 'twin/pages.js', 'twin/app.js'].map(function (f) { return '<script src="' + f + '?v=' + TV + '"><\/script>'; }).join(''); }
 if (SHOP === 'shop-kr') {
