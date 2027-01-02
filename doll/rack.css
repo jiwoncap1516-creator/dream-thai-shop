@@ -1,0 +1,14 @@
+/* 행거 (한국 · 태국 공용) */
+.rack::-webkit-scrollbar{display:none}
+.rack{background:var(--rk-bg,#FBF1F5);padding:0;scrollbar-width:none;position:relative;overflow-x:auto;overflow-y:hidden}
+.rack .rail{display:flex;align-items:flex-start;width:max-content;min-width:100%;padding:18px 26px 20px;gap:0;position:relative;min-height:292px}
+.rack .rail:before{content:"";position:absolute;left:0;right:0;top:18px;height:9px;border-radius:5px;background:var(--rk-bar,#2B1020)}
+.rack .hg{position:relative;flex:none;height:auto;margin:-5px -7px 0;padding:32px 0 0;border:0;border-radius:0;background:none;overflow:visible;box-shadow:none;transform-origin:var(--cx) 8px;transform:rotate(calc(var(--a,0)*var(--f,1)*1deg));scroll-margin:40px}
+.rack .hg:nth-child(3n){--f:.72}.rack .hg:nth-child(3n+1){--f:1.25}.rack .hg:nth-child(5n){--f:1.5}
+.rack .hg:before,.rack .hg:after{content:none}
+.hg .hk{position:absolute;left:var(--cx);top:0;width:20px;height:34px;margin-left:-10px;z-index:1}
+.hg img{display:block;width:100%!important;height:auto!important;max-width:none;border-radius:0!important;object-fit:fill;background:none;outline:0!important;box-shadow:none!important;filter:drop-shadow(0 3px 3px rgba(43,16,32,.2));transition:opacity .15s}
+.hg b{position:absolute;right:2px;bottom:-9px;background:#fff;color:var(--rk-tag,#C0105A);font-size:14px;font-weight:700;line-height:1;padding:7px 9px;border-radius:3px 9px 9px 3px;box-shadow:0 1px 3px rgba(43,16,32,.25);transform:rotate(4deg)}
+.hg .bare{position:absolute;left:var(--cx);top:31px;width:104px;margin-left:-52px;opacity:0}
+.hg.on img,.hg.off img{opacity:0}.hg.on .bare,.hg.off .bare{opacity:1}.hg.on b{opacity:0}
+.flyc{position:fixed;z-index:60;pointer-events:none;filter:drop-shadow(0 8px 8px rgba(43,16,32,.35))}

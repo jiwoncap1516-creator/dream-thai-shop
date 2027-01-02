@@ -72,13 +72,14 @@
   function dInfo(p) { return '<div><b>' + esc(p.brandKo + ' ' + p.nameKo) + '</b><strong data-pr>' + price(p) + '</strong><span>사이즈 ' + esc(p.size) + ' · 길이 ' + Doll.cm(p) + 'cm</span></div><button type="button" class="p-go"' + tag(p) + '>자세히 보기</button>'; }
   function dHtml() {
     var a = dres(), p = X.by[DC];
-    return '<div class="p-stage" id="pSt"><div class="p-who" role="group" aria-label="모델">' + [['w', '여자'], ['m', '남자'], ['k', '아이']].map(function (w) { return '<button type="button" data-who="' + w[0] + '" aria-pressed="' + (w[0] === DW) + '">' + w[1] + '</button>'; }).join('') + '</div><div id="pDl">' + (p ? Doll.svg(p, DW, p.brandKo + ' ' + p.nameKo) : '') + '</div><button type="button" class="p-rnd" data-rnd>아무거나</button></div><div class="p-info" id="pIn">' + (p ? dInfo(p) : '') + '</div>'
-      + '<div class="p-rack">' + a.slice(0, 12).map(function (q) { return '<button type="button" data-wear="' + esc(q.code) + '"' + (q.code === DC ? ' class="on"' : '') + '>' + pic('stk', q) + '</button>'; }).join('') + '</div>';
+    return '<div class="p-stage" id="pSt"><div class="p-who" role="group" aria-label="모델">' + [['w', '여자'], ['m', '남자'], ['k', '아이']].filter(function (w) { return w[0] !== 'm' || Doll.man(); }).map(function (w) { return '<button type="button" data-who="' + w[0] + '" aria-pressed="' + (w[0] === DW) + '">' + w[1] + '</button>'; }).join('') + '</div><div id="pDl">' + (p ? Doll.svg(p, DW, p.brandKo + ' ' + p.nameKo) : '') + '</div><button type="button" class="p-rnd" data-rnd>아무거나</button></div><div class="p-info" id="pIn">' + (p ? dInfo(p) : '') + '</div>'
+      + (window.Rack && Rack.html(a.filter(Rack.has), p, { data: 'data-wear', cls: 'p-rack', name: function (q) { return q.nameKo; }, price: function (q) { return won(q.price); } }) || '');
   }
+  function drawDoll() { el.querySelector('#pDoll').innerHTML = dHtml(); if (window.Rack) Rack.sway(el.querySelector('.p-rack')); }
   function wear(c, up) {
     var p = X.by[c]; if (!p || X.sold[c]) return; if (!window.Doll || !Doll.has(p)) { X.open(c); return; }
-    var k = Doll.kid(p), w = k ? 'k' : DW === 'k' ? 'w' : DW; DC = c; if (w !== DW) { DW = w; el.querySelector('#pDoll').innerHTML = dHtml(); }
-    else { el.querySelector('#pDl').innerHTML = Doll.svg(p, DW, p.brandKo + ' ' + p.nameKo); el.querySelector('#pIn').innerHTML = dInfo(p); el.querySelectorAll('.p-rack button').forEach(function (b) { b.classList.toggle('on', b.dataset.wear === c); }); }
+    var k = Doll.kid(p), w = k ? 'k' : DW === 'k' ? 'w' : DW; DC = c; if (w !== DW) { DW = w; drawDoll(); }
+    else { el.querySelector('#pDl').innerHTML = Doll.svg(p, DW, p.brandKo + ' ' + p.nameKo); el.querySelector('#pIn').innerHTML = dInfo(p); el.querySelectorAll('.p-rack button').forEach(function (b) { b.classList.toggle('on', b.dataset.wear === c); if (b.dataset.wear === c && up) { var sc = b.closest('.p-rack'); sc.scrollLeft = b.offsetLeft - 130; } }); }
     if (up) window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   function d3() {
@@ -100,8 +101,9 @@
       used = 1;
       var b = e.target.closest('[data-po],[data-wear],[data-who],[data-rnd],[data-mode],[data-ask],[data-more],[data-all],[data-jump]'); if (!b) return; var v = b.dataset, y;
       if (v.po) { keep(); X.open(v.po); }
-      else if (v.wear) wear(v.wear, !b.closest('.p-rack'));
-      else if (v.who) { DW = v.who; DC = Doll.kid(X.by[DC] || {}) === (DW === 'k') ? DC : ''; el.querySelector('#pDoll').innerHTML = dHtml(); }
+      else if (v.wear && b.closest('.p-rack')) { if (window.Rack) Rack.fly(b, el.querySelector('#pSt'), function () { wear(v.wear); }); else wear(v.wear); }
+      else if (v.wear) wear(v.wear, 1);
+      else if (v.who) { DW = v.who; DC = Doll.kid(X.by[DC] || {}) === (DW === 'k') ? DC : ''; drawDoll(); }
       else if ('rnd' in v) { var ra = dres().filter(function (p) { return p.code !== DC; }); if (ra.length) wear(ra[Math.floor(Math.random() * ra.length)].code); }
       else if (v.mode) { keep(); S.m = +v.mode; try { localStorage.setItem(KEY, S.m); } catch (q) {} X.again(); window.scrollTo(0, 0); }
       else if (v.ask) say(v.ask);
@@ -110,15 +112,16 @@
       else if (v.jump) { var h = document.getElementById('pg' + v.jump); if (h) window.scrollTo({ top: h.getBoundingClientRect().top + window.scrollY - 104, behavior: 'smooth' }); }
     });
     var f = el.querySelector('#pF'); if (f) f.addEventListener('submit', function (e) { e.preventDefault(); var q = el.querySelector('#pQ'); say(q.value); q.value = ''; q.blur(); });
+    if (window.Rack) Rack.sway(el.querySelector('.p-rack'));
     refresh(x);
   }
   /* 보는 중에 팔리거나 값이 바뀌면 그 옷만 고쳐 그린다 */
   function refresh(x) {
     X = x; if (!el || !el.isConnected) return;
-    el.querySelectorAll('[data-po],[data-wear]').forEach(function (b) { var c = b.dataset.po || b.dataset.wear, p = x.by[c], g = !p || x.sold[c], t = b.querySelector('[data-pr],[data-n]'); b.classList.toggle('gone', !!g); b.disabled = !!g; if (t && p) { var w = g ? '판매완료' : t.hasAttribute('data-n') ? won(p.price) : price(p); if (t.innerHTML !== w) t.innerHTML = w; } });
+    el.querySelectorAll('[data-po],[data-wear]').forEach(function (b) { var c = b.dataset.po || b.dataset.wear, p = x.by[c], g = !p || x.sold[c], t = b.querySelector('[data-pr],[data-n]'); b.classList.toggle('gone', !!g); b.disabled = !!g; if (t && p && !b.classList.contains('hg')) { var w = g ? '판매완료' : t.hasAttribute('data-n') ? won(p.price) : price(p); if (t.innerHTML !== w) t.innerHTML = w; } });
     var c = el.querySelector('#cartwrap'); if (c && c.innerHTML !== x.cart) { c.innerHTML = x.cart; } keep();
   }
   /* 아직 아무것도 안 눌렀으면 품절이 도착했을 때 통째로 다시 그린다(팔린 옷이 처음부터 안 보이게) */
   function fresh() { if (used || window.scrollY > 200) return false; S.log = ''; return true; }
-  window.PopHome = { fresh: fresh, chatting: function () { return S.m === 1 && !!used; }, html: html, bind: bind, refresh: refresh, load: function (root) { return Promise.all([window.Doll ? Doll.load(root) : 0, fetch(root + 'pop/size.json?v=1').then(function (r) { return r.json(); }).then(function (z) { Z = z; }).catch(function () {})]); } };
+  window.PopHome = { fresh: fresh, chatting: function () { return S.m === 1 && !!used; }, html: html, bind: bind, refresh: refresh, load: function (root) { return Promise.all([window.Doll ? Doll.load(root) : 0, window.Rack ? Rack.load(root) : 0, fetch(root + 'pop/size.json?v=1').then(function (r) { return r.json(); }).then(function (z) { Z = z; }).catch(function () {})]); } };
 })();

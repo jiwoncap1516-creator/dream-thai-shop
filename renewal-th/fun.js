@@ -44,5 +44,5 @@
       (function go() { if (!room.isConnected) { busy = 0; return; } if (i < show.length) { im.src = src(show[i++]); setTimeout(go, 90 + i * 22); } else { wear(last); im.src = src(last); room.classList.add('flash'); setTimeout(function () { im.remove(); room.classList.remove('flash'); busy = 0; }, 420); } })();
     });
   }
-  window.ShopFun = { load: function (r) { root = r; return fetch(r + 'pop/size.json?v=1').then(function (x) { return x.json(); }).then(function (z) { Z = z; }).catch(function () {}); }, daily: daily, html: html, bind: bind, refresh: refresh, randHtml: randHtml, spin: spin, busy: function () { return !!busy; } };
+  window.ShopFun = { load: function (r) { root = r; return Promise.all([fetch(r + 'pop/size.json?v=1').then(function (x) { return x.json(); }).then(function (z) { Z = z; }).catch(function () {}), window.Rack ? Rack.load(r) : 0, window.Doll ? Doll.load(r) : 0]); }, setBusy: function (b) { busy = b; }, daily: daily, html: html, bind: bind, refresh: refresh, randHtml: randHtml, spin: spin, busy: function () { return !!busy; } };
 })();

@@ -363,15 +363,29 @@
   /* 모델 사진 줄에는 여자 모델 착용 사진만 쓴다 */
   function womenFits(p) { return p.gallery.filter(function (g) { return g.kind === 'fit' && !/fit_m\//.test(g.src); }); }
   /* ── 입어보기: 채널 주인 사진은 모두 같은 자리에서 찍혀, 사진만 바꾸면 옷이 갈아입혀진다 ── */
+  var kind = 'all', KINDS = [['all', 'ทั้งหมด', '전체', 'All'], ['down', 'เสื้อขนเป็ด', '패딩', 'Puffers'], ['fleece', 'เสื้อขนฟู', '뽀글이', 'Fleece'], ['jacket', 'แจ็กเก็ต', '자켓', 'Jackets'], ['coat', 'โค้ท·หนัง', '코트·가죽', 'Coats'], ['vest', 'เสื้อกั๊ก', '조끼', 'Vests'], ['kid', 'เด็ก', '아이 옷', 'Kids']];
+  function dollOn() { return !!(window.Doll && window.Rack); }
+  /* 한국 카톡샵과 같은 갈래 */
+  function kindOf(p) { var n = p.nameKo; return /키즈|아동/.test(n) ? 'kid' : /조끼|베스트/.test(n) ? 'vest' : /코트|무스탕|가죽|스웨이드/.test(n) ? 'coat' : /플리스|후리스|보아|뽀글|양털|퍼 |밍크|셰르파/.test(n) ? 'fleece' : /패딩|다운|구스|퀼팅|누빔/.test(n) ? 'down' : 'jacket'; }
+  function kindsHtml() {
+    if (!window.ShopFun || !dollOn()) return ''; var k = kind, l = lang === 'ko' ? 2 : lang === 'en' ? 3 : 1, all; kind = 'all'; all = tryItems(); kind = k; if (all.length < 12) return '';
+    return '<div class="kinds" role="group">' + KINDS.filter(function (x) { return x[0] === 'all' || all.some(function (p) { return kindOf(p) === x[0]; }); }).map(function (x) { return '<button type="button" data-kind="' + x[0] + '" aria-pressed="' + (kind === x[0]) + '">' + esc(x[l]) + '</button>'; }).join('') + '</div>';
+  }
+  function dollHtml(p) { return Doll.svg(p, Doll.kid(p) ? 'k' : 'w', p.brand + ' ' + pname(p)); }
   var tryCode = '', sex = 'w';   /* w 채널 주인 · m 남자 모델 */
   function tryItems() {
     var first = PICK_CODES.map(function (c) { return BY_CODE[c]; });
     var a = first.concat(PRODUCTS).filter(function (p, i, a) { return p && a.indexOf(p) === i && !sold[p.code] && ownerFit(p); });
-    return window.ShopFun ? ShopFun.daily(a, PRODUCTS) : a;
+    if (!window.ShopFun) return a;
+    a = ShopFun.daily(a, PRODUCTS);
+    /* 여자 : 입은 사진이 있는 옷이 먼저, 사진이 없는 옷은 종이인형이 입는다 → 모든 옷을 입어 볼 수 있다 */
+    if (sex === 'w' && dollOn()) a = a.concat(ShopFun.daily(PRODUCTS.filter(function (p) { return !sold[p.code] && a.indexOf(p) < 0 && Doll.has(p) && Rack.has(p); }), PRODUCTS));
+    if (kind !== 'all' && a.some(function (p) { return kindOf(p) === kind; })) a = a.filter(function (p) { return kindOf(p) === kind; }); else kind = 'all';
+    return a;
   }
-  /* C069 는 다른 모델 사진이라 뺀다 */
+  /* 다른 데서 찍은 사진(C069 · C025 · B015)은 자리가 안 맞아 여기서만 뺀다. 상세에는 그대로 나온다 */
   function fitOf(p, x) {
-    var f = p.code === 'C069' ? null : p.gallery.filter(function (g) { return g.kind === 'fit' && /fit_m\//.test(g.src) === (x === 'm'); })[0];
+    var f = /^(C069|C025|B015)$/.test(p.code) ? null : p.gallery.filter(function (g) { return g.kind === 'fit' && /fit_m\//.test(g.src) === (x === 'm'); })[0];
     return f ? f.src : '';
   }
   function ownerFit(p) { return fitOf(p, sex); }
@@ -403,12 +417,12 @@
     var cur = items.filter(function (p) { return p.code === tryCode; })[0] || items[0];
     tryCode = cur.code;
     return '<section class="picks" aria-label="' + esc(L().tryHead) + '">' +
-      '<div class="room' + (sex === 'm' ? ' man' : '') + '" id="room"><img class="room-i on" src="' + ownerFit(cur) + '" alt="' + esc(cur.code + ' ' + cur.brand + ' ' + pname(cur)) + '" width="823" height="1000"></div>' + sexHtml() + (window.ShopFun && items.length > 3 ? ShopFun.randHtml(lang) : '') +
+      '<div class="room' + (sex === 'm' ? ' man' : '') + '" id="room">' + (ownerFit(cur) ? '<img class="room-i on" src="' + ownerFit(cur) + '" alt="' + esc(cur.code + ' ' + cur.brand + ' ' + pname(cur)) + '" width="823" height="1000">' : '<div class="room-i dl on">' + dollHtml(cur) + '</div>') + '</div>' + sexHtml() + (window.ShopFun && items.length > 3 ? ShopFun.randHtml(lang) : '') +
       '<div class="tag" id="tag" aria-live="polite">' + tagHtml(cur) + '</div>' +
       '<h1>' + esc(L().tryHead) + '</h1>' +
-      '<div class="picks-scroll"><div class="rail">' + items.map(function (p) {
+      kindsHtml() + (window.Rack && Rack.html(items, cur, { data: 'data-try', cls: 'picks-scroll', name: pname, price: function (p) { return '฿' + fmt(p.thb); } }) || '<div class="picks-scroll"><div class="rail">' + items.map(function (p) {
         return '<button type="button" class="hang' + (p === cur ? ' on' : '') + '" data-try="' + p.code + '" aria-pressed="' + (p === cur) + '" aria-label="' + esc(p.code + ' ' + p.brand + ' ' + pname(p)) + '"><img src="' + p.img + '" alt="" loading="lazy" width="825" height="1100"></button>';
-      }).join('') + '</div></div></section>';
+      }).join('') + '</div></div>') + '</section>';
   }
   function wear(code) {
     var p = BY_CODE[code], room = $('room'), tag = $('tag');
@@ -424,14 +438,14 @@
     });
     tag.innerHTML = tagHtml(p);
     tag.querySelector('[data-open]').addEventListener('click', onOpenClick);
-    var im = new Image();
-    im.className = 'room-i'; im.alt = p.code + ' ' + p.brand + ' ' + pname(p);
+    var fs = ownerFit(p), im = fs ? new Image() : document.createElement('div');
+    im.className = fs ? 'room-i' : 'room-i dl'; if (fs) im.alt = p.code + ' ' + p.brand + ' ' + pname(p); else im.innerHTML = dollHtml(p);
     im.onload = function () {
       if (tryCode !== code) return;
       room.appendChild(im); void im.offsetWidth; im.classList.add('on');
       setTimeout(function () { while (room.children.length > 1 && room.lastChild === im) room.removeChild(room.firstChild); }, 320);
     };
-    im.src = ownerFit(p);
+    if (fs) im.src = fs; else im.onload();
   }
   /* 재미 기능(fun.js)에 넘겨 주는 것 */
   function funCtx() { return { lang: lang, list: PRODUCTS, by: BY_CODE, sold: sold, esc: esc, name: pname, price: priceHtml, open: openDetail }; }
@@ -550,12 +564,14 @@
     paintNotice();
   }
   function bindHomePicks() {
-    viewEl.querySelectorAll('[data-try]').forEach(function (b) { b.addEventListener('click', function () { wear(b.dataset.try); }); });
+    viewEl.querySelectorAll('[data-try]').forEach(function (b) { b.addEventListener('click', function () { if (window.Rack) Rack.fly(b, $('room'), function () { wear(b.dataset.try); }); else wear(b.dataset.try); }); });
     viewEl.querySelectorAll('[data-sex]').forEach(function (b) { b.addEventListener('click', function () { setSex(b.dataset.sex); }); });
     var go = viewEl.querySelector('#tag [data-open]');
     if (go) go.addEventListener('click', onOpenClick);
+    if (window.Rack) Rack.sway(viewEl.querySelector('.picks-scroll'));
+    viewEl.querySelectorAll('[data-kind]').forEach(function (b) { b.addEventListener('click', function () { var ks = viewEl.querySelector('.kinds'), x = ks ? ks.scrollLeft : 0; kind = b.dataset.kind; viewEl.querySelector('.picks').outerHTML = pickHtml(); bindHomePicks(); ks = viewEl.querySelector('.kinds'); if (ks) ks.scrollLeft = x; }); });
     var rd = $('rand');
-    if (rd) rd.addEventListener('click', function () { ShopFun.spin(tryItems().map(function (p) { return p.code; }), tryCode, function (c) { return ownerFit(BY_CODE[c]); }, wear); });
+    if (rd) rd.addEventListener('click', function () { ShopFun.spin(tryItems().filter(ownerFit).map(function (p) { return p.code; }), tryCode, function (c) { return ownerFit(BY_CODE[c]); }, wear); });
     var room = $('room'), x0 = null, y0 = 0;
     if (room) {
       room.addEventListener('pointerdown', function (e) { x0 = e.clientX; y0 = e.clientY; });

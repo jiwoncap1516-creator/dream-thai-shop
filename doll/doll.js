@@ -1,5 +1,5 @@
-/* 종이인형 : 여자(C069 모델) · 남자(B041 거울 사진) 는 머리와 다리만 사진에서 따고, 아이는 그림이다.
-   옷은 오려 둔 사진(pop/stk)을 실제 cm 비율로 입힌다. 옷마다 잰 값은 fit.json (work/pop/measure.py 로 만든다) */
+/* 종이인형 : 여자는 C069 모델 사진에서 머리와 다리만 따고, 아이는 그림이다.
+   옷은 펼쳐 찍은 사진을 입은 폭으로 모은 것(doll/wear)을 실제 cm 비율로 입힌다. work/pop/wear.py 로 만든다 */
 (function () {
   var F = {}, R = '', who = 'w';
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
@@ -21,32 +21,32 @@
     m: '<path d="M-14.2 -26 Q-17 -47 -3 -49 Q16 -51 14.2 -26 Q13 -33 11 -36 Q3 -34 -4 -38 Q-9 -34 -11.5 -34 Q-13 -31 -14.2 -26Z" fill="' + HR + '"/>',
     k: '<path d="M-14 -24 Q-16 -47 0 -47.5 Q16 -47 14 -24 Q13.5 -30 12.5 -31.5 L-12.5 -31.5 Q-13.5 -30 -14 -24Z" fill="' + HR + '"/><path d="M7 -41 l5 -3 v6z M7 -41 l-5 -3 v6z" fill="#C0105A"/>'
   };
-  function cloth(p, top) {
-    var f = F[p.code], cm = f[6], k = cm / (f[5] - f[4]), w = f[0] * k, h = f[1] * k, x = -f[2] * k, y = (top == null ? -7 : top) - f[4] * k, hw = f[7] * .36, ty = y + f[3] * k;
-    function tab(d) { return '<g transform="translate(' + d * hw + ' ' + (ty + 2) + ') rotate(' + d * 38 + ')"><rect x="-4" y="-9" width="8" height="12" fill="#fff"/><path d="M-4 -2.4H4" stroke="#2B1020" stroke-width=".5" stroke-dasharray="1.4 1.1"/></g>'; }
-    return '<g class="cloth">' + tab(-1) + tab(1) + '<image href="' + R + 'pop/stk/' + encodeURIComponent(p.code) + '.webp' + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '"/></g>';
-  }
+  /* 옷 자리. 값 = [너비, 높이, 가운데, 옷깃, 밑단, 길이cm, 조끼, 아이, 1cm 칸 수]. g 는 입었을 때 부피 */
+  function at(p, top, g, e) { var f = F[p.code], s = g / f[8]; return ' x="' + (-f[2] - e) * s + '" y="' + (top - (f[3] + e) * s) + '" width="' + (f[0] + 2 * e) * s + '" height="' + (f[1] + 2 * e) * s + '"/>'; }
+  function edge(p, top, g) { return '<image href="' + R + 'doll/wear/' + encodeURIComponent(p.code) + '-o.webp"' + at(p, top, g, 11); }
+  function cloth(p, top, g) { return '<g class="cloth"><image href="' + R + 'doll/wear/' + encodeURIComponent(p.code) + '.webp"' + at(p, top, g, 0) + '</g>'; }
   /* 사진 모델 : 머리 · 다리만 사진에서 따고 옷은 실제 cm 로 입힌다.
      k 사진 1cm 칸 수 · o 어깨 가운데 · c 목(머리를 키우는 중심) · z 머리 크기 · y 옷깃 높이 · h 머리 자리 · l 다리 자리 */
   var M = {
-    w: { f: 'main', k: 5.7, o: [404, 262], c: [410, 232], z: 1.16, y: -12, h: HB, l: [LB[0], LB[1] - 14, LB[2], LB[3]], t: -45 },
-    m: { f: 'man', k: 6.86, o: [218, 292], c: [212, 250], z: 1.2, y: -11, h: MH, l: ML, t: -49 }
+    w: { f: 'main', k: 5.7, o: [400, 262], h: HB, l: [LB[0], LB[1] - 16, LB[2], LB[3]] }
+    /* 남자 : 얼굴이 나온 정면 사진이 오면 여기에 한 줄 더한다 (work/pop/model.py 로 머리 · 다리를 딴다) */
   };
   function photo(p, m, lb) {
-    function im(n, b, e, z) { z = z || 1; var c = m.c, x = b[0] - e, y = b[1] - e; return '<image href="' + R + 'doll/' + n + '.webp" x="' + (c[0] + (x - c[0]) * z - m.o[0]) / m.k + '" y="' + (c[1] + (y - c[1]) * z - m.o[1]) / m.k + '" width="' + (b[2] + 2 * e) * z / m.k + '" height="' + (b[3] + 2 * e) * z / m.k + '"/>'; }
-    return '<svg class="doll" viewBox="-64 ' + m.t + ' 128 158" preserveAspectRatio="xMidYMin slice" role="img" aria-label="' + esc(lb) + '">' + im(m.f + '-legs-o', m.l, 11) + im(m.f + '-head-o', m.h, 11, m.z)
-      /* 속에 입은 검은 옷 : 짧은 옷 아래 · 조끼 팔 */
-      + (F[p.code][8] ? '<path d="M-7 -7 Q-19 -3 -20 10 L-22 48 Q-19 52 -16 48 L-14 18 L14 18 L16 48 Q19 52 22 48 L20 10 Q19 -3 7 -7Z" fill="#23202A" stroke="#fff" stroke-width="1.6"/>' : '')
-      + '<path d="M-7 -7 Q-15 -3 -16 6 L-14 34 L-16 62 L17 62 L15 34 L16 6 Q15 -3 7 -7Z" fill="#23202A"/>' + im(m.f + '-legs', m.l, 0) + cloth(p, m.y) + im(m.f + '-head', m.h, 0, m.z) + '</svg>';
+    function im(n, b, e) { return '<image href="' + R + 'doll/' + n + '.webp" x="' + (b[0] - e - m.o[0]) / m.k + '" y="' + (b[1] - e - m.o[1]) / m.k + '" width="' + (b[2] + 2 * e) / m.k + '" height="' + (b[3] + 2 * e) / m.k + '"/>'; }
+    var T = -9.5, G = 1.09;
+    /* 흰 테두리를 모두 먼저 깔고 사람 · 옷을 올린다 → 조각이 아니라 한 사람으로 보인다 */
+    return '<svg class="doll" viewBox="-56 -41 112 138" preserveAspectRatio="xMidYMin slice" role="img" aria-label="' + esc(lb) + '">' + im(m.f + '-legs-o', m.l, 11) + im(m.f + '-head-o', m.h, 11) + edge(p, T, G)
+      + (F[p.code][6] ? '<path d="M-6 -6 Q-17 -3 -18 9 L-20 48 Q-18 51 -15 48 L-13 18 L13 18 L15 48 Q18 51 20 48 L18 9 Q17 -3 6 -6Z" fill="#23202A" stroke="#fff" stroke-width="3" paint-order="stroke"/>' : '')
+      + '<path d="M-6 -7 Q-13 -3 -14 6 L-13 34 L-14 56 L15 56 L13 34 L14 6 Q13 -3 6 -7Z" fill="#23202A"/>' + im(m.f + '-legs', m.l, 0) + cloth(p, T, G) + im(m.f + '-head', m.h, 0) + '</svg>';
   }
   function doll(p, w, lb) {
     who = w; if (M[w]) return photo(p, M[w], lb);
     var q = Q[who], L = q.leg;
     return '<svg class="doll" viewBox="-72 -56 144 ' + (L + 68) + '" role="img" aria-label="' + esc(lb) + '"><path d="M-46 ' + (L + 9) + ' Q0 ' + (L - 9) + ' 46 ' + (L + 9) + 'Z" fill="#fff"/>'
-      + '<g stroke="#fff" stroke-width="5" stroke-linejoin="round"><path d="' + BACK[who] + '" fill="#fff"/><path d="' + pathBody(q) + '" fill="#fff"/></g><path d="' + BACK[who] + '" fill="' + HR + '"/><path d="' + pathBody(q) + '" fill="' + SK + '"/>' + base(q) + cloth(p) + '<g>' + face(who) + FRONT[who] + '</g></svg>';
+      + '<g stroke="#fff" stroke-width="5" stroke-linejoin="round"><path transform="translate(0 -5) scale(.8) translate(0 5)" d="' + BACK[who] + '" fill="#fff"/><path d="' + pathBody(q) + '" fill="#fff"/></g><path transform="translate(0 -5) scale(.8) translate(0 5)" d="' + BACK[who] + '" fill="' + HR + '"/><path d="' + pathBody(q) + '" fill="' + SK + '"/>' + base(q) + edge(p, -5, 1) + cloth(p, -5, 1) + '<g transform="translate(0 -5) scale(.8) translate(0 5)">' + face(who) + FRONT[who] + '</g></svg>';
   }
   window.Doll = {
-    load: function (root) { R = root; return fetch(root + 'doll/fit.json?v=2').then(function (r) { return r.json(); }).then(function (f) { F = f; }).catch(function () {}); },
-    has: function (p) { return !!F[p.code]; }, kid: function (p) { return !!(F[p.code] || [])[9]; }, cm: function (p) { return (F[p.code] || [])[6]; }, svg: doll
+    load: function (root) { R = root; return fetch(root + 'doll/fit.json?v=3').then(function (r) { return r.json(); }).then(function (f) { F = f; }).catch(function () {}); },
+    has: function (p) { return !!F[p.code]; }, kid: function (p) { return !!(F[p.code] || [])[7]; }, cm: function (p) { return (F[p.code] || [])[5]; }, man: function () { return !!M.m; }, svg: doll
   };
 })();

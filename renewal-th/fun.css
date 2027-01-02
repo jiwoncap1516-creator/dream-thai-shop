@@ -14,3 +14,9 @@
 @media(min-width:760px){.vs-c img{height:300px}}
 @media(prefers-reduced-motion:reduce){.vs-win img,.room.flash:after{animation:none}.room.flash:after{opacity:0}}
 @media(min-width:760px){.rand{position:relative;right:auto;top:44px;margin-right:12px;grid-row:1;grid-column:1;justify-self:end;align-self:start}}
+.picks-scroll.rack{margin-top:0}
+.kinds{display:flex;gap:7px;overflow-x:auto;padding:4px var(--g) 12px;scrollbar-width:none}.kinds::-webkit-scrollbar{display:none}
+.kinds button{flex:none;min-height:44px;padding:0 15px;border-radius:22px;background:var(--mist);font-weight:700;font-size:15px}.kinds button[aria-pressed=true]{background:var(--pink);color:#fff}
+/* 입은 사진이 없는 옷은 종이인형이 입는다 */
+.room-i.dl{width:100%;height:100%;margin:0;background:#F78FB3}.room.man .room-i.dl{width:100%;margin:0}.room-i.dl .doll{position:absolute;left:0;top:5%;width:100%;height:95%;display:block}
+@media(min-width:760px){.picks{grid-template-rows:auto auto 1fr auto auto}.kinds{grid-column:2;order:3;flex-wrap:wrap;padding:18px 0 0;align-content:start}.picks-scroll.rack{grid-column:1/-1;order:4;margin:22px calc(var(--g)*-1) 0 0;overflow-x:auto}.rack .rail{flex-wrap:nowrap;width:max-content;padding:18px 26px 20px}}
