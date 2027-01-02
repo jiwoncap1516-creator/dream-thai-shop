@@ -4296,7 +4296,8 @@
     },
     {
      "src": "img/fit/B104.jpg",
-     "kind": "fit"
+     "kind": "fit",
+     "who": "m"
     },
     {
      "src": "img/fit_m/B104.jpg",
@@ -4536,7 +4537,8 @@
     },
     {
      "src": "img/fit/C062.jpg",
-     "kind": "fit"
+     "kind": "fit",
+     "who": "m"
     },
     {
      "src": "img/fit_m/C062.jpg",
@@ -5004,7 +5006,8 @@
     },
     {
      "src": "img/fit/B084.jpg",
-     "kind": "fit"
+     "kind": "fit",
+     "who": "m"
     },
     {
      "src": "img/fit_m/B084.jpg",
@@ -5232,7 +5235,8 @@
     },
     {
      "src": "img/fit/B103.jpg",
-     "kind": "fit"
+     "kind": "fit",
+     "who": "m"
     },
     {
      "src": "img/fit_m/B103.jpg",
@@ -5840,7 +5844,8 @@
     },
     {
      "src": "img/fit/B046.jpg",
-     "kind": "fit"
+     "kind": "fit",
+     "who": "m"
     },
     {
      "src": "img/fit_m/B046.jpg",
@@ -6544,7 +6549,8 @@
     },
     {
      "src": "img/fit/B087.jpg",
-     "kind": "fit"
+     "kind": "fit",
+     "who": "m"
     },
     {
      "src": "img/d/626/02.jpg",
@@ -6700,7 +6706,8 @@
     },
     {
      "src": "img/fit/C054.jpg",
-     "kind": "fit"
+     "kind": "fit",
+     "who": "m"
     },
     {
      "src": "img/fit_m/C054.jpg",
@@ -6860,7 +6867,8 @@
     },
     {
      "src": "img/fit/B033.jpg",
-     "kind": "fit"
+     "kind": "fit",
+     "who": "m"
     },
     {
      "src": "img/fit_m/B033.jpg",
@@ -7020,7 +7028,8 @@
     },
     {
      "src": "img/fit/B080.jpg",
-     "kind": "fit"
+     "kind": "fit",
+     "who": "m"
     },
     {
      "src": "img/fit_m/B080.jpg",
@@ -7404,7 +7413,8 @@
     },
     {
      "src": "img/fit/B063.jpg",
-     "kind": "fit"
+     "kind": "fit",
+     "who": "k"
     },
     {
      "src": "img/d/600/02.jpg",
@@ -8208,7 +8218,8 @@
     },
     {
      "src": "img/fit/C090.jpg",
-     "kind": "fit"
+     "kind": "fit",
+     "who": "m"
     },
     {
      "src": "img/d/662/02.jpg",
@@ -8496,7 +8507,8 @@
     },
     {
      "src": "img/fit/C077.jpg",
-     "kind": "fit"
+     "kind": "fit",
+     "who": "m"
     },
     {
      "src": "img/d/649/02.jpg",
@@ -8568,7 +8580,8 @@
     },
     {
      "src": "img/fit/B086.jpg",
-     "kind": "fit"
+     "kind": "fit",
+     "who": "m"
     },
     {
      "src": "img/d/625/02.jpg",
@@ -8640,7 +8653,8 @@
     },
     {
      "src": "img/fit/B078.jpg",
-     "kind": "fit"
+     "kind": "fit",
+     "who": "m"
     },
     {
      "src": "img/d/617/02.jpg",
@@ -8864,7 +8878,8 @@
     },
     {
      "src": "img/fit/B067.jpg",
-     "kind": "fit"
+     "kind": "fit",
+     "who": "m"
     },
     {
      "src": "img/d/604/02.jpg",
@@ -9020,7 +9035,8 @@
     },
     {
      "src": "img/fit/C063.jpg",
-     "kind": "fit"
+     "kind": "fit",
+     "who": "m"
     },
     {
      "src": "img/d/591/02.jpg",
@@ -9556,7 +9572,8 @@
     },
     {
      "src": "img/fit/C006.jpg",
-     "kind": "fit"
+     "kind": "fit",
+     "who": "m"
     },
     {
      "src": "img/d/536/02.jpg",
@@ -9772,7 +9789,8 @@
     },
     {
      "src": "img/fit/C09.jpg",
-     "kind": "fit"
+     "kind": "fit",
+     "who": "k"
     },
     {
      "src": "img/d/530/02.jpg",
@@ -9844,7 +9862,8 @@
     },
     {
      "src": "img/fit/C003.jpg",
-     "kind": "fit"
+     "kind": "fit",
+     "who": "m"
     },
     {
      "src": "img/d/524/02.jpg",

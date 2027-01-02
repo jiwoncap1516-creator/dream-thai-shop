@@ -354,13 +354,14 @@
     return true;
   }
   /* 착용 사진은 거울 테두리가 안 보이게 사람 쪽으로 당겨 보여 준다 */
-  function fitCls(src) { return /fit_m\//.test(src) ? ' class="cut m"' : /\/fit\/(?!C069)/.test(src) ? ' class="cut"' : ''; }
+  /* gallery 의 who(m 남 · k 아이 · w 여) = 피클이 만든 흰 배경 전신 사진. 거울 사진처럼 확대하지 않는다 */
+  function fitCls(g) { var src = g.src; return g.who ? '' : /fit_m\//.test(src) ? ' class="cut m"' : /\/fit\/(?!C069)/.test(src) ? ' class="cut"' : ''; }
   function pickFitSrc(p) {
     for (var i = 0; i < p.gallery.length; i++) if (p.gallery[i].kind === 'fit') return p.gallery[i].src;
     return '';
   }
   /* 모델 사진 줄에는 여자 모델 착용 사진만 쓴다 */
-  function womenFits(p) { return p.gallery.filter(function (g) { return g.kind === 'fit' && !/fit_m\//.test(g.src); }); }
+  function womenFits(p) { return p.gallery.filter(function (g) { return g.kind === 'fit' && !/^[mk]$/.test(g.who) && !/fit_m\//.test(g.src); }); }
   /* ── 입어보기: 채널 주인 사진은 모두 같은 자리에서 찍혀, 사진만 바꾸면 옷이 갈아입혀진다 ── */
   var kind = 'all', KINDS = [['all', 'ทั้งหมด', '전체', 'All'], ['down', 'เสื้อขนเป็ด', '패딩', 'Puffers'], ['fleece', 'เสื้อขนฟู', '뽀글이', 'Fleece'], ['jacket', 'แจ็กเก็ต', '자켓', 'Jackets'], ['coat', 'โค้ท·หนัง', '코트·가죽', 'Coats'], ['vest', 'เสื้อกั๊ก', '조끼', 'Vests'], ['kid', 'เด็ก', '아이 옷', 'Kids']];
   function dollOn() { return !!(window.Doll && window.Rack); }
@@ -373,7 +374,7 @@
   /* 태국샵 여자는 채널 주인이다. 사진을 그대로 쓰고 손대지 않으며, 다른 여자 모델도 섞지 않는다.
      입은 사진이 없는 옷은 사람 없이 매장에 크게 걸어 보여 준다 */
   function hungHtml(p) { return Rack.big(p, p.brand + ' ' + pname(p)); }
-  function dollHtml(p) { if ((KR || sex === 'w') && !Doll.kid(p)) return hungHtml(p); return Doll.svg(p, Doll.kid(p) ? 'k' : sex, p.brand + ' ' + pname(p), 1); }
+  function dollHtml(p) { if (!Doll.kid(p)) return hungHtml(p);   /* 오려 붙인 모델은 어느 샵에서도 안 쓴다 */ return Doll.svg(p, Doll.kid(p) ? 'k' : sex, p.brand + ' ' + pname(p), 1); }
   function cash(p) { return '₩' + fmt(p.price); }
   /* 입은 모습 한 겹 : 사진이 있으면 사진, 없으면 매장에 선 종이인형 */
   function layerHtml(p) { var f = ownerFit(p); return f ? '<img class="room-i on" src="' + f + '" alt="' + esc(p.code + ' ' + p.brand + ' ' + pname(p)) + '" width="823" height="1000">' : '<div class="room-i dl on">' + dollHtml(p) + '</div>'; }
@@ -384,6 +385,8 @@
     var a = first.concat(PRODUCTS).filter(function (p, i, a) { return p && a.indexOf(p) === i && !sold[p.code] && ownerFit(p); });
     if (!window.ShopFun) return a;
     a = ShopFun.daily(a, PRODUCTS);
+    /* 한국샵 남자 : 같은 모델의 흰 배경 사진을 모아 앞에 둔다 */
+    if (KR && sex === 'm') { var wh = function (p) { return /\/fit\//.test(ownerFit(p)); }; a = a.filter(wh).concat(a.filter(function (p) { return !wh(p); })); }
     /* 한국샵 첫 화면은 늘 메인 모델(C069 · C025 · B015)부터. 목록(list.json) 앞쪽 세 벌 */
     if (KR && krFit[sex]) { var top = krFit[sex].slice(0, 3).map(function (c) { return BY_CODE[c]; }).filter(function (p) { return p && a.indexOf(p) >= 0; }); a = top.concat(a.filter(function (p) { return top.indexOf(p) < 0; })); }
     /* 입은 사진이 있는 옷이 먼저, 사진이 없는 옷은 종이인형이 입는다 → 모든 옷을 입어 볼 수 있다 */
@@ -398,7 +401,7 @@
   function fitOf(p, x) {
     /* 한국샵 : 한국 모델이 입은 사진(img/fit_kr)만 쓴다. 목록은 img/fit_kr/list.json = {"w":[품번],"m":[품번]}. 오려 붙인 모델은 쓰지 않는다 */
     if (KR) return (krFit[x] || []).indexOf(p.code) < 0 ? (x === 'm' && p.fitM || '') : ROOT + 'img/fit_kr/' + x + '/' + encodeURIComponent(p.code) + '.jpg';
-    var f = /^(C069|C025|B015)$/.test(p.code) ? null : p.gallery.filter(function (g) { return g.kind === 'fit' && /fit_m\//.test(g.src) === (x === 'm'); })[0];
+    var f = /^(C069|C025|B015)$/.test(p.code) ? null : p.gallery.filter(function (g) { return g.kind === 'fit' && !g.who && /fit_m\//.test(g.src) === (x === 'm'); })[0] || (x === 'm' ? p.gallery.filter(function (g) { return g.who === 'm'; })[0] : null);
     return f ? f.src : '';
   }
   function ownerFit(p) { return fitOf(p, sex); }
@@ -774,14 +777,14 @@
           '<button type="button" class="mini-cart" data-go="cart" aria-label="' + esc(L().cart) + '">' + esc(L().cart) + ' <b>' + cart.length + '</b></button>' +
         '</div>' +
         '<div class="photo' + (isSold ? ' sold' : '') + '" id="photo" role="button" tabindex="0" aria-label="' + esc(p.code) + '">' +
-          '<img id="mainimg"' + fitCls(g.src) + ' src="' + g.src + '" data-fb="' + (gal.length === 1 ? esc(p.imageUrl) : '') + '" alt="' + esc(p.code + ' ' + p.brand + ' ' + pname(p)) + '">' +
+          '<img id="mainimg"' + fitCls(g) + ' src="' + g.src + '" data-fb="' + (gal.length === 1 ? esc(p.imageUrl) : '') + '" alt="' + esc(p.code + ' ' + p.brand + ' ' + pname(p)) + '">' +
           '<span class="ov code">' + esc(p.code) + '</span>' +
           (gal.length > 1 ? '<span class="ov slide">' + (galleryIdx + 1) + '<i>/</i>' + gal.length + '</span>' : '') +
           (isSold ? '<span class="ov sold">' + esc(L().sold) + '</span>' : '') +
-          (showLook ? '<div class="lookcard" data-idx="' + fitIdx + '" role="button" tabindex="0"><img' + fitCls(gal[fitIdx].src) + ' src="' + gal[fitIdx].src + '" alt="' + esc(L().tryOn) + '"><span class="lt">' + esc(L().tryOn) + '</span></div>' : '') +
+          (showLook ? '<div class="lookcard" data-idx="' + fitIdx + '" role="button" tabindex="0"><img' + fitCls(gal[fitIdx]) + ' src="' + gal[fitIdx].src + '" alt="' + esc(L().tryOn) + '"><span class="lt">' + esc(L().tryOn) + '</span></div>' : '') +
         '</div>' +
         (gal.length > 1 ? '<div class="thumbwrap"><div class="thumbs">' + gal.map(function (gg, i) {
-          return '<div class="th' + (i === galleryIdx ? ' on' : '') + (gg.kind === 'fit' ? ' fit' : '') + '" data-idx="' + i + '" role="button" tabindex="0" aria-label="' + (i + 1) + '"><img' + fitCls(gg.src) + ' src="' + gg.src + '" loading="lazy" alt=""></div>';
+          return '<div class="th' + (i === galleryIdx ? ' on' : '') + (gg.kind === 'fit' ? ' fit' : '') + '" data-idx="' + i + '" role="button" tabindex="0" aria-label="' + (i + 1) + '"><img' + fitCls(gg) + ' src="' + gg.src + '" loading="lazy" alt=""></div>';
         }).join('') + '</div></div>' : '') +
         '<div class="dinfo">' +
           '<div class="dbrand">' + esc(p.brand) + '</div>' +
@@ -1579,7 +1582,7 @@
     loadState();
     document.documentElement.lang = lang;
     Promise.all([
-      fetch(ROOT + 'data/products.json?v=8').then(function (r) { return r.json(); }),
+      fetch(ROOT + 'data/products.json?v=10').then(function (r) { return r.json(); }),
       fetch(ROOT + 'data/sold.json?t=' + Date.now(), { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : []; })
         .catch(function () { return []; }),
@@ -1597,7 +1600,7 @@
         BY_CODE[p.code] = p;
         p.img = ROOT + p.img;
         p.gallery.forEach(function (g) { g.src = ROOT + g.src; });
-        var fm = p.gallery.filter(function (g) { return g.kind === 'fit' && /fit_m\//.test(g.src); })[0]; p.fitM = fm ? fm.src : '';   /* 남자 착용컷은 두 샵이 같이 쓴다 */
+        var fm = p.gallery.filter(function (g) { return g.who === 'm'; })[0] || p.gallery.filter(function (g) { return g.kind === 'fit' && /fit_m\//.test(g.src); })[0]; p.fitM = fm ? fm.src : '';   /* 남자 : 흰 배경 전신 사진이 먼저, 없으면 거울 사진 */
         if (KR && Array.isArray(res[2]) && res[2].indexOf(p.code) >= 0) {
           /* 새 모델 사진이 있으면 기존 착용 사진(여·남) 대신 쓴다 */
           var at = 0;
@@ -1610,7 +1613,7 @@
           /* 한국샵 상세에는 메인 모델(C069)과 화보(shop-kr/img/model)만 남긴다. */
           p.gallery = p.gallery.filter(function (g) { return g.kind !== 'fit' || /\/model\/|fit\/C069/.test(g.src); });
           var ks = ['w', 'm'].map(function (x) { return fitOf(p, x); }).filter(Boolean);
-          if (ks.length) p.gallery = p.gallery.slice(0, 1).concat(ks.map(function (f) { return { src: f, kind: 'fit' }; }), p.gallery.slice(1).filter(function (g) { return g.kind !== 'fit'; }));
+          if (ks.length) p.gallery = p.gallery.slice(0, 1).concat(ks.map(function (f) { return { src: f, kind: 'fit', who: /\/fit\//.test(f) ? 'm' : '' }; }), p.gallery.slice(1).filter(function (g) { return g.kind !== 'fit'; }));
           p.hasFit = p.gallery.some(function (g) { return g.kind === 'fit'; });
         }
         p.descKo = p.descKo.replace(/거울솜털|거깃솜털/g, '거위솜털').replace(/거울깃털|거깃깃털/g, '거위깃털');   /* 표기 오류 바로잡기 */

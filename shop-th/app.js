@@ -352,13 +352,14 @@
     return true;
   }
   /* 착용 사진은 거울 테두리가 안 보이게 사람 쪽으로 당겨 보여 준다 */
-  function fitCls(src) { return /fit_m\//.test(src) ? ' class="cut m"' : /\/fit\/(?!C069)/.test(src) ? ' class="cut"' : ''; }
+  /* gallery 의 who(m 남 · k 아이 · w 여) = 피클이 만든 흰 배경 전신 사진. 거울 사진처럼 확대하지 않는다 */
+  function fitCls(g) { var src = g.src; return g.who ? '' : /fit_m\//.test(src) ? ' class="cut m"' : /\/fit\/(?!C069)/.test(src) ? ' class="cut"' : ''; }
   function pickFitSrc(p) {
     for (var i = 0; i < p.gallery.length; i++) if (p.gallery[i].kind === 'fit') return p.gallery[i].src;
     return '';
   }
   /* 모델 사진 줄에는 여자 모델 착용 사진만 쓴다 */
-  function womenFits(p) { return p.gallery.filter(function (g) { return g.kind === 'fit' && !/fit_m\//.test(g.src); }); }
+  function womenFits(p) { return p.gallery.filter(function (g) { return g.kind === 'fit' && !/^[mk]$/.test(g.who) && !/fit_m\//.test(g.src); }); }
   /* ── 입어보기: 채널 주인 사진은 모두 같은 자리에서 찍혀, 사진만 바꾸면 옷이 갈아입혀진다 ── */
   var tryCode = '', sex = 'w';   /* w 채널 주인 · m 남자 모델 */
   function tryItems() {
@@ -367,7 +368,7 @@
   }
   /* C069 는 다른 모델 사진이라 뺀다 */
   function fitOf(p, x) {
-    var f = p.code === 'C069' ? null : p.gallery.filter(function (g) { return g.kind === 'fit' && /fit_m\//.test(g.src) === (x === 'm'); })[0];
+    var f = p.code === 'C069' ? null : p.gallery.filter(function (g) { return g.kind === 'fit' && !g.who && /fit_m\//.test(g.src) === (x === 'm'); })[0];
     return f ? f.src : '';
   }
   function ownerFit(p) { return fitOf(p, sex); }
@@ -709,14 +710,14 @@
           '<button type="button" class="mini-cart" data-go="cart" aria-label="' + esc(L().cart) + '">' + esc(L().cart) + ' <b>' + cart.length + '</b></button>' +
         '</div>' +
         '<div class="photo' + (isSold ? ' sold' : '') + '" id="photo" role="button" tabindex="0" aria-label="' + esc(p.code) + '">' +
-          '<img id="mainimg"' + fitCls(g.src) + ' src="' + g.src + '" data-fb="' + (gal.length === 1 ? esc(p.imageUrl) : '') + '" alt="' + esc(p.code + ' ' + p.brand + ' ' + pname(p)) + '">' +
+          '<img id="mainimg"' + fitCls(g) + ' src="' + g.src + '" data-fb="' + (gal.length === 1 ? esc(p.imageUrl) : '') + '" alt="' + esc(p.code + ' ' + p.brand + ' ' + pname(p)) + '">' +
           '<span class="ov code">' + esc(p.code) + '</span>' +
           (gal.length > 1 ? '<span class="ov slide">' + (galleryIdx + 1) + '<i>/</i>' + gal.length + '</span>' : '') +
           (isSold ? '<span class="ov sold">' + esc(L().sold) + '</span>' : '') +
-          (showLook ? '<div class="lookcard" data-idx="' + fitIdx + '" role="button" tabindex="0"><img' + fitCls(gal[fitIdx].src) + ' src="' + gal[fitIdx].src + '" alt="' + esc(L().tryOn) + '"><span class="lt">' + esc(L().tryOn) + '</span></div>' : '') +
+          (showLook ? '<div class="lookcard" data-idx="' + fitIdx + '" role="button" tabindex="0"><img' + fitCls(gal[fitIdx]) + ' src="' + gal[fitIdx].src + '" alt="' + esc(L().tryOn) + '"><span class="lt">' + esc(L().tryOn) + '</span></div>' : '') +
         '</div>' +
         (gal.length > 1 ? '<div class="thumbwrap"><div class="thumbs">' + gal.map(function (gg, i) {
-          return '<div class="th' + (i === galleryIdx ? ' on' : '') + (gg.kind === 'fit' ? ' fit' : '') + '" data-idx="' + i + '" role="button" tabindex="0" aria-label="' + (i + 1) + '"><img' + fitCls(gg.src) + ' src="' + gg.src + '" loading="lazy" alt=""></div>';
+          return '<div class="th' + (i === galleryIdx ? ' on' : '') + (gg.kind === 'fit' ? ' fit' : '') + '" data-idx="' + i + '" role="button" tabindex="0" aria-label="' + (i + 1) + '"><img' + fitCls(gg) + ' src="' + gg.src + '" loading="lazy" alt=""></div>';
         }).join('') + '</div></div>' : '') +
         '<div class="dinfo">' +
           '<div class="dbrand">' + esc(p.brand) + '</div>' +
@@ -1514,7 +1515,7 @@
     loadState();
     document.documentElement.lang = lang;
     Promise.all([
-      fetch(ROOT + 'data/products.json?v=9').then(function (r) { return r.json(); }),
+      fetch(ROOT + 'data/products.json?v=10').then(function (r) { return r.json(); }),
       fetch(ROOT + 'data/sold.json?t=' + Date.now(), { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : []; })
         .catch(function () { return []; }),
