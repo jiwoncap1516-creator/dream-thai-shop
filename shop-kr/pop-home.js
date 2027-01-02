@@ -13,6 +13,14 @@
   function tag(p) { return ' data-po="' + esc(p.code) + '"'; }
   function pick(a) { var m = {}; X.list.forEach(function (p) { m[p.code] = p; }); return a.map(function (c) { return m[c]; }).filter(Boolean); }
   function vivid(a) { return a.slice().sort(function (x, y) { return ((Z[y.code] || [])[4] || 0) - ((Z[x.code] || [])[4] || 0); }); }
+  /* 오늘의 옷 : 날짜가 바뀌거나 새 상품이 올라오면 저절로 바뀐다. 가장 새로 올라온 옷 3벌이 먼저 */
+  function daily(salt) {
+    var a = Object.keys(X.by).map(function (c) { return X.by[c]; }).sort(function (x, y) { return (y.seq || 0) - (x.seq || 0); }), s = 7, d = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date());
+    (d + salt + a.length + '|' + ((a[0] || {}).seq || '')).split('').forEach(function (c) { s = (Math.imul(s, 31) + c.charCodeAt(0)) >>> 0; });
+    var sc = {}; a.forEach(function (p) { s = (Math.imul(s, 1103515245) + 12345) >>> 0; sc[p.code] = (s >>> 8) / 16777216 - ((Z[p.code] || [])[4] || 0) / 260; });
+    var on = a.filter(function (p) { return !x0(p); }), top = on.slice(0, 3); return top.concat(on.slice(3).sort(function (x, y) { return sc[x.code] - sc[y.code]; }));
+  }
+  function x0(p) { return X.sold[p.code]; }
   function fits() { return X.list.map(function (p) { var f = (p.gallery || []).filter(function (g) { return g.kind === 'fit'; })[0]; return f ? { p: p, s: f.src } : null; }).filter(Boolean); }
   function look() { return '<div class="p-look">' + fits().map(function (f) { return '<button type="button"' + tag(f.p) + '><img src="' + esc(f.s) + '" alt="' + esc(f.p.brandKo + ' 입은 사진') + '" loading="lazy"><b>' + esc(f.p.brandKo) + '</b><span data-pr>' + price(f.p) + '</span></button>'; }).join('') + '</div>'; }
 
@@ -36,7 +44,7 @@
   }
   var ASK = ['3만원 밑으로요', '롱패딩이요', '뽀글이요', '입은 사진이요'];
   function d1() {
-    var hot = pick(['C055', 'B119', 'C059', 'C063', 'C042', 'C066', 'C047', 'B128', 'C036', 'C078']);  if (hot.length < 5) hot = vivid(X.list).slice(0, 10);
+    var hot = daily('a').slice(0, 10);
     if (!S.log) S.log = '<p class="p-you">어서 오세요. 지금 ' + X.list.length + '벌 걸려 있어요.</p>' + row1(hot, 10);
     return '<h1>뭐 찾아요?</h1><div class="p-log" id="pLog" aria-live="polite">' + S.log + '</div><div class="p-ask"><div class="p-chips">' + ASK.map(function (x) { return '<button type="button" data-ask="' + x + '">' + x + '</button>'; }).join('') + '</div><form id="pF"><input id="pQ" autocomplete="off" enterkeyhint="send" placeholder="검정 롱패딩 4만원 이하" aria-label="찾는 옷"><button>묻기</button></form></div>';
   }
@@ -57,9 +65,9 @@
   }
 
   /* ── 3 골라 떼기 ── */
-  var ROT = [-5, 3, 6, -3, 4, -6, 2, -2], POS = [[86, 22, 30, 9], [14, 24, 31, -9], [50, 17, 35, 3], [18, 53, 39, -7], [83, 52, 38, 8], [50, 47, 42, -2], [17, 83, 36, 7], [84, 82, 38, -8], [51, 80, 36, 4]], FIRST = ['C033', 'B032', 'C036', 'B119', 'C059', 'C055', 'C066', 'C063', 'C042'];
+  var ROT = [-5, 3, 6, -3, 4, -6, 2, -2], POS = [[86, 22, 30, 9], [14, 24, 31, -9], [50, 17, 35, 3], [18, 53, 39, -7], [83, 52, 38, 8], [50, 47, 42, -2], [17, 83, 36, 7], [84, 82, 38, -8], [51, 80, 36, 4]];
   function d3() {
-    var v = vivid(X.list).filter(function (p) { return Z[p.code] && FIRST.indexOf(p.code) < 0; }), pile = FIRST.map(function (c) { return pick([c])[0] || v.shift(); }).filter(Boolean);
+    var pile = daily('b').filter(function (p) { return Z[p.code]; }).slice(0, 9);
     var T = [['패딩', '#ff6a13', '#1a0b00'], ['뽀글이', '#ff82c8', '#3a0020'], ['자켓', '#ffd400', '#1c1700'], ['코트', '#00a862', '#fff'], ['조끼', '#8d5bff', '#fff']];
     return '<section style="--g:#2f45ff;--i:#fff"><h1>골라<br>떼기</h1><p class="p-sub">' + X.list.length + '벌, 똑같은 건 하나도 없어요.</p><div class="p-pile">' + pile.map(function (p, i) { var x = POS[i]; return '<button type="button"' + tag(p) + ' style="--x:' + x[0] + '%;--t:' + x[1] + '%;--w:' + x[2] + '%;--r:' + x[3] + 'deg">' + pic('stk', p) + '</button>'; }).join('') + '</div></section>'
       + T.map(function (s) { var a = vivid(X.list.filter(function (p) { return cat(p) === s[0]; })); if (!a.length) return ''; var n = S.open[s[0]] ? a.length : 8; return '<section style="--g:' + s[1] + ';--i:' + s[2] + '"><h2>' + s[0] + '</h2><div class="p-stk">' + a.slice(0, n).map(function (p, i) { return '<button type="button" class="p-it"' + tag(p) + ' style="--r:' + ROT[i % 8] + 'deg">' + pic('stk', p, 1) + '<strong data-n>' + won(p.price) + '</strong><b>' + esc(p.brandKo) + '</b></button>'; }).join('') + '</div>' + (a.length > n ? '<button type="button" class="p-all" data-all="' + s[0] + '">' + s[0] + ' ' + a.length + '벌 모두 보기</button>' : '') + '</section>'; }).join('')
