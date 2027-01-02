@@ -374,8 +374,8 @@
     if (!window.ShopFun || !dollOn()) return ''; var k = kind, l = lang === 'ko' ? 2 : lang === 'en' ? 3 : 1, all; kind = 'all'; all = tryItems(); kind = k; if (all.length < 12) return '';
     return '<div class="kinds" role="group">' + KINDS.filter(function (x) { return x[0] === 'all' || all.some(function (p) { return kindF(p) === x[0]; }); }).map(function (x) { return '<button type="button" data-kind="' + x[0] + '" aria-pressed="' + (kind === x[0]) + '">' + esc(x[l]) + '</button>'; }).join('') + '</div>';
   }
-  /* 태국샵 여자는 채널 주인이다. 사진을 그대로 쓰고 손대지 않으며, 다른 여자 모델도 섞지 않는다.
-     입은 사진이 없는 옷은 사람 없이 매장에 크게 걸어 보여 준다 */
+  /* 태국샵 여자는 채널 주인이다. 사진을 그대로 쓰고 손대지 않는다. 주인 사진이 없는 옷만 한국샵 모델 사진을 같이 쓴다
+     (지원님 2027-01-02 : "페북도 없는 사진들은 모델샷 공유해서 쓰자"). 그래도 입은 사진이 없는 옷은 사람 없이 매장에 크게 걸어 보여 준다 */
   function hungHtml(p) { return Rack.big(p, p.brand + ' ' + pname(p)); }
   function dollHtml(p) { if (!Doll.kid(p)) return hungHtml(p);   /* 오려 붙인 모델은 어느 샵에서도 안 쓴다 */ return Doll.svg(p, 'k', p.brand + ' ' + pname(p), 1); }
   function cash(p) { return '₩' + fmt(p.price); }
@@ -392,6 +392,7 @@
     a = ShopFun.daily(a, PRODUCTS);
     var up = function (f) { a = a.filter(f).concat(a.filter(function (p) { return !f(p); })); };
     if (KR) up(function (p) { return /\/?fit\//.test(ownerFit(p)); });
+    if (!KR && sex === 'w') up(function (p) { return ownerFit(p) !== shared(p); });   /* 태국샵은 채널 주인 사진이 먼저 */
     if (KR && sex === 'w') up(function (p) { return p.code === krFit.first; });   /* 한국샵 첫 옷 */
     if (dollOn()) a = a.concat(ShopFun.daily(live.filter(function (p) { return a.indexOf(p) < 0 && (sex === 'k' || !fitOf(p, sex === 'w' ? 'm' : 'w')) && Doll.has(p) && Rack.has(p); }), PRODUCTS));
     if (kind !== 'all' && a.some(function (p) { return kindF(p) === kind; })) a = a.filter(function (p) { return kindF(p) === kind; }); else kind = 'all';
@@ -403,8 +404,10 @@
     /* 한국샵 : 한국 모델이 입은 사진(img/fit_kr)만 쓴다. 목록은 img/fit_kr/list.json = {"w":[품번],"m":[품번]}. 오려 붙인 모델은 쓰지 않는다 */
     if (KR) return (krFit[x] || []).indexOf(p.code) < 0 ? ((krFit.hold || []).indexOf(p.code) >= 0 ? '' : (x === 'm' ? p.fitM : p.fitW) || '') : ROOT + 'img/fit_kr/' + x + '/' + encodeURIComponent(p.code) + '.jpg';
     var f = /^(C069|C025|B015)$/.test(p.code) ? null : p.gallery.filter(function (g) { return g.kind === 'fit' && !g.who && /fit_m\//.test(g.src) === (x === 'm'); })[0] || (x === 'm' ? p.gallery.filter(function (g) { return g.who === 'm'; })[0] : null);
-    return f ? f.src : '';
+    return f ? f.src : x === 'w' ? shared(p) : '';
   }
+  /* 두 샵이 같이 쓰는 여자 모델 사진 */
+  function shared(p) { return (krFit.hold || []).indexOf(p.code) >= 0 || mirror(p) ? '' : (krFit.w || []).indexOf(p.code) >= 0 ? ROOT + 'img/fit_kr/w/' + encodeURIComponent(p.code) + '.jpg' : p.fitW || ''; }
   function ownerFit(p) { return fitOf(p, sex); }
   /* 사진마다 찍은 자리가 달라 당기는 정도가 다르다 : kd 아이 · mm 남자 거울 · ms 남자 흰 배경 · wm 한국 여자 거울 */
   function fitKind(p, f) { return f === p.fitK ? ' kd' : /\/?fit_m\//.test(f) ? ' mm' : /fit_kr\//.test(f) ? '' : f === p.fitM ? ' ms' : f === p.fitW ? (/^P/.test(p.code) ? ' pt' : mirror(p) ? ' wm' : ' ws') : ''; }

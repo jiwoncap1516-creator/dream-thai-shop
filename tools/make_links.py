@@ -11,11 +11,11 @@ d = json.load(open('data/products.json', encoding='utf-8')); d = d if isinstance
 KF = json.load(open('img/fit_kr/list.json', encoding='utf-8')); HIDE = set(KF.get('mirror', [])) | set(KF.get('hold', []))
 ARCH = {g['src'] for p in d for g in p['gallery'] if g['kind'] == 'fit' and not g.get('who') and p['code'] not in ('C069', 'C025', 'B015')}
 def worn(p, kr):
-    fits = [g for g in p['gallery'] if g['kind'] == 'fit' and os.path.exists(g['src'])]
+    fits = [g for g in p['gallery'] if g['kind'] == 'fit' and os.path.exists(g['src']) and not (p['code'] in HIDE and '/fit/' in g['src'])]   # 보관한 거울 사진은 두 샵 다 안 쓴다
     if kr:
         for w in 'wm':
             if p['code'] in KF.get(w, []): return 'img/fit_kr/%s/%s.jpg' % (w, p['code'])
-        fits = [g for g in fits if g.get('who') and p['code'] not in HIDE]
+        fits = [g for g in fits if g.get('who') ]
     else: fits.sort(key=lambda g: bool(g.get('who')))      # 태국샵은 채널 주인 사진이 먼저
     return fits[0]['src'] if fits else None
 def crop(f, w, h, top):

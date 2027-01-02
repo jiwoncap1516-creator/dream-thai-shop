@@ -10,3 +10,5 @@
   .kinds { order: 4; padding-top: 12px; }
   .rand { min-height: 42px; font-size: 14px; }
 }
+/* 태국샵에서 같이 쓰는 한국샵 모델 사진 : 천막과 단추에 머리가 안 가리게 덜 당긴다 */
+.room img.room-i.ws { width: 100%; margin: 0; }
