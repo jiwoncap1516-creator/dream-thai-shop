@@ -3518,6 +3518,11 @@
      "kind": "real"
     },
     {
+     "src": "img/fit/C067.jpg",
+     "kind": "fit",
+     "who": "w"
+    },
+    {
      "src": "img/d/595/02.jpg",
      "kind": "real"
     },
@@ -3554,7 +3559,7 @@
      "kind": "real"
     }
    ],
-   "hasFit": false,
+   "hasFit": true,
    "descKo": "품번: C067 (#595) · 사이즈: 95 (M)\n가단(가슴단면): 53 cm (20.9\")\n총장: 85 cm (33.5\")\n소재: 겉감: 나일론 100%, 안감1: 폴리에스터 100%, 안감2: 나일론 100%, 충전재: 오리솜털 80% 오리깃털 20%\n컨디션: 사용감 적음\n\n컬럼비아에서 출시한 세련된 블랙 컬러의 롱패딩 상품입니다. 옴니쉴드 첨단 발수 기술이 적용되어 일상생활뿐만 아니라 아웃도어 활동에서도 쾌적하게 착용할 수 있습니다. 가볍고 보온성이 뛰어난 오리솜털과 깃털 충전재가 풍성하게 채워져 겨울철 추위로부터 몸을 따뜻하게 보호해 줍니다. 군더더기 없는 깔끔한 디자인으로 다양한 스타일에 활용하기 좋은 데일리 아우터입니다.",
    "descTh": "รหัส: C067 (#595) · ไซส์: 95 (M)\nอก (หน้าผ้า): 53 cm (20.9\")\nยาว: 85 cm (33.5\")\nวัสดุ: ผ้าด้านนอก: ไนลอน 100%, ผ้าซับใน 1: โพลีเอสเตอร์ 100%, ผ้าซับใน 2: ไนลอน 100%, ไส้ใน: ขนอ่อนเป็ด 80% ขนนกเป็ด 20%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อกันหนาวยาว Columbia สีดำ เรียบหรู ใช้เทคโนโลยี Omni-Shield กันน้ำกันเปื้อน จึงใส่ได้สบายทั้งในชีวิตประจำวันและกิจกรรมกลางแจ้ง บุด้วยขนอ่อนเป็ดและขนนกอย่างหนาฟู ช่วยปกป้องจากความหนาวได้ดี ดีไซน์เรียบสะอาดเหมาะกับหลายสไตล์",
    "descEn": "Code: C067 (#595) · Size: 95 (M)\nChest (flat): 53 cm (20.9\")\nLength: 85 cm (33.5\")\nMaterial: Shell: 100% nylon, Lining 1: 100% polyester, Lining 2: 100% nylon, Filling: 80% duck down 20% duck feather\nCondition: Pre-owned, light wear\n\nA refined Columbia black long puffer with Omni-Shield water-repellent technology for everyday and outdoor use. Generously filled with duck down and feathers to keep the cold out, in a clean, easy-to-style design.",
@@ -3674,6 +3679,11 @@
      "kind": "real"
     },
     {
+     "src": "img/fit/C023.jpg",
+     "kind": "fit",
+     "who": "w"
+    },
+    {
      "src": "img/d/549/02.jpg",
      "kind": "real"
     },
@@ -3714,7 +3724,7 @@
      "kind": "real"
     }
    ],
-   "hasFit": false,
+   "hasFit": true,
    "descKo": "품번: C023 (#549) · 사이즈: S\n가단(가슴단면): 53 cm (20.9\")\n총장: 65 cm (25.6\")\n소재: 폴리에스터 100%\n컨디션: 사용감 적음\n\n클래식한 무드와 깔끔한 실루엣이 돋보이는 타미힐피거 베이지 퀼팅 자켓입니다. 은은하고 고급스러운 베이지 컬러에 다이아몬드 퀼팅 패턴이 더해져 세련된 분위기를 자아냅니다. 가벼우면서도 포근한 폴리에스터 소재로 제작되어 간절기부터 초겨울까지 활용하기 좋습니다. 전면의 실용적인 포켓과 소매 로고 자수 디테일로 브랜드의 헤리티지를 더한 완성도 높은 아이템입니다.",
    "descTh": "รหัส: C023 (#549) · ไซส์: S\nอก (หน้าผ้า): 53 cm (20.9\")\nยาว: 65 cm (25.6\")\nวัสดุ: โพลีเอสเตอร์ 100%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อคลุมลายควิลต์ Tommy Hilfiger สีเบจ โทนคลาสสิกทรงสะอาดตา สีเบจดูหรูหราพร้อมลายควิลต์สี่เหลี่ยมข้าวหลามตัดที่เพิ่มความเรียบหรู ผลิตจากโพลีเอสเตอร์เบา ๆ ให้ความอบอุ่นตั้งแต่ฤดูเปลี่ยนถึงต้นฤดูหนาว มีกระเป๋าด้านหน้าและปักโลโก้ที่แขนเสื้อ",
    "descEn": "Code: C023 (#549) · Size: S\nChest (flat): 53 cm (20.9\")\nLength: 65 cm (25.6\")\nMaterial: 100% polyester\nCondition: Pre-owned, light wear\n\nA classic Tommy Hilfiger beige quilted jacket. The subtle, elegant beige with a diamond-quilted pattern creates a refined look, light and cozy in polyester for autumn to early winter. Practical front pockets and an embroidered sleeve logo carry the brand heritage.",
@@ -3752,6 +3762,11 @@
     {
      "src": "img/p/471.jpg",
      "kind": "real"
+    },
+    {
+     "src": "img/fit/B014.jpg",
+     "kind": "fit",
+     "who": "w"
     },
     {
      "src": "img/d/471/02.jpg",
@@ -3794,7 +3809,7 @@
      "kind": "real"
     }
    ],
-   "hasFit": false,
+   "hasFit": true,
    "descKo": "품번: B014 (#471) · 사이즈: XS\n가단(가슴단면): 50 cm (19.7\")\n총장: 73 cm (28.7\")\n소재: 겉감: 나일론 100%, 안감: 나일론 100%, 패딩: 폴리에스터 100%\n컨디션: 사용감 적음\n\n스트릿 감성이 돋보이는 칼하트 WIP 앤커리지 파카 블랙 컬러 제품입니다. 탄탄한 나일론 소재와 우수한 보온성을 갖추어 겨울철 헤비 아우터로 활용하기 좋습니다. 후드의 퍼 디테일과 다채로운 포켓 구성으로 실용성과 스타일을 모두 챙긴 아이템입니다.",
    "descTh": "รหัส: B014 (#471) · ไซส์: XS\nอก (หน้าผ้า): 50 cm (19.7\")\nยาว: 73 cm (28.7\")\nวัสดุ: ผ้าด้านนอก: ไนลอน 100%, ผ้าซับใน: ไนลอน 100%, ไส้ใน: โพลีเอสเตอร์ 100%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อพาร์กา Carhartt WIP Anchorage สีดำ โทนสตรีท วัสดุไนลอนแข็งแรงและให้ความอบอุ่นดี เหมาะเป็นเสื้อคลุมสำหรับฤดูหนาว ขนเฟอร์ที่ฮู้ดและกระเป๋าหลายช่องช่วยให้ทั้งใช้งานได้จริงและดูมีสไตล์",
    "descEn": "Code: B014 (#471) · Size: XS\nChest (flat): 50 cm (19.7\")\nLength: 73 cm (28.7\")\nMaterial: Shell: 100% nylon, Lining: 100% nylon, Padding: 100% polyester\nCondition: Pre-owned, light wear\n\nA Carhartt WIP Anchorage parka in black with street energy. Sturdy nylon and strong warmth make it a winter heavy outer, with hood fur detail and plenty of pockets for practicality and style.",
@@ -3834,6 +3849,11 @@
      "kind": "real"
     },
     {
+     "src": "img/fit/B117.jpg",
+     "kind": "fit",
+     "who": "w"
+    },
+    {
      "src": "img/d/677/02.jpg",
      "kind": "real"
     },
@@ -3862,7 +3882,7 @@
      "kind": "real"
     }
    ],
-   "hasFit": false,
+   "hasFit": true,
    "descKo": "품번: B117 (#677) · 사이즈: 95M\n가단(가슴단면): 63 cm (24.8\")\n총장: 70 cm (27.6\")\n소재: 폴리에스터 100%\n컨디션: 사용감 적음\n\n부드럽고 포근한 뽀글이 플리스 소재로 제작된 뉴발란스 아이보리 후드집업입니다. 깔끔한 아이보리 컬러와 백 포인트를 더한 디자인으로 캐주얼하면서도 트렌디한 무드를 연출합니다. 간절기부터 겨울까지 아우터나 이너로 활용하기 좋은 데일리 아이템입니다.",
    "descTh": "รหัส: B117 (#677) · ไซส์: 95M\nอก (หน้าผ้า): 63 cm (24.8\")\nยาว: 70 cm (27.6\")\nวัสดุ: โพลีเอสเตอร์ 100%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อฮู้ดซิปอัพ New Balance สีงาช้าง เนื้อฟลีซขนนุ่ม ให้ลุคแคชชวลเทรนดี้ด้วยสีงาช้างสะอาดตาและรายละเอียดตัดสีที่ด้านหลัง ใส่ได้ทั้งเป็นเสื้อคลุมและเสื้อชั้นในตั้งแต่ฤดูเปลี่ยนถึงฤดูหนาว",
    "descEn": "Code: B117 (#677) · Size: 95M\nChest (flat): 63 cm (24.8\")\nLength: 70 cm (27.6\")\nMaterial: 100% polyester\nCondition: Pre-owned, light wear\n\nA soft, cozy New Balance ivory fleece hoodie-zip. The clean ivory color with a contrasting back detail gives a casual, trendy mood, and it works as an outer or a mid layer from autumn to winter.",
@@ -3902,6 +3922,11 @@
      "kind": "real"
     },
     {
+     "src": "img/fit/P003.jpg",
+     "kind": "fit",
+     "who": "w"
+    },
+    {
      "src": "img/d/580/02.jpg",
      "kind": "real"
     },
@@ -3938,7 +3963,7 @@
      "kind": "real"
     }
    ],
-   "hasFit": false,
+   "hasFit": true,
    "descKo": "품번: P003 (#580) · 사이즈: S\n허리단면: 38 cm (15.0\")\n총장: 107 cm (42.1\")\n소재: 면 100%\n컨디션: 사용감 적음\n\n세터 브랜드 특유의 감성이 담긴 빈티지한 워싱 데님 팬츠입니다. 트렌디한 와이드 핏과 자연스러운 그레이시 블랙 컬러감이 매력적인 아이템입니다. 튼튼한 코튼 소재로 제작되어 탄탄한 실루엣을 유지하며, 다양한 상의와 캐주얼한 스타일링 연출이 가능합니다.",
    "descTh": "รหัส: P003 (#580) · ไซส์: S\nรอบเอว (วัดด้านเดียว): 38 cm (15.0\")\nยาว: 107 cm (42.1\")\nวัสดุ: ฝ้าย 100%\nสภาพ: มือสอง ใช้มาน้อย\n\nกางเกงยีนส์ซักวินเทจจาก Satur ทรงกระบอกกว้าง (wide fit) ทันสมัย โทนสีเทาดำจากการซักธรรมชาติ ผ้าฝ้ายหนาแน่นคงทรง ใส่เข้ากับเสื้อได้หลากหลายลุคแบบแคชชวล",
    "descEn": "Code: P003 (#580) · Size: S\nWaist (flat): 38 cm (15.0\")\nLength: 107 cm (42.1\")\nMaterial: 100% cotton\nCondition: Pre-owned, light wear\n\nVintage washed denim pants from Satur. The trendy wide fit and natural grey-black wash are the highlights, and the sturdy cotton holds its shape for easy casual styling with any top.",
@@ -3978,6 +4003,11 @@
      "kind": "real"
     },
     {
+     "src": "img/fit/B081.jpg",
+     "kind": "fit",
+     "who": "w"
+    },
+    {
      "src": "img/d/620/02.jpg",
      "kind": "real"
     },
@@ -4010,7 +4040,7 @@
      "kind": "real"
     }
    ],
-   "hasFit": false,
+   "hasFit": true,
    "descKo": "품번: B081 (#620) · 사이즈: 085\n가단(가슴단면): 56 cm (22.0\")\n총장: 76 cm (29.9\")\n소재: 겉감: 나일론 100%, 안감: 폴리에스터 100%, 충전재: 오리솜털 55%, 깃털 45%\n컨디션: 사용감 적음\n\n클래식하고 세련된 무드의 아디다스 오리지널스 블랙 다운 패딩 점퍼입니다. 가볍고 내구성이 우수한 나일론 겉감과 따뜻한 오리 솜털 충전재로 보온성을 높였습니다. 전면 스냅 버튼 디테일과 깔끔한 로고 포인트로 완성도를 더했습니다. 데일리 아우터로 활용하기 좋은 깔끔한 디자인의 아이템입니다.",
    "descTh": "รหัส: B081 (#620) · ไซส์: 085\nอก (หน้าผ้า): 56 cm (22.0\")\nยาว: 76 cm (29.9\")\nวัสดุ: ผ้าด้านนอก: ไนลอน 100%, ผ้าซับใน: โพลีเอสเตอร์ 100%, ไส้ใน: ขนอ่อนเป็ด 55%, ขนนก 45%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อกันหนาวดาวน์ Adidas Originals สีดำ โทนคลาสสิกเรียบหรู วัสดุนอกไนลอนน้ำหนักเบาและทนทาน บุด้วยขนอ่อนเป็ดให้ความอบอุ่นดี ด้านหน้าเป็นกระดุมสแนปพร้อมโลโก้เรียบสะอาด เหมาะเป็นเสื้อคลุมประจำวัน",
    "descEn": "Code: B081 (#620) · Size: 085\nChest (flat): 56 cm (22.0\")\nLength: 76 cm (29.9\")\nMaterial: Shell: 100% nylon, Lining: 100% polyester, Filling: 55% duck down, 45% feather\nCondition: Pre-owned, light wear\n\nA classic, refined Adidas Originals black down puffer. Light, durable nylon shell with warm duck down fill, plus front snap buttons and a clean logo accent for everyday wear.",
@@ -4048,6 +4078,11 @@
     {
      "src": "img/p/512.jpg",
      "kind": "real"
+    },
+    {
+     "src": "img/fit/B053.jpg",
+     "kind": "fit",
+     "who": "w"
     },
     {
      "src": "img/d/512/02.jpg",
@@ -4090,7 +4125,7 @@
      "kind": "real"
     }
    ],
-   "hasFit": false,
+   "hasFit": true,
    "descKo": "품번: B053 (#512) · 사이즈: 090\n가단(가슴단면): 60 cm (23.6\")\n총장: 88 cm (34.6\")\n소재: 폴리에스터 100%\n컨디션: 사용감 적음\n\n클래식한 스트릿 무드와 뛰어난 보온성을 자랑하는 아디다스 블랙 롱 패딩 제품입니다. 깔끔하고 베이직한 블랙 색상으로 다양한 룩에 손쉽게 매치할 수 있습니다. 볼륨감 있는 푸퍼 디자인과 후드 디테일로 찬바람을 효과적으로 막아줍니다.",
    "descTh": "รหัส: B053 (#512) · ไซส์: 090\nอก (หน้าผ้า): 60 cm (23.6\")\nยาว: 88 cm (34.6\")\nวัสดุ: โพลีเอสเตอร์ 100%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อกันหนาวยาว Adidas สีดำ โทนคลาสสิกสตรีทและให้ความอบอุ่นดีเยี่ยม สีดำสะอาดเบสิกเข้ากับทุกลุคได้ง่าย ดีไซน์พัฟเฟอร์อวบอิ่มพร้อมฮู้ดช่วยกันลมหนาวได้ดี",
    "descEn": "Code: B053 (#512) · Size: 090\nChest (flat): 60 cm (23.6\")\nLength: 88 cm (34.6\")\nMaterial: 100% polyester\nCondition: Pre-owned, light wear\n\nA classic street Adidas black long puffer with great warmth. The clean basic black goes with everything, and the voluminous puffer shape with hood blocks the cold wind.",
@@ -4128,6 +4163,11 @@
     {
      "src": "img/p/622.jpg",
      "kind": "real"
+    },
+    {
+     "src": "img/fit/B083.jpg",
+     "kind": "fit",
+     "who": "w"
     },
     {
      "src": "img/d/622/02.jpg",
@@ -4170,7 +4210,7 @@
      "kind": "real"
     }
    ],
-   "hasFit": false,
+   "hasFit": true,
    "descKo": "품번: B083 (#622) · 사이즈: 90\n가단(가슴단면): 51 cm (20.1\")\n총장: 69 cm (27.2\")\n소재: 폴리에스터 85% 면 15%\n컨디션: 사용감 적음\n\n클래식하고 세련된 무드의 디스커버리 익스페디션 베이지 패딩입니다. 포근하고 따뜻한 착용감을 제공하며 겨울철 데일리 아우터로 활용하기 좋습니다. 다양한 포켓 디테일과 퍼 후드로 실용성과 멋을 동시에 챙긴 아이템입니다.",
    "descTh": "รหัส: B083 (#622) · ไซส์: 90\nอก (หน้าผ้า): 51 cm (20.1\")\nยาว: 69 cm (27.2\")\nวัสดุ: โพลีเอสเตอร์ 85% ฝ้าย 15%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อกันหนาว Discovery Expedition สีเบจ โทนคลาสสิกเรียบหรู ให้ความรู้สึกอบอุ่นสบาย เหมาะเป็นเสื้อคลุมประจำวันในฤดูหนาว มีกระเป๋าหลายช่องและฮู้ดขนเฟอร์ที่ให้ทั้งความใช้งานได้จริงและความสวยงาม",
    "descEn": "Code: B083 (#622) · Size: 90\nChest (flat): 51 cm (20.1\")\nLength: 69 cm (27.2\")\nMaterial: 85% polyester 15% cotton\nCondition: Pre-owned, light wear\n\nA classic, refined Discovery Expedition beige puffer. Cozy and warm for winter daily wear, with multiple pockets and a fur-trimmed hood for both practicality and style.",
@@ -4208,6 +4248,11 @@
     {
      "src": "img/p/584.jpg",
      "kind": "real"
+    },
+    {
+     "src": "img/fit/C055.jpg",
+     "kind": "fit",
+     "who": "w"
     },
     {
      "src": "img/d/584/02.jpg",
@@ -4250,7 +4295,7 @@
      "kind": "real"
     }
    ],
-   "hasFit": false,
+   "hasFit": true,
    "descKo": "품번: C055 (#584) · 사이즈: L\n가단(가슴단면): 65 cm (25.6\")\n총장: 67 cm (26.4\")\n소재: 면 100%\n컨디션: 사용감 적음\n\n클래식한 스트리트 무드가 돋보이는 NBA 시카고 불스 레드 스타디움 자켓입니다. 전면과 후면에 선명하게 새겨진 시카고 불스 자수 로고와 배색 디자인이 세련된 포인트를 줍니다. 탄탄한 면 100% 소재와 퀼팅 안감으로 제작되어 보온성과 착용감이 우수합니다. 유니크한 캐주얼룩이나 스트릿 코디에 활용하기 좋은 소장 가치 높은 빈티지 아우터입니다.",
    "descTh": "รหัส: C055 (#584) · ไซส์: L\nอก (หน้าผ้า): 65 cm (25.6\")\nยาว: 67 cm (26.4\")\nวัสดุ: ฝ้าย 100%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อ Stadium NBA Chicago Bulls สีแดง โทนสตรีทคลาสสิก โลโก้ปัก Chicago Bulls ที่ด้านหน้าและด้านหลังคมชัดพร้อมดีไซน์ไล่สีที่เรียบหรู ผลิตจากผ้าฝ้าย 100% เนื้อแน่นพร้อมซับในลายควิลต์ ให้ความอบอุ่นและสวมใส่สบาย เหมาะกับลุคแคชชวลหรือสตรีทและน่าสะสม",
    "descEn": "Code: C055 (#584) · Size: L\nChest (flat): 65 cm (25.6\")\nLength: 67 cm (26.4\")\nMaterial: 100% cotton\nCondition: Pre-owned, light wear\n\nA classic street NBA Chicago Bulls red stadium jacket. Crisp embroidered Bulls logos front and back with contrast color-blocking, sturdy 100% cotton with a quilted lining for warmth and comfort — a collectible vintage outer.",
@@ -4288,6 +4333,11 @@
     {
      "src": "img/p/574.jpg",
      "kind": "real"
+    },
+    {
+     "src": "img/fit/C049.jpg",
+     "kind": "fit",
+     "who": "w"
     },
     {
      "src": "img/d/574/02.jpg",
@@ -4330,7 +4380,7 @@
      "kind": "real"
     }
    ],
-   "hasFit": false,
+   "hasFit": true,
    "descKo": "품번: C049 (#574) · 사이즈: M\n가단(가슴단면): 58 cm (22.8\")\n총장: 68 cm (26.8\")\n소재: 겉감: 나일론 100%, 안감: 폴리에스터 100%, 충전재 1: 오리솜털 80% 오리깃털 20%, 충전재 2: 폴리에스터 100%\n컨디션: 사용감 적음\n\n시카고 불스 로고 패치가 포인트인 NBA 다운 패딩 점퍼입니다. 탄탄한 나일론 겉감과 오리 솜털 및 깃털 충전재를 사용하여 뛰어난 보온성과 포근한 착용감을 선사합니다. 데일리한 네이비 컬러로 다양한 스타일에 매치하기 좋습니다.",
    "descTh": "รหัส: C049 (#574) · ไซส์: M\nอก (หน้าผ้า): 58 cm (22.8\")\nยาว: 68 cm (26.8\")\nวัสดุ: ผ้าด้านนอก: ไนลอน 100%, ผ้าซับใน: โพลีเอสเตอร์ 100%, ไส้ใน 1: ขนอ่อนเป็ด 80% ขนนกเป็ด 20%, ไส้ใน 2: โพลีเอสเตอร์ 100%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อกันหนาวดาวน์ NBA สีกรมท่า จุดเด่นที่ป้ายโลโก้ Chicago Bulls วัสดุนอกไนลอนแข็งแรง บุด้วยขนอ่อนและขนนกเป็ดให้ความอบอุ่นดีและสัมผัสนุ่มสบาย สีกรมท่าใส่ได้หลากหลายสไตล์",
    "descEn": "Code: C049 (#574) · Size: M\nChest (flat): 58 cm (22.8\")\nLength: 68 cm (26.8\")\nMaterial: Shell: 100% nylon, Lining: 100% polyester, Filling 1: 80% duck down 20% duck feather, Filling 2: 100% polyester\nCondition: Pre-owned, light wear\n\nAn NBA down puffer jacket with a Chicago Bulls logo patch. Sturdy nylon shell with duck down and feather fill for warmth and a cozy feel. The everyday navy color matches many styles.",
@@ -4451,6 +4501,11 @@
      "kind": "real"
     },
     {
+     "src": "img/fit/C052.jpg",
+     "kind": "fit",
+     "who": "w"
+    },
+    {
      "src": "img/d/577/02.jpg",
      "kind": "real"
     },
@@ -4491,7 +4546,7 @@
      "kind": "real"
     }
    ],
-   "hasFit": false,
+   "hasFit": true,
    "descKo": "품번: C052 (#577) · 사이즈: S\n가단(가슴단면): 56 cm (22.0\")\n총장: 69 cm (27.2\")\n소재: 겉감 폴리에스터 100%, 안감 나일론 100%, 충전재 솜털 80% 깃털 20%\n컨디션: 사용감 적음\n\n겨울 시즌에 착용하기 좋은 아이더 베이지 다운 패딩 자켓입니다. 클래식하고 차분한 베이지 컬러 바탕에 후드의 퍼 디테일이 더해져 고급스러운 무드를 선사합니다. 다양한 포켓 디테일과 안정감 있는 기장감으로 실용성과 스타일을 모두 만족시키는 아우터입니다.",
    "descTh": "รหัส: C052 (#577) · ไซส์: S\nอก (หน้าผ้า): 56 cm (22.0\")\nยาว: 69 cm (27.2\")\nวัสดุ: ผ้าด้านนอก: โพลีเอสเตอร์ 100%, ผ้าซับใน: ไนลอน 100%, ไส้ใน: ขนอ่อน 80% ขนนก 20%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อกันหนาวดาวน์ Eider สีเบจสำหรับฤดูหนาว บนสีเบจคลาสสิกที่ดูสงบพร้อมรายละเอียดขนเฟอร์ที่ฮู้ดที่เพิ่มความหรูหรา มีกระเป๋าหลายช่องและความยาวที่สมดุล ตอบโจทย์ทั้งความใช้งานได้จริงและความสวยงาม",
    "descEn": "Code: C052 (#577) · Size: S\nChest (flat): 56 cm (22.0\")\nLength: 69 cm (27.2\")\nMaterial: Shell: 100% polyester, Lining: 100% nylon, Filling: 80% down 20% feather\nCondition: Pre-owned, light wear\n\nAn Eider beige down puffer jacket for winter. The classic, calm beige with fur hood detail gives a luxurious mood, and the pockets and balanced length deliver both practicality and style.",
@@ -4529,6 +4584,11 @@
     {
      "src": "img/p/576.jpg",
      "kind": "real"
+    },
+    {
+     "src": "img/fit/C051.jpg",
+     "kind": "fit",
+     "who": "w"
     },
     {
      "src": "img/d/576/02.jpg",
@@ -4571,7 +4631,7 @@
      "kind": "real"
     }
    ],
-   "hasFit": false,
+   "hasFit": true,
    "descKo": "품번: C051 (#576) · 사이즈: L\n가단(가슴단면): 55 cm (21.7\")\n총장: 67 cm (26.4\")\n소재: 겉감: 폴리에스터 100%, 안감1: 나일론 100%, 안감2: 폴리에스터 100%, 다운백: 폴리에스터 100%, 충전재: 솜털 80%\n컨디션: 사용감 적음\n\n세련된 브라운 컬러와 독특한 프린트 패턴이 돋보이는 아이더 다운 패딩 자켓입니다. 가볍고 보온성이 뛰어난 오리솜털 충전재를 사용하여 겨울철 야외 활동이나 일상에서 따뜻하게 착용하기 좋습니다. 전체적으로 깔끔한 퀼팅 디자인과 깔끔한 로고 자수가 포인트가 되는 아우터입니다.",
    "descTh": "รหัส: C051 (#576) · ไซส์: L\nอก (หน้าผ้า): 55 cm (21.7\")\nยาว: 67 cm (26.4\")\nวัสดุ: ผ้าด้านนอก: โพลีเอสเตอร์ 100%, ผ้าซับใน 1: ไนลอน 100%, ผ้าซับใน 2: โพลีเอสเตอร์ 100%, ถุงดาวน์: โพลีเอสเตอร์ 100%, ไส้ใน: ขนอ่อน 80%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อกันหนาวดาวน์ Eider สีน้ำตาล เรียบหรู พร้อมลายพิมพ์เอกลักษณ์ที่โดดเด่น บุด้วยขนอ่อนเป็ดน้ำหนักเบาและให้ความอบอุ่นดี เหมาะกับกิจกรรมกลางแจ้งหรือวันปกติในฤดูหนาว ลายควิลต์เรียบสะอาดและปักโลโก้เพิ่มความเรียบหรู",
    "descEn": "Code: C051 (#576) · Size: L\nChest (flat): 55 cm (21.7\")\nLength: 67 cm (26.4\")\nMaterial: Shell: 100% polyester, Lining 1: 100% nylon, Lining 2: 100% polyester, Down bag: 100% polyester, Filling: 80% down\nCondition: Pre-owned, light wear\n\nAn Eider down puffer jacket in a sophisticated brown with a distinctive print pattern. Light, warm duck down fill suits winter outdoor days and everyday wear, with clean quilting and a neat embroidered logo.",
@@ -4696,6 +4756,11 @@
      "kind": "real"
     },
     {
+     "src": "img/fit/C004.jpg",
+     "kind": "fit",
+     "who": "w"
+    },
+    {
      "src": "img/d/525/02.jpg",
      "kind": "real"
     },
@@ -4724,7 +4789,7 @@
      "kind": "real"
     }
    ],
-   "hasFit": false,
+   "hasFit": true,
    "descKo": "품번: C004 (#525) · 사이즈: 2\n가단(가슴단면): 46 cm (18.1\")\n총장: 61 cm (24.0\")\n소재: 면 혼방\n컨디션: 사용감 적음\n\n클래식하고 고급스러운 무드를 선사하는 폴로 랄프로렌의 네이비 자켓입니다. 깊이감 있는 네이비 컬러 바탕에 골드 버튼과 가슴 패치 디테일이 어우러져 세련된 포인트를 더해줍니다. 깔끔하게 떨어지는 실루엣과 우수한 소재감으로 다양한 이너와 매치하기 좋습니다.",
    "descTh": "รหัส: C004 (#525) · ไซส์: 2\nอก (หน้าผ้า): 46 cm (18.1\")\nยาว: 61 cm (24.0\")\nวัสดุ: ผสมฝ้าย\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อคลุม Polo Ralph Lauren สีกรมท่า โทนคลาสสิกหรูหรา สีกรมท่าลึกตัดกับกระดุมสีทองและรายละเอียดป้ายที่อกที่กลมกลืนกันเพิ่มความเรียบหรู ทรงสะอาดและวัสดุดูดี เข้ากับเสื้อข้างในได้หลากหลาย",
    "descEn": "Code: C004 (#525) · Size: 2\nChest (flat): 46 cm (18.1\")\nLength: 61 cm (24.0\")\nMaterial: Cotton blend\nCondition: Pre-owned, light wear\n\nA classic, sophisticated Polo Ralph Lauren navy jacket. The deep navy base meets gold buttons and a chest patch detail for a refined touch, with a clean silhouette and quality fabric that pairs with any inner layer.",
@@ -4848,6 +4913,11 @@
      "kind": "real"
     },
     {
+     "src": "img/fit/B082.jpg",
+     "kind": "fit",
+     "who": "w"
+    },
+    {
      "src": "img/d/621/02.jpg",
      "kind": "real"
     },
@@ -4888,7 +4958,7 @@
      "kind": "real"
     }
    ],
-   "hasFit": false,
+   "hasFit": true,
    "descKo": "품번: B082 (#621) · 사이즈: L-Large\n가단(가슴단면): 62 cm (24.4\")\n총장: 67 cm (26.4\")\n소재: 울 혼방\n컨디션: 사용감 적음\n\n클래식하고 고급스러운 무드가 돋보이는 버버리 브라운 울 점퍼입니다. 깊이감 있는 브라운 컬러와 부드러운 울 소재로 제작되어 따뜻하고 멋스러운 착용감을 선사합니다. 안감에 더해진 시그니처 체크 패턴 디테일이 브랜드만의 헤리티지를 완성해 줍니다. 다양한 이너와 매치하여 클래식하면서도 세련된 스타일링을 연출하기 좋습니다.",
    "descTh": "รหัส: B082 (#621) · ไซส์: L-Large\nอก (หน้าผ้า): 62 cm (24.4\")\nยาว: 67 cm (26.4\")\nวัสดุ: ผสมขนแกะ\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อแจ็คเก็ตขนแกะ Burberry สีน้ำตาล โทนคลาสสิกหรูหรา สีน้ำตาลลึกและเนื้อขนแกะนุ่มให้ความอบอุ่นและดูดี ซับในลายตาหมากรุกเอกลักษณ์ช่วยเพิ่มความเป็นแบรนด์ เข้ากับเสื้อข้างในได้หลากหลายเพื่อลุคคลาสสิกเรียบหรู",
    "descEn": "Code: B082 (#621) · Size: L-Large\nChest (flat): 62 cm (24.4\")\nLength: 67 cm (26.4\")\nMaterial: Wool blend\nCondition: Pre-owned, light wear\n\nA classic, luxurious Burberry brown wool jacket. The deep brown and soft wool keep you warm and smart, while the signature check lining completes the brand heritage. Easy to layer for a timeless look.",
@@ -5008,6 +5078,11 @@
      "kind": "real"
     },
     {
+     "src": "img/fit/C078.jpg",
+     "kind": "fit",
+     "who": "w"
+    },
+    {
      "src": "img/d/650/02.jpg",
      "kind": "real"
     },
@@ -5040,7 +5115,7 @@
      "kind": "real"
     }
    ],
-   "hasFit": false,
+   "hasFit": true,
    "descKo": "품번: C078 (#650) · 사이즈: 095\n가단(가슴단면): 58 cm (22.8\")\n총장: 104 cm (40.9\")\n소재: 겉감: 폴리에스터 100%, 안감: 폴리에스터 100%, 충전재: 오리솜털 60% 깃털 40%\n컨디션: 사용감 적음\n\n스포티한 무드가 돋보이는 아디다스의 블루 롱 패딩입니다. 선명한 블루 컬러와 튼튼한 폴리에스터 소재로 제작되어 겨울철 활용도가 높습니다. 깔끔한 디자인과 여유 있는 핏으로 다양한 스타일링에 매치하기 좋습니다.",
    "descTh": "รหัส: C078 (#650) · ไซส์: 095\nอก (หน้าผ้า): 58 cm (22.8\")\nยาว: 104 cm (40.9\")\nวัสดุ: ผ้าด้านนอก: โพลีเอสเตอร์ 100%, ผ้าซับใน: โพลีเอสเตอร์ 100%, ไส้ใน: ขนอ่อนเป็ด 60% ขนนก 40%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อกันหนาวยาว Adidas สีน้ำเงิน โทนสปอร์ต สีน้ำเงินสดใสและโพลีเอสเตอร์ที่ทนทานทำให้ใช้งานได้ดีในฤดูหนาว ดีไซน์เรียบสะอาดและทรงหลวมกำลังดี เข้ากับการจัดลุคได้หลากหลาย",
    "descEn": "Code: C078 (#650) · Size: 095\nChest (flat): 58 cm (22.8\")\nLength: 104 cm (40.9\")\nMaterial: Shell: 100% polyester, Lining: 100% polyester, Filling: 60% duck down 40% feather\nCondition: Pre-owned, light wear\n\nA sporty Adidas blue long puffer. The vivid blue and sturdy polyester make it a practical winter piece, with a clean design and a comfortable fit that styles easily.",
@@ -5237,6 +5312,11 @@
      "kind": "real"
     },
     {
+     "src": "img/fit/C088.jpg",
+     "kind": "fit",
+     "who": "w"
+    },
+    {
      "src": "img/d/660/02.jpg",
      "kind": "real"
     },
@@ -5269,7 +5349,7 @@
      "kind": "real"
     }
    ],
-   "hasFit": false,
+   "hasFit": true,
    "descKo": "품번: C088 (#660) · 사이즈: L\n가단(가슴단면): 64 cm (25.2\")\n총장: 105 cm (41.3\")\n소재: 겉감 폴리에스터 100%, 안감 폴리에스터 100%, 충전제 오리솜털 70% 오리깃털 30%\n컨디션: 사용감 적음\n\n스트릿하고 캐주얼한 무드가 돋보이는 NBA 블랙 롱 패딩입니다. 깔끔한 블랙 컬러에 전면 시그니처 로고와 후드 디테일이 더해져 높은 완성도를 자랑합니다. 가볍고 포근한 덕다운 충전재가 적용되어 겨울철 보온성이 매우 뛰어납니다.",
    "descTh": "รหัส: C088 (#660) · ไซส์: L\nอก (หน้าผ้า): 64 cm (25.2\")\nยาว: 105 cm (41.3\")\nวัสดุ: ผ้าด้านนอก: โพลีเอสเตอร์ 100%, ผ้าซับใน: โพลีเอสเตอร์ 100%, ไส้ใน: ขนอ่อนเป็ด 70% ขนนกเป็ด 30%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อกันหนาวยาว NBA สีดำ โทนสตรีทแคชชวล บนสีดำสะอาดตาพร้อมโลโก้เอกลักษณ์ด้านหน้าและรายละเอียดฮู้ดที่ช่วยให้ดูสมบูรณ์ บุด้วยดาวน์เป็ดน้ำหนักเบาและนุ่มให้ความอบอุ่นดีเยี่ยมในฤดูหนาว",
    "descEn": "Code: C088 (#660) · Size: L\nChest (flat): 64 cm (25.2\")\nLength: 105 cm (41.3\")\nMaterial: Shell: 100% polyester, Lining: 100% polyester, Filling: 70% duck down 30% duck feather\nCondition: Pre-owned, light wear\n\nA street-casual NBA black long puffer. Clean black with the signature front logo and hood detail, filled with light, cozy duck down for excellent winter warmth.",
@@ -5394,6 +5474,11 @@
      "kind": "real"
     },
     {
+     "src": "img/fit/B093.jpg",
+     "kind": "fit",
+     "who": "w"
+    },
+    {
      "src": "img/d/633/02.jpg",
      "kind": "real"
     },
@@ -5426,7 +5511,7 @@
      "kind": "real"
     }
    ],
-   "hasFit": false,
+   "hasFit": true,
    "descKo": "품번: B093 (#633) · 사이즈: L\n가단(가슴단면): 59 cm (23.2\")\n총장: 76 cm (29.9\")\n소재: 겉감 면 70% 나일론 30%, 안감 폴리에스터 100%, 충전재 오리솜털 80% 오리깃털 20%\n컨디션: 사용감 적음\n\n클래식한 아메카지 무드를 자아내는 캉골 브라운 컬러의 헤비 다운 점퍼입니다. 넉넉한 포켓 디테일과 허리 스트링으로 다양한 실루엣 연출이 가능합니다. 탄탄한 겉감 소재와 풍성한 오리다운 충전재로 보온성이 매우 뛰어납니다.",
    "descTh": "รหัส: B093 (#633) · ไซส์: L\nอก (หน้าผ้า): 59 cm (23.2\")\nยาว: 76 cm (29.9\")\nวัสดุ: ผ้าด้านนอก: ฝ้าย 70% ไนลอน 30%, ผ้าซับใน: โพลีเอสเตอร์ 100%, ไส้ใน: ขนอ่อนเป็ด 80% ขนนกเป็ด 20%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อกันหนาวดาวน์รุ่นเฮฟวี่ Kangol สีน้ำตาล โทนอเมริกันแคชชวลคลาสสิก กระเป๋าหลายช่องและเชือกเอวช่วยปรับทรงได้หลากหลาย วัสดุนอกแน่นหนาและไส้ดาวน์เป็ดฟู ๆ ให้ความอบอุ่นดีเยี่ยม",
    "descEn": "Code: B093 (#633) · Size: L\nChest (flat): 59 cm (23.2\")\nLength: 76 cm (29.9\")\nMaterial: Shell: 70% cotton 30% nylon, Lining: 100% polyester, Filling: 80% duck down 20% duck feather\nCondition: Pre-owned, light wear\n\nA classic Amekaji-style Kangol brown heavy down jacket. Generous pockets and a waist string let you adjust the silhouette, while the sturdy shell and thick duck down fill keep you very warm.",
@@ -5466,6 +5551,11 @@
      "kind": "real"
     },
     {
+     "src": "img/fit/B089.jpg",
+     "kind": "fit",
+     "who": "w"
+    },
+    {
      "src": "img/d/629/02.jpg",
      "kind": "real"
     },
@@ -5494,7 +5584,7 @@
      "kind": "real"
     }
    ],
-   "hasFit": false,
+   "hasFit": true,
    "descKo": "품번: B089 (#629) · 사이즈: L\n가단(가슴단면): 58 cm (22.8\")\n총장: 89 cm (35.0\")\n소재: 폴리에스터 86% 면 14%\n컨디션: 사용감 적음\n\n모던하고 깔끔한 무드가 돋보이는 게스 블랙 자켓입니다. 클래식한 셔츠 카라 디자인과 버튼업 클로징으로 단정하면서도 세련된 연출이 가능합니다. 가벼운 착용감과 우수한 보온성을 갖추어 간절기부터 겨울철까지 활용도 높게 착용할 수 있습니다.",
    "descTh": "รหัส: B089 (#629) · ไซส์: L\nอก (หน้าผ้า): 58 cm (22.8\")\nยาว: 89 cm (35.0\")\nวัสดุ: โพลีเอสเตอร์ 86% ฝ้าย 14%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อคลุม Guess สีดำ โทนโมเดิร์นสะอาดตา ดีไซน์คอปกเชิ้ตคลาสสิกและกระดุมหน้าช่วยให้ดูเรียบร้อยและเท่ น้ำหนักเบาและให้ความอบอุ่นดี ใส่ได้ตั้งแต่ฤดูเปลี่ยนถึงฤดูหนาว",
    "descEn": "Code: B089 (#629) · Size: L\nChest (flat): 58 cm (22.8\")\nLength: 89 cm (35.0\")\nMaterial: 86% polyester 14% cotton\nCondition: Pre-owned, light wear\n\nA modern, clean Guess black jacket. The classic shirt collar and button-up closing look neat and refined, while the light, warm feel works well from autumn into winter.",
@@ -5534,6 +5624,11 @@
      "kind": "real"
     },
     {
+     "src": "img/fit/C028.jpg",
+     "kind": "fit",
+     "who": "w"
+    },
+    {
      "src": "img/d/553/02.jpg",
      "kind": "real"
     },
@@ -5570,7 +5665,7 @@
      "kind": "real"
     }
    ],
-   "hasFit": false,
+   "hasFit": true,
    "descKo": "품번: C028 (#553) · 사이즈: LARGE\n가단(가슴단면): 60 cm (23.6\")\n총장: 75 cm (29.5\")\n소재: 겉감 면 61% 나일론 39% 안감 폴리에스터 100% 충전재 오리솜털 80% 오리깃털 20%\n컨디션: 사용감 적음\n\n스트릿 감성이 돋보이는 뉴에라 블랙 카모 패딩입니다. 깔끔한 블랙 컬러 바탕에 후드와 후면 포켓 부분 카모플라주 패턴과 오렌지 컬러 포인트를 더해 유니크한 디자인을 완성했습니다. 가벼우면서도 보온성이 우수한 오리 다운 충전재를 사용하여 겨울철 따뜻하게 착용하기 좋습니다.",
    "descTh": "รหัส: C028 (#553) · ไซส์: LARGE\nอก (หน้าผ้า): 60 cm (23.6\")\nยาว: 75 cm (29.5\")\nวัสดุ: ผ้าด้านนอก: ฝ้าย 61% ไนลอน 39%, ผ้าซับใน: โพลีเอสเตอร์ 100%, ไส้ใน: ขนอ่อนเป็ด 80% ขนนกเป็ด 20%\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อกันหนาว New Era สีดำลายพราง โทนสตรีท บนพื้นสีดำสะอาดตาพร้อมฮู้ดและลายพราง Camouflage ที่กระเป๋าด้านหลังและจุดสีส้มที่เพิ่มความไม่ซ้ำใคร บุด้วยดาวน์เป็ดน้ำหนักเบาและให้ความอบอุ่นดีในฤดูหนาว",
    "descEn": "Code: C028 (#553) · Size: LARGE\nChest (flat): 60 cm (23.6\")\nLength: 75 cm (29.5\")\nMaterial: Shell: 61% cotton 39% nylon, Lining: 100% polyester, Filling: 80% duck down 20% duck feather\nCondition: Pre-owned, light wear\n\nA street New Era black camo puffer. Clean black with camouflage pattern on the hood and rear pocket plus orange accents for a unique look. Light, warm duck down fill for winter.",
@@ -5610,6 +5705,11 @@
      "kind": "real"
     },
     {
+     "src": "img/fit/B105.jpg",
+     "kind": "fit",
+     "who": "w"
+    },
+    {
      "src": "img/d/645/02.jpg",
      "kind": "real"
     },
@@ -5642,7 +5742,7 @@
      "kind": "real"
     }
    ],
-   "hasFit": false,
+   "hasFit": true,
    "descKo": "품번: B105 (#645) · 사이즈: L\n가단(가슴단면): 55 cm (21.7\")\n총장: 63 cm (24.8\")\n소재: 폴리에스터 혼방\n컨디션: 사용감 적음\n\n포근하고 부드러운 텍스처가 돋보이는 아이더 핑크 플리스 후드 자켓입니다. 사랑스러운 핑크 컬러와 캐주얼한 후드 디자인으로 데일리로 착용하기 좋습니다. 가볍고 보온성이 뛰어나 간절기부터 겨울철까지 활용도가 높습니다. 전면 자수 로고와 지퍼 포켓 디테일로 실용성을 더했습니다.",
    "descTh": "รหัส: B105 (#645) · ไซส์: L\nอก (หน้าผ้า): 55 cm (21.7\")\nยาว: 63 cm (24.8\")\nวัสดุ: ผสมโพลีเอสเตอร์\nสภาพ: มือสอง ใช้มาน้อย\n\nเสื้อฟลีซฮู้ด Eider สีชมพู สัมผัสนุ่มละมุนน่ารัก ดีไซน์ฮู้ดแบบแคชชวลเหมาะกับเดลี่ลุค น้ำหนักเบาและให้ความอบอุ่นดี ใช้ได้ตั้งแต่ฤดูเปลี่ยนถึงฤดูหนาว ปักโลโก้ด้านหน้าและกระเป๋าซิปเพิ่มความใช้งานได้จริง",
    "descEn": "Code: B105 (#645) · Size: L\nChest (flat): 55 cm (21.7\")\nLength: 63 cm (24.8\")\nMaterial: Polyester blend\nCondition: Pre-owned, light wear\n\nAn Eider pink fleece hooded jacket with a soft, cozy texture. The lovely pink and casual hood make it an easy daily piece, light and warm from autumn into winter, with an embroidered chest logo and zip pockets.",
