@@ -363,21 +363,24 @@
   /* 모델 사진 줄에는 여자 모델 착용 사진만 쓴다 */
   function womenFits(p) { return p.gallery.filter(function (g) { return g.kind === 'fit' && !/^[mk]$/.test(g.who) && !/fit_m\//.test(g.src); }); }
   /* ── 입어보기: 채널 주인 사진은 모두 같은 자리에서 찍혀, 사진만 바꾸면 옷이 갈아입혀진다 ── */
-  var kind = 'all', KINDS = [['all', 'ทั้งหมด', '전체', 'All'], ['down', 'เสื้อขนเป็ด', '패딩', 'Puffers'], ['fleece', 'เสื้อขนฟู', '뽀글이', 'Fleece'], ['jacket', 'แจ็กเก็ต', '자켓', 'Jackets'], ['coat', 'โค้ท·หนัง', '코트·가죽', 'Coats'], ['vest', 'เสื้อกั๊ก', '조끼', 'Vests'], ['kid', 'เด็ก', '아이 옷', 'Kids']];
+  var kind = 'all', KINDS = [['all', 'ทั้งหมด', '전체', 'All'], ['down', 'เสื้อขนเป็ด', '패딩', 'Puffers'], ['fleece', 'เสื้อขนฟู', '뽀글이', 'Fleece'], ['jacket', 'แจ็กเก็ต', '자켓', 'Jackets'], ['coat', 'โค้ท·หนัง', '코트·가죽', 'Coats'], ['vest', 'เสื้อกั๊ก', '조끼', 'Vests']];
   function dollOn() { return !!(window.Doll && window.Rack); }
   /* 한국 카톡샵과 같은 갈래 */
   function kindOf(p) { var n = p.nameKo; return /키즈|아동/.test(n) ? 'kid' : /조끼|베스트/.test(n) ? 'vest' : /코트|무스탕|가죽|스웨이드/.test(n) ? 'coat' : /플리스|후리스|보아|뽀글|양털|퍼 |밍크|셰르파/.test(n) ? 'fleece' : /패딩|다운|구스|퀼팅|누빔/.test(n) ? 'down' : 'jacket'; }
+  /* 단추로 거를 때는 아이 옷도 옷 종류로만 본다(지원님 2027-01-02 : 남 · 여 · 아이 선택지 없이) */
+  function kindF(p) { return kindOf({ nameKo: p.nameKo.replace(/키즈|아동/g, '') }); }
+  function isKid(p) { return kindOf(p) === 'kid'; }
   function kindsHtml() {
     if (!window.ShopFun || !dollOn()) return ''; var k = kind, l = lang === 'ko' ? 2 : lang === 'en' ? 3 : 1, all; kind = 'all'; all = tryItems(); kind = k; if (all.length < 12) return '';
-    return '<div class="kinds" role="group">' + KINDS.filter(function (x) { return x[0] === 'all' || all.some(function (p) { return kindOf(p) === x[0]; }); }).map(function (x) { return '<button type="button" data-kind="' + x[0] + '" aria-pressed="' + (kind === x[0]) + '">' + esc(x[l]) + '</button>'; }).join('') + '</div>';
+    return '<div class="kinds" role="group">' + KINDS.filter(function (x) { return x[0] === 'all' || all.some(function (p) { return kindF(p) === x[0]; }); }).map(function (x) { return '<button type="button" data-kind="' + x[0] + '" aria-pressed="' + (kind === x[0]) + '">' + esc(x[l]) + '</button>'; }).join('') + '</div>';
   }
   /* 태국샵 여자는 채널 주인이다. 사진을 그대로 쓰고 손대지 않으며, 다른 여자 모델도 섞지 않는다.
      입은 사진이 없는 옷은 사람 없이 매장에 크게 걸어 보여 준다 */
   function hungHtml(p) { return Rack.big(p, p.brand + ' ' + pname(p)); }
-  function dollHtml(p) { if (!Doll.kid(p)) return hungHtml(p);   /* 오려 붙인 모델은 어느 샵에서도 안 쓴다 */ return Doll.svg(p, Doll.kid(p) ? 'k' : sex, p.brand + ' ' + pname(p), 1); }
+  function dollHtml(p) { if (!Doll.kid(p)) return hungHtml(p);   /* 오려 붙인 모델은 어느 샵에서도 안 쓴다 */ return Doll.svg(p, 'k', p.brand + ' ' + pname(p), 1); }
   function cash(p) { return '₩' + fmt(p.price); }
   /* 입은 모습 한 겹 : 사진이 있으면 사진, 없으면 매장에 선 종이인형 */
-  function layerHtml(p) { var f = ownerFit(p); return f ? '<img class="room-i' + (f === p.fitK ? ' kd' : '') + ' on" src="' + f + '" alt="' + esc(p.code + ' ' + p.brand + ' ' + pname(p)) + '" width="823" height="1000">' : '<div class="room-i dl on">' + dollHtml(p) + '</div>'; }
+  function layerHtml(p) { var f = ownerFit(p); return f ? '<img class="room-i' + fitKind(p, f) + ' on" src="' + f + '" alt="' + esc(p.code + ' ' + p.brand + ' ' + pname(p)) + '" width="823" height="1000">' : '<div class="room-i dl on">' + dollHtml(p) + '</div>'; }
   var krFit = {};
   var tryCode = '', sex = 'w';   /* w 채널 주인 · m 남자 모델 */
   function tryItems() {
@@ -385,17 +388,17 @@
     var a = first.concat(PRODUCTS).filter(function (p, i, a) { return p && a.indexOf(p) === i && !sold[p.code] && ownerFit(p); });
     if (!window.ShopFun) return a;
     a = ShopFun.daily(a, PRODUCTS);
-    /* 한국샵 남자 : · 여자 모두 같은 자리에서 찍은 사진을 모아 앞에 둔다 */
-    if (KR) { var wh = function (p) { return /\/fit\//.test(ownerFit(p)); }; a = a.filter(wh).concat(a.filter(function (p) { return !wh(p); })); }
-    /* 한국샵 첫 화면은 늘 메인 모델(C069)부터. 목록(list.json) 맨 앞 한 벌 */
-    if (KR && krFit[sex]) { var top = krFit[sex].slice(0, 1).map(function (c) { return BY_CODE[c]; }).filter(function (p) { return p && a.indexOf(p) >= 0; }); a = top.concat(a.filter(function (p) { return top.indexOf(p) < 0; })); }
-    /* 입은 사진이 있는 옷이 먼저, 사진이 없는 옷은 종이인형이 입는다 → 모든 옷을 입어 볼 수 있다 */
-    if (dollOn() && (sex === 'w' || Doll.man())) {
-      var rest = ShopFun.daily(PRODUCTS.filter(function (p) { return !sold[p.code] && a.indexOf(p) < 0 && Doll.has(p) && Rack.has(p); }), PRODUCTS);
-      a = a.concat(rest.filter(function (p) { return !Doll.kid(p); }), rest.filter(Doll.kid));   /* 아이 옷은 뒤에 */
-    }
-    var kd = function (p) { return kindOf(p) === 'kid'; }; a = a.filter(function (p) { return !kd(p); }).concat(a.filter(kd));
-    if (kind !== 'all' && a.some(function (p) { return kindOf(p) === kind; })) a = a.filter(function (p) { return kindOf(p) === kind; }); else kind = 'all';
+    /* 같은 자리에서 찍은 사진(img/fit)을 앞에, 첫 옷은 늘 메인 모델(한국 = list.json 맨 앞, 태국 = 채널 주인) */
+    var kids = a.filter(isKid), up = function (f) { a = a.filter(f).concat(a.filter(function (p) { return !f(p); })); };
+    a = a.filter(function (p) { return !isKid(p); });
+    if (KR) up(function (p) { return /\/?fit\//.test(ownerFit(p)); });
+    var head = a.filter(function (p) { return KR ? p.code === (krFit.w || [])[0] : !!fitOf(p, 'w'); })[0]; if (head) up(function (p) { return p === head; });
+    /* 사진이 없는 옷은 사람 없이 걸어 둔다 */
+    if (dollOn()) a = a.concat(ShopFun.daily(PRODUCTS.filter(function (p) { return !sold[p.code] && !isKid(p) && a.indexOf(p) < 0 && Doll.has(p) && Rack.has(p); }), PRODUCTS));
+    /* 단추로 거르기 */
+    if (kind !== 'all') { var k2 = a.filter(function (p) { return kindF(p) === kind; }); if (k2.length) { a = k2; kids = kids.filter(function (p) { return kindF(p) === kind; }); } else kind = 'all'; }
+    /* 아이 옷은 어른 옷 여섯 벌마다 한 벌씩. 아이 다음은 늘 어른이다 */
+    var mix = []; a.forEach(function (p, n) { mix.push(p); if (n % 6 === 5 && kids.length) mix.push(kids.shift()); }); kids.forEach(function (p, n) { mix.splice(Math.min(mix.length, 2 + n * 2), 0, p); }); a = mix;
     return a;
   }
   /* 다른 데서 찍은 사진(C069 · C025 · B015)은 자리가 안 맞아 여기서만 뺀다. 상세에는 그대로 나온다 */
@@ -406,10 +409,13 @@
     var f = /^(C069|C025|B015)$/.test(p.code) ? null : p.gallery.filter(function (g) { return g.kind === 'fit' && !g.who && /fit_m\//.test(g.src) === (x === 'm'); })[0] || (x === 'm' ? p.gallery.filter(function (g) { return g.who === 'm'; })[0] : null);
     return f ? f.src : '';
   }
-  function ownerFit(p) { return fitOf(p, sex); }
+  /* 남 · 여를 고르지 않는다. 그 옷의 입은 사진 하나를 쓴다 : 아이 > 여자 > 남자 */
+  function ownerFit(p) { return fitOf(p, 'w') || fitOf(p, 'm'); }
+  /* 사진마다 찍은 자리가 달라 당기는 정도가 다르다 : kd 아이 · mm 남자 거울 · ms 남자 흰 배경 · wm 한국 여자 거울 */
+  function fitKind(p, f) { return f === p.fitK ? ' kd' : /\/?fit_m\//.test(f) ? ' mm' : /fit_kr\//.test(f) ? '' : f === p.fitM ? ' ms' : f === p.fitW ? ' wm' : ''; }
   function hasSex(x) { if (KR) return x === 'w' || PRODUCTS.some(function (p) { return !sold[p.code] && fitOf(p, x); }); if (dollOn() && (x === 'w' || Doll.man())) return true; return PRODUCTS.some(function (p) { return !sold[p.code] && fitOf(p, x); }); }
   function sexHtml() {
-    if (!hasSex('w') || !hasSex('m')) return '';
+    return '';   /* 2027-01-02 선택지를 없앴다. 다시 쓰려면 이 줄을 지운다 */
     return '<div class="sex" role="group" aria-label="' + esc(L().sexLabel) + '">' + [['w', L().sexW], ['m', L().sexM]].map(function (x) {
       return '<button type="button" data-sex="' + x[0] + '" aria-pressed="' + (sex === x[0]) + '">' + esc(x[1]) + '</button>';
     }).join('') + '</div>';
@@ -430,13 +436,14 @@
       '<button type="button" class="tag-go" data-open="' + p.code + '">' + esc(L().trySee) + '</button>';
   }
   function pickHtml() {
+    if (tryCode && BY_CODE[tryCode] && isKid(BY_CODE[tryCode])) tryCode = '';   /* 아이 옷을 보다 돌아오면 바로 어른 모델 */
     if (!hasSex(sex) && hasSex(sex === 'w' ? 'm' : 'w')) sex = sex === 'w' ? 'm' : 'w';
     var items = tryItems();
     if (!items.length) return '<section class="picks" hidden></section>';
     var cur = items.filter(function (p) { return p.code === tryCode; })[0] || items[0];
     tryCode = cur.code;
     return '<section class="picks" aria-label="' + esc(L().tryHead) + '">' +
-      '<div class="room' + (KR || sex === 'm' ? ' full' : '') + (KR ? ' krp' : '') + (sex === 'm' ? ' man' : '') + '" id="room">' + layerHtml(cur) + '</div>' + sexHtml() + (window.ShopFun && items.length > 3 ? ShopFun.randHtml(lang) : '') +
+      '<div class="room' + (KR ? ' full krp' : '') + '" id="room">' + layerHtml(cur) + '</div>' + sexHtml() + (window.ShopFun && items.length > 3 ? ShopFun.randHtml(lang) : '') +
       '<div class="tag" id="tag" aria-live="polite">' + tagHtml(cur) + '</div>' +
       '<h1>' + esc(L().tryHead) + '</h1>' +
       kindsHtml() + (window.Rack && Rack.html(items, cur, { data: 'data-try', cls: 'picks-scroll', name: pname, price: cash }) || '<div class="picks-scroll"><div class="rail">' + items.map(function (p) {
@@ -458,7 +465,7 @@
     tag.innerHTML = tagHtml(p);
     tag.querySelector('[data-open]').addEventListener('click', onOpenClick);
     var fs = ownerFit(p), im = fs ? new Image() : document.createElement('div');
-    im.className = fs ? 'room-i' + (fs === p.fitK ? ' kd' : '') : 'room-i dl'; if (fs) im.alt = p.code + ' ' + p.brand + ' ' + pname(p); else im.innerHTML = dollHtml(p);
+    im.className = fs ? 'room-i' + fitKind(p, fs) : 'room-i dl'; if (fs) im.alt = p.code + ' ' + p.brand + ' ' + pname(p); else im.innerHTML = dollHtml(p);
     im.onload = function () {
       if (tryCode !== code) return;
       room.appendChild(im); void im.offsetWidth; im.classList.add('on');
